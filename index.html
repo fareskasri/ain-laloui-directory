@@ -1,0 +1,1190 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>دليل حرفيي عين العلوي</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Tajawal:wght@500;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #eef2f7;
+      --surface: #ffffff;
+      --surface-soft: #e6ecf4;
+      --navy: #0f2342;
+      --navy-deep: #09162b;
+      --copper: #c86d2d;
+      --copper-soft: rgba(200, 109, 45, 0.14);
+      --text: #0f172a;
+      --muted: #5b6b82;
+      --border: rgba(15, 35, 66, 0.11);
+      --danger: #dc2626;
+      --radius: 22px;
+      --shadow-sm: 0 4px 16px rgba(9, 22, 43, 0.06);
+      --shadow-md: 0 14px 34px rgba(9, 22, 43, 0.12);
+    }
+
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      font-family: "IBM Plex Sans Arabic", "Tajawal", system-ui, sans-serif;
+      background:
+        radial-gradient(circle at 10% 6%, rgba(15, 35, 66, 0.07), transparent 36%),
+        radial-gradient(circle at 90% 10%, rgba(200, 109, 45, 0.07), transparent 32%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      min-height: 100vh;
+    }
+
+    .city-banner {
+      position: relative;
+      height: 230px;
+      background: linear-gradient(135deg, var(--navy-deep), var(--navy));
+      overflow: hidden;
+      border-bottom: 1px solid rgba(255,255,255,0.14);
+    }
+    .city-banner-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 1;
+      filter: contrast(1.04) saturate(1.05);
+      pointer-events: none;
+    }
+    .city-banner-scrim {
+      position: relative;
+      z-index: 2;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 14px 0 18px;
+      background: linear-gradient(
+        180deg,
+        rgba(9, 22, 43, 0.52) 0%,
+        rgba(9, 22, 43, 0.12) 48%,
+        rgba(9, 22, 43, 0.72) 100%
+      );
+    }
+    .wrap {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0 16px;
+      width: 100%;
+    }
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      cursor: pointer;
+    }
+    .page-logo-square {
+      width: 44px;
+      height: 44px;
+      border-radius: 11px;
+      background: rgba(255, 255, 255, 0.18);
+      border: 1.5px solid rgba(255, 255, 255, 0.55);
+      backdrop-filter: blur(8px);
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      flex-shrink: 0;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.28);
+    }
+    .page-logo-square img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .page-logo-fallback {
+      font-family: "Tajawal", sans-serif;
+      font-weight: 900;
+      font-size: 1rem;
+      color: #fff;
+    }
+    .brand-title {
+      margin: 0;
+      font-family: "Tajawal", sans-serif;
+      font-size: 1.2rem;
+      font-weight: 900;
+      color: #fff;
+      text-shadow: 0 2px 10px rgba(0,0,0,0.45);
+      line-height: 1.2;
+    }
+    .brand-sub {
+      margin: 0;
+      font-size: 0.78rem;
+      color: rgba(255, 255, 255, 0.92);
+      font-weight: 600;
+      text-shadow: 0 1px 6px rgba(0,0,0,0.45);
+    }
+    .icon-square-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 11px;
+      border: 1.5px solid rgba(255, 255, 255, 0.45);
+      background: rgba(9, 22, 43, 0.65);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      backdrop-filter: blur(8px);
+      transition: all 0.2s ease;
+      flex-shrink: 0;
+    }
+    .icon-square-btn:hover {
+      background: var(--copper);
+      border-color: var(--copper);
+      transform: translateY(-1px);
+    }
+    .city-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 13px;
+      border-radius: 999px;
+      background: rgba(9, 22, 43, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.26);
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #fff;
+      backdrop-filter: blur(6px);
+      width: fit-content;
+    }
+
+    .hero {
+      padding: 24px 0 14px;
+      text-align: center;
+    }
+    .hero h2 {
+      margin: 0;
+      font-family: "Tajawal", sans-serif;
+      font-size: clamp(1.45rem, 3.2vw, 2.05rem);
+      font-weight: 900;
+      color: var(--navy);
+    }
+    .hero p {
+      margin: 6px auto 16px;
+      max-width: 580px;
+      color: var(--muted);
+      font-size: 0.94rem;
+      font-weight: 500;
+    }
+    .search-wrapper {
+      position: relative;
+      max-width: 640px;
+      margin: 0 auto;
+    }
+    .search-shell {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 6px;
+      display: flex;
+      align-items: center;
+      box-shadow: var(--shadow-sm);
+    }
+    .search-shell input {
+      border: none;
+      outline: none;
+      flex: 1;
+      padding: 10px 12px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      background: transparent;
+      color: var(--text);
+    }
+    .suggestions-box {
+      position: absolute;
+      top: calc(100% + 6px);
+      left: 0;
+      right: 0;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      box-shadow: var(--shadow-md);
+      z-index: 45;
+      overflow: hidden;
+      text-align: right;
+    }
+    .suggestion-item {
+      padding: 11px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      cursor: pointer;
+      border-bottom: 1px solid rgba(15, 35, 66, 0.05);
+    }
+    .suggestion-item:last-child { border-bottom: none; }
+    .suggestion-item:hover { background: var(--surface-soft); }
+    .sug-main { font-weight: 700; font-size: 0.92rem; color: var(--navy); }
+    .sug-sub { font-size: 0.78rem; color: var(--muted); }
+    .sug-tag {
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: var(--copper-soft);
+      color: var(--copper);
+    }
+
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin: 22px 0 14px;
+      flex-wrap: wrap;
+    }
+    .section-head h3 {
+      margin: 0;
+      font-family: "Tajawal", sans-serif;
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--navy);
+    }
+    .back-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--navy);
+      padding: 8px 14px;
+      border-radius: 12px;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .categories-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      padding-bottom: 52px;
+    }
+    @media (min-width: 768px) {
+      .categories-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+    }
+    .cat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 18px 14px;
+      text-align: center;
+      cursor: pointer;
+      box-shadow: var(--shadow-sm);
+      transition: all 0.22s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 7px;
+    }
+    .cat-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+      border-color: rgba(200, 109, 45, 0.4);
+    }
+    .cat-icon {
+      width: 54px;
+      height: 54px;
+      border-radius: 16px;
+      background: linear-gradient(145deg, #e7eef8, #d6e2f2);
+      display: grid;
+      place-items: center;
+      font-size: 1.55rem;
+    }
+    .cat-name { font-family: "Tajawal", sans-serif; font-weight: 800; font-size: 0.98rem; color: var(--navy); margin: 0; }
+    .cat-fr { font-size: 0.76rem; font-weight: 600; color: var(--muted); direction: ltr; margin-top: -3px; }
+    .cat-count {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--copper);
+      background: var(--copper-soft);
+      padding: 2px 10px;
+      border-radius: 999px;
+    }
+
+    .artisans-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 20px;
+      padding-bottom: 56px;
+    }
+    .profile-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+    }
+    .cover {
+      height: 150px;
+      background: linear-gradient(135deg, var(--navy), #2b4c7e);
+      position: relative;
+      overflow: hidden;
+    }
+    .cover img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .avatar-wrap { padding: 0 18px; margin-top: -42px; position: relative; z-index: 2; }
+    .avatar-img {
+      width: 82px;
+      height: 82px;
+      border-radius: 50%;
+      border: 4px solid #fff;
+      background: #e2eaf4;
+      object-fit: cover;
+      box-shadow: 0 8px 18px rgba(9, 22, 43, 0.16);
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      font-size: 1.45rem;
+      color: var(--navy);
+      overflow: hidden;
+    }
+    .avatar-img img { width: 100%; height: 100%; object-fit: cover; }
+    .profile-body { padding: 12px 18px 18px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+    .p-name { margin: 0; font-family: "Tajawal", sans-serif; font-size: 1.12rem; font-weight: 900; color: var(--navy); }
+    .p-spec { font-size: 0.85rem; font-weight: 700; color: var(--copper); }
+    .p-desc { margin: 0; font-size: 0.88rem; color: #475569; }
+    .social-row { display: flex; flex-wrap: wrap; gap: 7px; }
+    .chip {
+      padding: 6px 11px;
+      border-radius: 10px;
+      background: var(--surface-soft);
+      color: var(--navy);
+      text-decoration: none;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+    .btn {
+      border: none;
+      border-radius: 12px;
+      padding: 10px 16px;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    .btn-primary { background: var(--navy); color: #fff; }
+    .btn-copper { background: var(--copper); color: #fff; }
+    .btn-outline { background: #fff; color: var(--navy); border: 1px solid var(--border); }
+    .btn-danger { background: #fee2e2; color: var(--danger); }
+
+    .empty-state {
+      background: var(--surface);
+      border: 1px dashed rgba(15, 35, 66, 0.18);
+      border-radius: 20px;
+      padding: 38px 20px;
+      text-align: center;
+      color: var(--muted);
+      grid-column: 1 / -1;
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 18px;
+    }
+    .panel h4 {
+      margin: 0 0 12px;
+      font-family: "Tajawal", sans-serif;
+      font-size: 1.02rem;
+      font-weight: 800;
+      color: var(--navy);
+    }
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+    }
+    label { display: block; font-size: 0.83rem; font-weight: 700; margin-bottom: 4px; color: var(--navy); }
+    input, select, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      font-family: inherit;
+      font-size: 0.92rem;
+      background: #f8fafc;
+      color: var(--text);
+      outline: none;
+    }
+    textarea { min-height: 80px; resize: vertical; }
+    .order-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+    @media (min-width: 700px) {
+      .order-list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+    .order-item {
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      border-radius: 14px;
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-weight: 700;
+      font-size: 0.88rem;
+    }
+    .order-btns { display: flex; gap: 4px; }
+    .mini-btn {
+      border: 1px solid var(--border);
+      background: #fff;
+      border-radius: 8px;
+      padding: 3px 8px;
+      cursor: pointer;
+      font-weight: 700;
+    }
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+      gap: 10px;
+      margin-top: 10px;
+    }
+    .gallery-thumb { position: relative; }
+    .gallery-thumb img {
+      width: 100%;
+      height: 125px;
+      object-fit: cover;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      display: block;
+    }
+    .del-photo-btn {
+      position: absolute;
+      top: 6px;
+      left: 6px;
+      border: none;
+      background: rgba(220, 38, 38, 0.9);
+      color: #fff;
+      border-radius: 8px;
+      padding: 2px 7px;
+      font-size: 0.75rem;
+      cursor: pointer;
+      font-weight: 700;
+    }
+
+    .modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(9, 22, 43, 0.65);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 60;
+    }
+    .modal.open { display: flex; }
+    .modal-box {
+      background: var(--surface);
+      border-radius: 24px;
+      width: 100%;
+      max-width: 740px;
+      max-height: 90vh;
+      overflow: auto;
+      padding: 22px;
+    }
+    .modal-sm { max-width: 410px; }
+    .status { margin-top: 10px; font-size: 0.88rem; font-weight: 700; color: var(--navy); }
+    .hidden { display: none !important; }
+  </style>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+
+  <header class="city-banner">
+    <img class="city-banner-bg" id="cityBannerImg" src="" alt="بلدية عين العلوي" />
+    <div class="city-banner-scrim">
+      <div class="wrap topbar-inner">
+        <div class="brand" id="goHomeBrand">
+          <div class="page-logo-square" id="pageLogoBox" title="شعار الصفحة">
+            <span class="page-logo-fallback">ع</span>
+          </div>
+          <div>
+            <h1 class="brand-title">دليل حرفيي عين العلوي</h1>
+            <p class="brand-sub">الخدمات والحرف المحلية</p>
+          </div>
+        </div>
+
+        <button class="icon-square-btn" id="openAdminBtn" title="لوحة الإدارة" aria-label="لوحة الإدارة">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+            <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+          </svg>
+        </button>
+      </div>
+
+      <div class="wrap">
+        <span class="city-pill">📍 عين العلوي • ولاية البويرة</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section id="categoriesView">
+      <div class="hero">
+        <h2>اختر الحرفة التي تبحث عنها</h2>
+        <p>تصفح الأصناف في صفوف متناسقة للوصول إلى الحرفيين مباشرة.</p>
+        <div class="search-wrapper">
+          <div class="search-shell">
+            <input type="search" id="globalSearch" autocomplete="off" placeholder="ابحث عن حرفة أو اسم حرفي (عربي / فرنسي)..." />
+          </div>
+          <div class="suggestions-box hidden" id="suggestionsBox"></div>
+        </div>
+      </div>
+
+      <div class="section-head">
+        <h3>أصناف الحرف</h3>
+      </div>
+      <div class="categories-grid" id="categoriesGrid"></div>
+    </section>
+
+    <section id="artisansView" class="hidden">
+      <div class="section-head">
+        <button class="back-btn" id="backToCatsBtn">→ الرجوع للأصناف</button>
+        <h3 id="selectedCatTitle">الحرفيون</h3>
+      </div>
+      <div class="artisans-grid" id="artisansGrid"></div>
+    </section>
+
+    <section id="adminView" class="hidden" style="padding: 22px 0 60px;">
+      <div class="section-head" style="margin-top:0;">
+        <h3>لوحة الإدارة</h3>
+        <button class="back-btn" id="exitAdminBtn">العودة للدليل</button>
+      </div>
+
+      <div class="panel">
+        <h4>هوية البلدية والشعار</h4>
+        <div class="form-grid">
+          <div>
+            <label>صورة بلدية عين العلوي (في الأعلى)</label>
+            <input type="file" id="cityPhotoInput" accept="image/*" />
+          </div>
+          <div>
+            <label>شعار الصفحة المربع الصغير</label>
+            <input type="file" id="pageLogoInput" accept="image/*" />
+          </div>
+        </div>
+        <div style="margin-top:12px;">
+          <button class="btn btn-primary" id="saveBrandingBtn" type="button">حفظ الهوية</button>
+          <span class="status" id="brandStatus" style="margin-right:10px;"></span>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h4>ترتيب أصناف الحرف</h4>
+        <div class="order-list" id="categoryOrderList"></div>
+      </div>
+
+      <div class="panel">
+        <h4 id="formHeading">إضافة حرفي جديد</h4>
+        <form id="artisanForm">
+          <input type="hidden" id="editId" />
+          <div class="form-grid">
+            <div>
+              <label>الاسم الكامل *</label>
+              <input type="text" id="fullName" required />
+            </div>
+            <div>
+              <label>صنف الحرفة *</label>
+              <select id="categorySelect" required></select>
+            </div>
+            <div>
+              <label>التخصص الدقيق / فرنسي</label>
+              <input type="text" id="specialtyFr" placeholder="Ex: Électricien" />
+            </div>
+            <div>
+              <label>رقم الهاتف</label>
+              <input type="tel" id="phone" placeholder="05..." />
+            </div>
+            <div>
+              <label>رابط واتساب</label>
+              <input type="url" id="whatsappUrl" placeholder="https://wa.me/213..." />
+            </div>
+            <div>
+              <label>رابط فيسبوك</label>
+              <input type="url" id="facebookUrl" placeholder="https://facebook.com/..." />
+            </div>
+            <div>
+              <label>رابط تيك توك</label>
+              <input type="url" id="tiktokUrl" placeholder="https://tiktok.com/@..." />
+            </div>
+            <div>
+              <label>كلمات بحث إضافية</label>
+              <input type="text" id="searchKeywords" />
+            </div>
+            <div>
+              <label>الصورة الشخصية (Avatar)</label>
+              <input type="file" id="avatarFile" accept="image/*" />
+            </div>
+            <div>
+              <label>صورة الخلفية / كارت فيزيت (مثل غلاف فيسبوك)</label>
+              <input type="file" id="coverFile" accept="image/*" />
+            </div>
+            <div>
+              <label>صور الأعمال (حتى 20 صورة)</label>
+              <input type="file" id="galleryFiles" accept="image/*" multiple />
+            </div>
+          </div>
+
+          <div id="editGalleryPreviewWrap" class="hidden" style="margin-top:12px;">
+            <label>صور المعرض الحالية (يمكنك حذف أي صورة)</label>
+            <div class="gallery-grid" id="editGalleryPreview"></div>
+          </div>
+
+          <div style="margin-top:12px;">
+            <label>وصف الخدمات</label>
+            <textarea id="servicesDesc"></textarea>
+          </div>
+          <div style="margin-top:14px; display:flex; gap:10px; flex-wrap:wrap;">
+            <button class="btn btn-copper" type="submit">حفظ الحرفي</button>
+            <button class="btn btn-outline" type="button" id="resetFormBtn">إلغاء التعديل / تفريغ</button>
+          </div>
+          <div class="status" id="formStatus"></div>
+        </form>
+      </div>
+
+      <div class="artisans-grid" id="adminArtisansGrid"></div>
+    </section>
+  </main>
+
+  <div class="modal" id="passwordModal">
+    <div class="modal-box modal-sm">
+      <div class="section-head" style="margin-top:0;">
+        <h3>دخول الإدارة</h3>
+        <button class="back-btn" id="closePassModal">إغلاق</button>
+      </div>
+      <label>كلمة السر</label>
+      <input type="password" id="adminPassInput" placeholder="أدخل كلمة السر..." />
+      <div class="status" id="passError" style="color: var(--danger);"></div>
+      <button class="btn btn-primary" id="confirmPassBtn" style="width:100%; margin-top:12px;">دخول</button>
+    </div>
+  </div>
+
+  <div class="modal" id="detailModal">
+    <div class="modal-box">
+      <div class="section-head" style="margin-top:0;">
+        <h3 id="detailTitle">تفاصيل الحرفي</h3>
+        <button class="back-btn" id="closeDetailModal">إغلاق</button>
+      </div>
+      <div id="detailBody"></div>
+    </div>
+  </div>
+
+  <script>
+    const ADMIN_PASSWORD = "fares0202";
+    const STORAGE_KEY = "ain_laloui_artisans_v4";
+    const BRAND_KEY = "ain_laloui_brand_v4";
+    const ORDER_KEY = "ain_laloui_cat_order_v4";
+
+    const DEFAULT_CATEGORIES = [
+      { id: "كهرباء", name: "كهرباء", fr: "Électricité", icon: "⚡", keywords: "كهربائي كابلاج electricien" },
+      { id: "ميكانيك سيارات", name: "ميكانيك سيارات", fr: "Mécanique Auto", icon: "🚗", keywords: "ميكانيك سكانير mecanicien" },
+      { id: "بناء", name: "بناء", fr: "Maçonnerie", icon: "🧱", keywords: "ماصو اسمنت maçon" },
+      { id: "سباكة وترصيص", name: "سباكة وترصيص", fr: "Plomberie", icon: "🔧", keywords: "رصاصي تدفئة chauffage" },
+      { id: "نجارة وألمنيوم", name: "نجارة وألمنيوم", fr: "Menuiserie", icon: "🪚", keywords: "نجار المنيوم bois" },
+      { id: "طلاء وديكور", name: "طلاء وديكور", fr: "Peinture & Déco", icon: "🎨", keywords: "صباغة جبس placo" },
+      { id: "تبريد وتكييف", name: "تبريد وتكييف", fr: "Climatisation", icon: "❄️", keywords: "كليماتيزور froid" },
+      { id: "حدادة ولحام", name: "حدادة ولحام", fr: "Soudure & Fer", icon: "🔥", keywords: "سودور حداد ferronnerie" },
+      { id: "خياطة وتفصيل", name: "خياطة وتفصيل", fr: "Couture", icon: "🧵", keywords: "خياط طرز couture" },
+      { id: "حلاقة وتجميل", name: "حلاقة وتجميل", fr: "Coiffure", icon: "✂️", keywords: "حلاق صالون coiffure" },
+      { id: "نقل وشحن", name: "نقل وشحن", fr: "Transport", icon: "🚚", keywords: "شاحنة توصيل transport" },
+      { id: "إلكترونيك وهواتف", name: "إلكترونيك وهواتف", fr: "Électronique", icon: "📱", keywords: "تصليح هواتف reparation" }
+    ];
+
+    let categories = [];
+    let artisans = [];
+    let activeCategory = null;
+    const DEFAULT_CITY_BANNER = "https://qhhjbzzkwrnmjtlmsovc.supabase.co/storage/v1/object/public/artisan-media/brading/file_000000004358820c9f8fef5cd3a9db9f.jpg";
+    const DEFAULT_PAGE_LOGO = "https://qhhjbzzkwrnmjtlmsovc.supabase.co/storage/v1/object/public/artisan-media/brading/FB_IMG_1797946385597.jpg";
+    const SUPABASE_URL = "https://qhhjbzzkwrnmjtlmsovc.supabase.co";
+    const SUPABASE_KEY = "sb_publishable_Q6g5du9c5YgVm-keDNblTQ_AiwJy-b4";
+    const STORAGE_BUCKET = "artisan-media";
+    const sb = (window.supabase && SUPABASE_URL && SUPABASE_KEY)
+      ? window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY)
+      : null;
+
+    function dataUrlToBlob(dataUrl) {
+      const parts = dataUrl.split(",");
+      const mime = (parts[0].match(/:(.*?);/) || [])[1] || "image/jpeg";
+      const binary = atob(parts[1]);
+      const len = binary.length;
+      const arr = new Uint8Array(len);
+      for (let i = 0; i < len; i++) arr[i] = binary.charCodeAt(i);
+      return new Blob([arr], { type: mime });
+    }
+
+    async function uploadImageToSupabase(fileOrDataUrl, folder = "artisans") {
+      if (!sb || !fileOrDataUrl) return "";
+      let blob, ext;
+      if (typeof fileOrDataUrl === "string") {
+        if (fileOrDataUrl.startsWith("http")) return fileOrDataUrl;
+        if (!fileOrDataUrl.startsWith("data:")) return fileOrDataUrl;
+        blob = dataUrlToBlob(fileOrDataUrl);
+        ext = (blob.type.split("/")[1] || "jpg").replace("jpeg", "jpg");
+      } else {
+        blob = fileOrDataUrl;
+        ext = (fileOrDataUrl.name.split(".").pop() || "jpg").toLowerCase();
+      }
+      const path = `${folder}/${Date.now()}-${Math.random().toString(36).slice(2, 8)}.${ext}`;
+      const { error } = await sb.storage.from(STORAGE_BUCKET).upload(path, blob, { upsert: true });
+      if (error) throw error;
+      const { data } = sb.storage.from(STORAGE_BUCKET).getPublicUrl(path);
+      return data.publicUrl;
+    }
+
+    async function syncFromSupabase() {
+      if (!sb) return;
+      try {
+        const { data: rows, error } = await sb
+          .from("artisans")
+          .select("*")
+          .order("created_at", { ascending: false });
+        if (!error && Array.isArray(rows)) {
+          artisans = rows.map(r => ({
+            ...r,
+            gallery: Array.isArray(r.gallery) ? r.gallery : []
+          }));
+          saveArtisans();
+        }
+      } catch (e) {
+        console.warn("Supabase artisans fetch fallback:", e);
+      }
+
+      try {
+        const { data: settings, error } = await sb
+          .from("site_settings")
+          .select("key, value");
+        if (!error && Array.isArray(settings)) {
+          const map = Object.fromEntries(settings.map(s => [s.key, s.value]));
+          if (map.city_banner_url) brandState.cityPhoto = map.city_banner_url;
+          if (map.page_logo_url) brandState.pageLogo = map.page_logo_url;
+          saveBrand();
+          applyBrand();
+        }
+      } catch (e) {
+        console.warn("Supabase site_settings fetch fallback:", e);
+      }
+    }
+
+    let brandState = { cityPhoto: DEFAULT_CITY_BANNER, pageLogo: DEFAULT_PAGE_LOGO };
+    let draftGallery = [];
+
+    function loadAll() {
+      try { artisans = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]"); } catch { artisans = []; }
+      try { brandState = Object.assign({ cityPhoto: DEFAULT_CITY_BANNER, pageLogo: DEFAULT_PAGE_LOGO }, JSON.parse(localStorage.getItem(BRAND_KEY) || "{}")); } catch {}
+      try {
+        const orderIds = JSON.parse(localStorage.getItem(ORDER_KEY) || "[]");
+        const map = new Map(DEFAULT_CATEGORIES.map(c => [c.id, c]));
+        categories = [
+          ...orderIds.map(id => map.get(id)).filter(Boolean),
+          ...DEFAULT_CATEGORIES.filter(c => !orderIds.includes(c.id))
+        ];
+      } catch {
+        categories = [...DEFAULT_CATEGORIES];
+      }
+    }
+
+    function saveArtisans() { localStorage.setItem(STORAGE_KEY, JSON.stringify(artisans)); }
+    function saveBrand() { localStorage.setItem(BRAND_KEY, JSON.stringify(brandState)); }
+    function saveOrder() { localStorage.setItem(ORDER_KEY, JSON.stringify(categories.map(c => c.id))); }
+
+    function applyBrand() {
+      document.getElementById("cityBannerImg").src = brandState.cityPhoto || DEFAULT_CITY_BANNER;
+      const box = document.getElementById("pageLogoBox");
+      const logoSrc = brandState.pageLogo || DEFAULT_PAGE_LOGO;
+      if (logoSrc) box.innerHTML = `<img src="${logoSrc}" alt="شعار الصفحة" />`;
+      else box.innerHTML = `<span class="page-logo-fallback">ع</span>`;
+    }
+
+    function fileToDataUrl(file) {
+      return new Promise((resolve) => {
+        if (!file) return resolve("");
+        const reader = new FileReader();
+        reader.onload = () => resolve(reader.result);
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function populateCategorySelect() {
+      const sel = document.getElementById("categorySelect");
+      sel.innerHTML = categories.map(c => `<option value="${c.id}">${c.icon} ${c.name} (${c.fr})</option>`).join("");
+    }
+
+    function renderCategories(filterText = "") {
+      const q = filterText.trim().toLowerCase();
+      const grid = document.getElementById("categoriesGrid");
+      const list = categories.filter(c => {
+        if (!q) return true;
+        return c.name.toLowerCase().includes(q) || c.fr.toLowerCase().includes(q) || c.keywords.toLowerCase().includes(q);
+      });
+      grid.innerHTML = list.map(c => {
+        const count = artisans.filter(a => a.category === c.id).length;
+        return `
+          <div class="cat-card" onclick="openCategory('${c.id}')">
+            <div class="cat-icon">${c.icon}</div>
+            <h4 class="cat-name">${c.name}</h4>
+            <div class="cat-fr">${c.fr}</div>
+            <span class="cat-count">${count} حرفي</span>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderCategoryOrderList() {
+      const listEl = document.getElementById("categoryOrderList");
+      listEl.innerHTML = categories.map((c, idx) => `
+        <div class="order-item">
+          <span>${c.icon} ${c.name}</span>
+          <div class="order-btns">
+            <button type="button" class="mini-btn" onclick="moveCategory(${idx}, -1)">▲</button>
+            <button type="button" class="mini-btn" onclick="moveCategory(${idx}, 1)">▼</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function moveCategory(idx, delta) {
+      const target = idx + delta;
+      if (target < 0 || target >= categories.length) return;
+      const tmp = categories[idx];
+      categories[idx] = categories[target];
+      categories[target] = tmp;
+      saveOrder();
+      renderCategoryOrderList();
+      populateCategorySelect();
+      renderCategories(document.getElementById("globalSearch").value);
+    }
+
+    function renderSuggestions(q) {
+      const box = document.getElementById("suggestionsBox");
+      const clean = q.trim().toLowerCase();
+      if (!clean) return box.classList.add("hidden");
+
+      const catMatches = categories.filter(c =>
+        c.name.toLowerCase().includes(clean) || c.fr.toLowerCase().includes(clean) || c.keywords.toLowerCase().includes(clean)
+      ).slice(0, 5).map(c => ({ type: "cat", id: c.id, title: `${c.icon} ${c.name}`, sub: c.fr, tag: "صنف" }));
+
+      const artMatches = artisans.filter(a =>
+        `${a.full_name} ${a.category} ${a.specialty_fr || ""} ${a.search_keywords || ""}`.toLowerCase().includes(clean)
+      ).slice(0, 5).map(a => ({ type: "art", id: a.id, title: a.full_name, sub: a.category, tag: "حرفي" }));
+
+      const items = [...catMatches, ...artMatches];
+      if (!items.length) return box.classList.add("hidden");
+
+      box.innerHTML = items.map(it => `
+        <div class="suggestion-item" onclick="pickSuggestion('${it.type}', '${it.id}')">
+          <div><div class="sug-main">${it.title}</div><div class="sug-sub">${it.sub}</div></div>
+          <span class="sug-tag">${it.tag}</span>
+        </div>
+      `).join("");
+      box.classList.remove("hidden");
+    }
+
+    function pickSuggestion(type, id) {
+      document.getElementById("suggestionsBox").classList.add("hidden");
+      if (type === "cat") openCategory(id);
+      else {
+        const a = artisans.find(x => x.id === id);
+        if (a) { openCategory(a.category); openDetails(a.id); }
+      }
+    }
+
+    function openCategory(catId) {
+      activeCategory = catId;
+      document.getElementById("categoriesView").classList.add("hidden");
+      document.getElementById("adminView").classList.add("hidden");
+      document.getElementById("artisansView").classList.remove("hidden");
+      const cat = categories.find(c => c.id === catId);
+      document.getElementById("selectedCatTitle").textContent = cat ? `${cat.name} — ${cat.fr}` : catId;
+      const grid = document.getElementById("artisansGrid");
+      const list = artisans.filter(a => a.category === catId);
+      grid.innerHTML = list.length ? list.map(a => buildProfileCard(a, false)).join("") : `<div class="empty-state"><h4>لا يوجد حرفيون في هذا الصنف حالياً</h4></div>`;
+    }
+
+    function goHome() {
+      activeCategory = null;
+      document.getElementById("artisansView").classList.add("hidden");
+      document.getElementById("adminView").classList.add("hidden");
+      document.getElementById("categoriesView").classList.remove("hidden");
+      renderCategories(document.getElementById("globalSearch").value);
+    }
+
+    function buildProfileCard(a, isAdmin) {
+      const initials = (a.full_name || "ح").trim().slice(0, 1);
+      const galleryCount = (a.gallery || []).length;
+      return `
+        <article class="profile-card">
+          <div class="cover">${a.cover_url ? `<img src="${a.cover_url}" alt="كارت فيزيت" />` : ""}</div>
+          <div class="avatar-wrap"><div class="avatar-img">${a.avatar_url ? `<img src="${a.avatar_url}" alt="${a.full_name}" />` : initials}</div></div>
+          <div class="profile-body">
+            <div>
+              <h4 class="p-name">${a.full_name}</h4>
+              <div class="p-spec">${a.category}${a.specialty_fr ? ` • ${a.specialty_fr}` : ""}</div>
+            </div>
+            ${a.services_description ? `<p class="p-desc">${a.services_description}</p>` : ""}
+            <div class="social-row">
+              ${a.phone ? `<a class="chip" href="tel:${a.phone}">📞 ${a.phone}</a>` : ""}
+              ${a.whatsapp_url ? `<a class="chip" target="_blank" href="${a.whatsapp_url}">واتساب</a>` : ""}
+              ${a.facebook_url ? `<a class="chip" target="_blank" href="${a.facebook_url}">فيسبوك</a>` : ""}
+              ${a.tiktok_url ? `<a class="chip" target="_blank" href="${a.tiktok_url}">تيك توك</a>` : ""}
+            </div>
+            <div style="margin-top:auto; display:flex; gap:8px; flex-wrap:wrap; padding-top:8px;">
+              ${isAdmin
+                ? `<button class="btn btn-outline" onclick="editArtisan('${a.id}')">تعديل</button><button class="btn btn-danger" onclick="deleteArtisan('${a.id}')">حذف</button>`
+                : `<button class="btn btn-primary" style="width:100%;" onclick="openDetails('${a.id}')">عرض الملف والمعرض (${galleryCount}/20)</button>`}
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    function openDetails(id) {
+      const a = artisans.find(x => x.id === id);
+      if (!a) return;
+      const gallery = a.gallery || [];
+      document.getElementById("detailTitle").textContent = a.full_name;
+      document.getElementById("detailBody").innerHTML = `
+        <div class="cover" style="border-radius:16px; height:190px; margin-bottom:14px;">${a.cover_url ? `<img src="${a.cover_url}" alt="كارت فيزيت" />` : ""}</div>
+        <p style="margin:0 0 8px; font-weight:800; color:var(--copper);">${a.category}${a.specialty_fr ? ` • ${a.specialty_fr}` : ""}</p>
+        ${a.services_description ? `<p style="margin:0 0 12px; color:#334155;">${a.services_description}</p>` : ""}
+        <div class="social-row">
+          ${a.phone ? `<a class="chip" href="tel:${a.phone}">📞 ${a.phone}</a>` : ""}
+          ${a.whatsapp_url ? `<a class="chip" target="_blank" href="${a.whatsapp_url}">واتساب</a>` : ""}
+          ${a.facebook_url ? `<a class="chip" target="_blank" href="${a.facebook_url}">فيسبوك</a>` : ""}
+          ${a.tiktok_url ? `<a class="chip" target="_blank" href="${a.tiktok_url}">تيك توك</a>` : ""}
+        </div>
+        <h4 style="margin:16px 0 6px; font-family:'Tajawal',sans-serif;">معرض الأعمال (${gallery.length}/20)</h4>
+        <div class="gallery-grid">
+          ${gallery.length ? gallery.map(src => `<div class="gallery-thumb"><img src="${src}" alt="عمل" /></div>`).join("") : `<p style="color:var(--muted);">لا توجد صور أعمال بعد.</p>`}
+        </div>
+      `;
+      document.getElementById("detailModal").classList.add("open");
+    }
+
+    function renderAdminGrid() {
+      const grid = document.getElementById("adminArtisansGrid");
+      grid.innerHTML = artisans.length ? artisans.map(a => buildProfileCard(a, true)).join("") : `<div class="empty-state"><h4>لا يوجد حرفيون مضافون بعد</h4></div>`;
+    }
+
+    function renderDraftGallery() {
+      const wrap = document.getElementById("editGalleryPreviewWrap");
+      const box = document.getElementById("editGalleryPreview");
+      if (!draftGallery.length) return wrap.classList.add("hidden");
+      wrap.classList.remove("hidden");
+      box.innerHTML = draftGallery.map((src, i) => `
+        <div class="gallery-thumb">
+          <img src="${src}" alt="عمل" />
+          <button type="button" class="del-photo-btn" onclick="removeDraftPhoto(${i})">✕</button>
+        </div>
+      `).join("");
+    }
+
+    function removeDraftPhoto(i) {
+      draftGallery.splice(i, 1);
+      renderDraftGallery();
+    }
+
+    function editArtisan(id) {
+      const a = artisans.find(x => x.id === id);
+      if (!a) return;
+      document.getElementById("formHeading").textContent = `تعديل الحرفي: ${a.full_name}`;
+      document.getElementById("editId").value = a.id;
+      document.getElementById("fullName").value = a.full_name || "";
+      document.getElementById("categorySelect").value = a.category || categories[0].id;
+      document.getElementById("specialtyFr").value = a.specialty_fr || "";
+      document.getElementById("phone").value = a.phone || "";
+      document.getElementById("whatsappUrl").value = a.whatsapp_url || "";
+      document.getElementById("facebookUrl").value = a.facebook_url || "";
+      document.getElementById("tiktokUrl").value = a.tiktok_url || "";
+      document.getElementById("searchKeywords").value = a.search_keywords || "";
+      document.getElementById("servicesDesc").value = a.services_description || "";
+      draftGallery = [...(a.gallery || [])];
+      renderDraftGallery();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    async function deleteArtisan(id) {
+      if (!confirm("هل تريد حذف هذا الحرفي؟")) return;
+      if (sb) {
+        const { error } = await sb.from("artisans").delete().eq("id", id);
+        if (error) console.warn("Supabase delete error:", error);
+      }
+      artisans = artisans.filter(x => x.id !== id);
+      saveArtisans();
+      renderAdminGrid();
+      renderCategories();
+    }
+
+    document.getElementById("galleryFiles").addEventListener("change", async (e) => {
+      const files = [...e.target.files];
+      const remaining = Math.max(0, 20 - draftGallery.length);
+      for (const f of files.slice(0, remaining)) {
+        draftGallery.push(await fileToDataUrl(f));
+      }
+      renderDraftGallery();
+      e.target.value = "";
+    });
+
+    document.getElementById("artisanForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const id = document.getElementById("editId").value || null;
+      const existing = id ? artisans.find(x => x.id === id) : null;
+      const statusEl = document.getElementById("formStatus");
+      statusEl.textContent = "جاري رفع الصور وحفظ البيانات...";
+      const avatarFile = document.getElementById("avatarFile").files[0];
+      const coverFile = document.getElementById("coverFile").files[0];
+      let avatar_url = existing?.avatar_url || "";
+      let cover_url = existing?.cover_url || "";
+      let uploadedGallery = [];
+
+      try {
+        if (avatarFile) avatar_url = await uploadImageToSupabase(avatarFile, "avatars");
+        if (coverFile) cover_url = await uploadImageToSupabase(coverFile, "covers");
+        for (const item of draftGallery.slice(0, 20)) {
+          uploadedGallery.push(await uploadImageToSupabase(item, "gallery"));
+        }
+      } catch (err) {
+        avatar_url = avatarFile ? await fileToDataUrl(avatarFile) : avatar_url;
+        cover_url = coverFile ? await fileToDataUrl(coverFile) : cover_url;
+        uploadedGallery = draftGallery.slice(0, 20);
+        console.warn("Storage upload fallback to local:", err);
+      }
+
+      const record = {
+        id: id || ("a-" + Date.now()),
+        full_name: document.getElementById("fullName").value.trim(),
+        category: document.getElementById("categorySelect").value,
+        specialty_fr: document.getElementById("specialtyFr").value.trim(),
+        phone: document.getElementById("phone").value.trim(),
+        whatsapp_url: document.getElementById("whatsappUrl").value.trim(),
+        facebook_url: document.getElementById("facebookUrl").value.trim(),
+        tiktok_url: document.getElementById("tiktokUrl").value.trim(),
+        search_keywords: document.getElementById("searchKeywords").value.trim(),
+        services_description: document.getElementById("servicesDesc").value.trim(),
+        avatar_url,
+        cover_url,
+        gallery: uploadedGallery
+      };
+
+      if (sb) {
+        const { error } = await sb.from("artisans").upsert(record, { onConflict: "id" });
+        if (error) console.warn("Supabase upsert error:", error);
+      }
+
+      if (id) artisans = artisans.map(x => x.id === id ? record : x);
+      else artisans.unshift(record);
+      saveArtisans();
+      statusEl.textContent = sb ? "تم حفظ الحرفي وصوره في Supabase بنجاح." : "تم حفظ الحرفي محلياً.";
+      resetForm();
+      renderAdminGrid();
+      renderCategories();
+    });
+
+    function resetForm() {
+      document.getElementById("formHeading").textContent = "إضافة حرفي جديد";
+      document.getElementById("artisanForm").reset();
+      document.getElementById("editId").value = "";
+      draftGallery = [];
+      renderDraftGallery();
+    }
+    document.getElementById("resetFormBtn").onclick = () => {
+      resetForm();
+      document.getElementById("formStatus").textContent = "";
+    };
+
+    document.getElementById("openAdminBtn").onclick = () => {
+      document.getElementById("passError").textContent = "";
+      document.getElementById("adminPassInput").value = "";
+      document.getElementById("passwordModal").classList.add("open");
+    };
+    document.getElementById("closePassModal").onclick = () => document.getElementById("passwordModal").classList.remove("open");
+    document.getElementById("confirmPassBtn").onclick = () => {
+      if (document.getElementById("adminPassInput").value === ADMIN_PASSWORD) {
+        document.getElementById("passwordModal").classList.remove("open");
+        document.getElementById("categoriesView").classList.add("hidden");
+        document.getElementById("artisansView").classList.add("hidden");
+        document.getElementById("adminView").classList.remove("hidden");
+        renderCategoryOrderList();
+        renderAdminGrid();
+      } else {
+        document.getElementById("passError").textContent = "كلمة السر غير صحيحة.";
+      }
+    };
+
+    document.getElementById("saveBrandingBtn").onclick = async () => {
+      const statusEl = document.getElementById("brandStatus");
+      statusEl.textContent = "جاري حفظ الهوية...";
+      const cityFile = document.getElementById("cityPhotoInput").files[0];
+      const logoFile = document.getElementById("pageLogoInput").files[0];
+      try {
+        if (cityFile) brandState.cityPhoto = await uploadImageToSupabase(cityFile, "brading");
+        if (logoFile) brandState.pageLogo = await uploadImageToSupabase(logoFile, "brading");
+      } catch (err) {
+        if (cityFile) brandState.cityPhoto = await fileToDataUrl(cityFile);
+        if (logoFile) brandState.pageLogo = await fileToDataUrl(logoFile);
+      }
+      if (sb) {
+        await sb.from("site_settings").upsert([
+          { key: "city_banner_url", value: brandState.cityPhoto, updated_at: new Date().toISOString() },
+          { key: "page_logo_url", value: brandState.pageLogo, updated_at: new Date().toISOString() }
+        ], { onConflict: "key" });
+      }
+      saveBrand();
+      applyBrand();
+      statusEl.textContent = "تم حفظ صورة البلدية والشعار في Supabase.";
+    };
+
+    document.getElementById("exitAdminBtn").onclick = goHome;
+    document.getElementById("backToCatsBtn").onclick = goHome;
+    document.getElementById("goHomeBrand").onclick = goHome;
+    document.getElementById("closeDetailModal").onclick = () => document.getElementById("detailModal").classList.remove("open");
+
+    const searchInput = document.getElementById("globalSearch");
+    searchInput.addEventListener("input", (e) => {
+      renderCategories(e.target.value);
+      renderSuggestions(e.target.value);
+    });
+    document.addEventListener("click", (e) => {
+      if (!e.target.closest(".search-wrapper")) document.getElementById("suggestionsBox").classList.add("hidden");
+    });
+
+    loadAll();
+    applyBrand();
+    populateCategorySelect();
+    renderCategories();
+    syncFromSupabase().then(() => {
+      renderCategories(document.getElementById("globalSearch").value);
+      if (activeCategory) openCategory(activeCategory);
+      if (!document.getElementById("adminView").classList.contains("hidden")) renderAdminGrid();
+    });
+  </script>
+</body>
+</html>
