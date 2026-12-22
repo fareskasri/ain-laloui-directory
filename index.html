@@ -6,44 +6,87 @@
   <title>دليل حرفيي عين العلوي</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Tajawal:wght@500;700;800;900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #eef2f7;
+      --canvas: #f5f7fb;
       --surface: #ffffff;
-      --surface-soft: #e6ecf4;
-      --navy: #0f2342;
-      --navy-deep: #09162b;
-      --copper: #c86d2d;
-      --copper-soft: rgba(200, 109, 45, 0.14);
-      --text: #0f172a;
-      --muted: #5b6b82;
-      --border: rgba(15, 35, 66, 0.11);
+      --surface-elevated: #fcfdff;
+      --surface-muted: #eef2f7;
+      --rail-navy: #0f172a;
+      --rail-blue: #1e3a8a;
+      --accent: #2563eb;
+      --accent-soft: rgba(37, 99, 235, 0.08);
+      --accent-emerald: #059669;
+      --accent-violet: #4f46e5;
+      --accent-coral: #dc2626;
+      --ink: #0f172a;
+      --ink-secondary: #334155;
+      --muted: #64748b;
+      --hairline: #e2e8f0;
+      --hairline-strong: #cbd5e1;
       --danger: #dc2626;
-      --radius: 22px;
-      --shadow-sm: 0 4px 16px rgba(9, 22, 43, 0.06);
-      --shadow-md: 0 14px 34px rgba(9, 22, 43, 0.12);
+      --r-shell: 14px;
+      --r-card: 12px;
+      --r-ctrl: 8px;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04);
+      --shadow-md: 0 8px 24px -6px rgba(15, 23, 42, 0.07), 0 2px 6px -1px rgba(15, 23, 42, 0.04);
+      --shadow-lg: 0 24px 48px -12px rgba(15, 23, 42, 0.14), 0 4px 12px -2px rgba(15, 23, 42, 0.06);
+      --ease: cubic-bezier(0.16, 1, 0.3, 1);
     }
 
     * { box-sizing: border-box; }
-    html, body { margin: 0; padding: 0; }
+    html, body { margin: 0; padding: 0; scroll-behavior: smooth; }
     body {
-      font-family: "IBM Plex Sans Arabic", "Tajawal", system-ui, sans-serif;
-      background:
-        radial-gradient(circle at 10% 6%, rgba(15, 35, 66, 0.07), transparent 36%),
-        radial-gradient(circle at 90% 10%, rgba(200, 109, 45, 0.07), transparent 32%),
-        var(--bg);
-      color: var(--text);
-      line-height: 1.65;
+      font-family: "Tajawal", system-ui, sans-serif;
+      background-color: var(--canvas);
+      background-image:
+        radial-gradient(ellipse 900px 420px at 50% -60px, rgba(37, 99, 235, 0.09), transparent 70%),
+        radial-gradient(ellipse 600px 300px at 12% 18%, rgba(79, 70, 229, 0.05), transparent 65%);
+      color: var(--ink);
+      line-height: 1.68;
       min-height: 100vh;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
     }
 
+    /* Minimal ambient depth */
+    .workspace-backdrop { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+    .float-shape {
+      position: absolute;
+      border-radius: 999px;
+      filter: blur(72px);
+      opacity: 0.35;
+      animation: ambientFloat 22s ease-in-out infinite alternate;
+    }
+    .shape-a { width: 340px; height: 340px; top: 140px; left: -120px; background: rgba(37, 99, 235, 0.14); }
+    .shape-b { width: 280px; height: 280px; bottom: -80px; right: -90px; background: rgba(15, 23, 42, 0.08); animation-delay: -9s; }
+    @keyframes ambientFloat {
+      0% { transform: translate3d(0, 0, 0); }
+      100% { transform: translate3d(24px, -22px, 0); }
+    }
+
+    /* Global SaaS Hero Frame */
     .city-banner {
       position: relative;
-      height: 230px;
-      background: linear-gradient(135deg, var(--navy-deep), var(--navy));
+      z-index: 2;
+      width: 100%;
+      height: 250px;
+      background: var(--rail-navy);
       overflow: hidden;
-      border-bottom: 1px solid rgba(255,255,255,0.14);
+      box-shadow: var(--shadow-md);
+      animation: heroIn 0.7s var(--ease) both;
+    }
+    .city-banner-inner {
+      position: relative;
+      max-width: 1160px;
+      margin: 0 auto;
+      width: 100%;
+      height: 100%;
+    }
+    @keyframes heroIn {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
     }
     .city-banner-bg {
       position: absolute;
@@ -51,9 +94,13 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
-      opacity: 1;
-      filter: contrast(1.04) saturate(1.05);
+      opacity: 0.82;
+      animation: slowPan 28s ease-in-out infinite alternate;
       pointer-events: none;
+    }
+    @keyframes slowPan {
+      0% { transform: scale(1.01) translate3d(0, 0, 0); }
+      100% { transform: scale(1.06) translate3d(-8px, -3px, 0); }
     }
     .city-banner-scrim {
       position: relative;
@@ -62,148 +109,256 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      padding: 14px 0 18px;
+      padding: 18px 22px;
       background: linear-gradient(
         180deg,
-        rgba(9, 22, 43, 0.52) 0%,
-        rgba(9, 22, 43, 0.12) 48%,
-        rgba(9, 22, 43, 0.72) 100%
+        rgba(15, 23, 42, 0.72) 0%,
+        rgba(15, 23, 42, 0.45) 55%,
+        rgba(15, 23, 42, 0.84) 100%
       );
     }
-    .wrap {
-      max-width: 1140px;
-      margin: 0 auto;
-      padding: 0 16px;
-      width: 100%;
-    }
-    .topbar-inner {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-    }
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 11px;
-      cursor: pointer;
-    }
+    .wrap { max-width: 1160px; margin: 0 auto; padding: 0 16px; width: 100%; position: relative; z-index: 2; }
+    .city-banner-scrim .wrap { padding: 0; }
+    .topbar-inner { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .brand { display: flex; align-items: center; gap: 12px; cursor: pointer; }
     .page-logo-square {
       width: 44px;
       height: 44px;
-      border-radius: 11px;
-      background: rgba(255, 255, 255, 0.18);
-      border: 1.5px solid rgba(255, 255, 255, 0.55);
-      backdrop-filter: blur(8px);
+      border-radius: 10px;
+      background: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.4);
       display: grid;
       place-items: center;
       overflow: hidden;
       flex-shrink: 0;
-      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.28);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+      transition: transform 0.25s var(--ease);
     }
-    .page-logo-square img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-    .page-logo-fallback {
-      font-family: "Tajawal", sans-serif;
-      font-weight: 900;
-      font-size: 1rem;
-      color: #fff;
-    }
+    .brand:hover .page-logo-square { transform: scale(1.03); }
+    .page-logo-square img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .page-logo-fallback { font-family: "Tajawal", system-ui, sans-serif; font-weight: 800; font-size: 1.05rem; color: var(--rail-navy); }
     .brand-title {
       margin: 0;
-      font-family: "Tajawal", sans-serif;
-      font-size: 1.2rem;
-      font-weight: 900;
+      font-family: "Tajawal", system-ui, sans-serif;
+      font-size: 1.22rem;
+      font-weight: 800;
       color: #fff;
-      text-shadow: 0 2px 10px rgba(0,0,0,0.45);
+      letter-spacing: -0.015em;
       line-height: 1.2;
     }
-    .brand-sub {
-      margin: 0;
-      font-size: 0.78rem;
-      color: rgba(255, 255, 255, 0.92);
-      font-weight: 600;
-      text-shadow: 0 1px 6px rgba(0,0,0,0.45);
-    }
+    .brand-sub { margin: 2px 0 0; font-size: 0.76rem; color: rgba(241, 245, 249, 0.8); font-weight: 500; }
     .icon-square-btn {
-      width: 40px;
-      height: 40px;
-      border-radius: 11px;
-      border: 1.5px solid rgba(255, 255, 255, 0.45);
-      background: rgba(9, 22, 43, 0.65);
+      width: 38px;
+      height: 38px;
+      border-radius: var(--r-ctrl);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      background: rgba(255, 255, 255, 0.12);
+      backdrop-filter: blur(10px);
       color: #fff;
       display: grid;
       place-items: center;
       cursor: pointer;
-      backdrop-filter: blur(8px);
-      transition: all 0.2s ease;
+      transition: all 0.2s var(--ease);
       flex-shrink: 0;
     }
-    .icon-square-btn:hover {
-      background: var(--copper);
-      border-color: var(--copper);
-      transform: translateY(-1px);
+    .icon-square-btn:hover { background: #fff; color: var(--rail-navy); }
+100% { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
     }
-    .city-pill {
+100% { box-shadow: 0 12px 28px rgba(15, 23, 42, 0.34), 0 0 18px rgba(96, 165, 250, 0.35); }
+    }
+50% { transform: scale(1.35); opacity: 0.65; }
+    }
+    .banner-meta-stack {
+      display: flex;
+      align-items: center;
+    }
+    .banner-designer {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 6px;
+      width: fit-content;
+      padding: 6px 16px;
+      border-radius: 11px;
+      font-size: 0.73rem;
+      color: #ffffff;
+      font-weight: 500;
+      letter-spacing: 0.01em;
+      background: linear-gradient(135deg, rgba(30, 58, 138, 0.82), rgba(37, 99, 235, 0.65));
+      border: 1px solid rgba(191, 219, 254, 0.42);
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+      backdrop-filter: blur(8px);
+      text-shadow: 0 0 10px rgba(255, 255, 255, 0.42), 0 1px 4px rgba(15, 23, 42, 0.65);
+      animation: softDesignerGlow 4.2s ease-in-out infinite alternate;
+    }
+    @keyframes softDesignerGlow {
+      0% {
+        color: rgba(248, 250, 252, 0.9);
+        text-shadow: 0 0 6px rgba(255, 255, 255, 0.25), 0 1px 5px rgba(15, 23, 42, 0.75);
+      }
+      100% {
+        color: #ffffff;
+        text-shadow: 0 0 14px rgba(255, 255, 255, 0.62), 0 0 2px rgba(191, 219, 254, 0.5), 0 1px 6px rgba(15, 23, 42, 0.85);
+      }
+    }
+
+    /* Sleek Ticker Strip */
+    .artisan-ticker-wrap {
+      position: relative;
+      z-index: 2;
+      max-width: 1160px;
+      margin: 10px auto 0;
+      border-radius: var(--r-card);
+      overflow: hidden;
+      padding: 8px 0;
+      background: var(--surface);
+      border: 1px solid var(--hairline);
+      box-shadow: var(--shadow-sm);
+      direction: ltr;
+    }
+    .artisan-ticker-track {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      width: max-content;
+      animation: tickerLeftToRight 34s linear infinite;
+      will-change: transform;
+    }
+    .artisan-ticker-wrap:hover .artisan-ticker-track,
+    .artisan-ticker-wrap:active .artisan-ticker-track { animation-play-state: paused; }
+    @keyframes tickerLeftToRight {
+      0% { transform: translateX(-50%); }
+      100% { transform: translateX(0%); }
+    }
+    .ticker-card {
+      width: 120px;
+      height: 54px;
+      padding: 5px 7px;
+      border-radius: var(--r-ctrl);
+      background: var(--surface-elevated);
+      border: 1px solid var(--hairline);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      flex-shrink: 0;
+      text-align: right;
+      direction: rtl;
+      transition: border-color 0.2s ease, transform 0.2s var(--ease);
+    }
+    .ticker-card:hover { border-color: var(--accent); transform: translateY(-1px); }
+    .ticker-avatar {
+      width: 30px;
+      height: 42px;
+      border-radius: 5px;
+      background: var(--surface-muted);
+      border: 1px solid var(--hairline);
+      overflow: hidden;
+      flex-shrink: 0;
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      font-size: 0.78rem;
+      color: var(--rail-navy);
+    }
+    .ticker-avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .ticker-info { min-width: 0; flex: 1; display: flex; flex-direction: column; justify-content: center; line-height: 1.18; }
+    .ticker-name { font-family: "Tajawal", system-ui, sans-serif; font-size: 0.68rem; font-weight: 700; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .ticker-craft { margin-top: 2px; font-size: 0.56rem; font-weight: 500; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .ticker-empty { direction: rtl; padding: 0 18px; font-size: 0.8rem; font-weight: 500; color: var(--muted); }
+
+    /* Architectural Command Hero Board */
+    .hero-board {
+      margin-top: 14px;
+      display: grid;
+      grid-template-columns: 1fr;
+      background: var(--surface);
+      border: 1px solid var(--hairline);
+      border-radius: 14px;
+      box-shadow: var(--shadow-md);
+      overflow: hidden;
+      animation: fadeUp 0.6s var(--ease) 0.08s both;
+    }
+    @media (min-width: 900px) {
+      .hero-board { grid-template-columns: 360px 1fr; }
+    }
+    .hero-rail {
+      position: relative;
+      background: linear-gradient(145deg, #0b1324 0%, #162b59 60%, #1d4ed8 140%);
+      color: #fff;
+      padding: 24px 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 8px;
+      border-bottom: 1px solid rgba(255,255,255,0.12);
+    }
+    @media (min-width: 900px) {
+      .hero-rail {
+        border-bottom: none;
+        border-inline-end: 1px solid rgba(255,255,255,0.14);
+      }
+    }
+    .hero-rail-badge {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 5px 13px;
-      border-radius: 999px;
-      background: rgba(9, 22, 43, 0.72);
-      border: 1px solid rgba(255, 255, 255, 0.26);
-      font-size: 0.8rem;
-      font-weight: 700;
-      color: #fff;
-      backdrop-filter: blur(6px);
       width: fit-content;
+      padding: 3px 10px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: #dbeafe;
     }
-
-    .hero {
-      padding: 24px 0 14px;
-      text-align: center;
-    }
-    .hero h2 {
-      margin: 0;
-      font-family: "Tajawal", sans-serif;
-      font-size: clamp(1.45rem, 3.2vw, 2.05rem);
+    .hero-rail h2 {
+      margin: 2px 0 0;
+      font-family: "Tajawal", system-ui, sans-serif;
+      font-size: 1.32rem;
       font-weight: 900;
-      color: var(--navy);
+      line-height: 1.35;
+      letter-spacing: -0.015em;
     }
-    .hero p {
-      margin: 6px auto 16px;
-      max-width: 580px;
-      color: var(--muted);
-      font-size: 0.94rem;
-      font-weight: 500;
+    .hero-rail p {
+      margin: 0;
+      font-size: 0.84rem;
+      color: rgba(226, 232, 240, 0.82);
     }
-    .search-wrapper {
-      position: relative;
-      max-width: 640px;
-      margin: 0 auto;
-    }
-    .search-shell {
+    .hero-canvas {
       background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 6px;
+      padding: 24px 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 10px;
+    }
+    .hero-canvas-label { font-family: "Tajawal", system-ui, sans-serif; font-size: 0.94rem; font-weight: 700; color: var(--ink); }
+    .search-wrapper { position: relative; }
+    .search-shell {
+      background: var(--surface-elevated);
+      border: 1px solid var(--hairline-strong);
+      border-radius: 10px;
+      padding: 4px 12px;
       display: flex;
       align-items: center;
-      box-shadow: var(--shadow-sm);
+      transition: all 0.2s var(--ease);
+    }
+    .search-shell:focus-within {
+      background: #fff;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 4px var(--accent-soft);
     }
     .search-shell input {
       border: none;
       outline: none;
       flex: 1;
-      padding: 10px 12px;
-      font-family: inherit;
-      font-size: 0.95rem;
+      padding: 10px 8px;
+      font-family: "Tajawal", system-ui, sans-serif;
+      font-size: 0.94rem;
       background: transparent;
-      color: var(--text);
+      color: var(--ink);
     }
     .suggestions-box {
       position: absolute;
@@ -211,352 +366,314 @@
       left: 0;
       right: 0;
       background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      box-shadow: var(--shadow-md);
+      border: 1px solid var(--hairline-strong);
+      border-radius: var(--r-card);
+      box-shadow: var(--shadow-lg);
       z-index: 45;
       overflow: hidden;
       text-align: right;
     }
     .suggestion-item {
-      padding: 11px 14px;
+      padding: 10px 14px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
       cursor: pointer;
-      border-bottom: 1px solid rgba(15, 35, 66, 0.05);
+      border-bottom: 1px solid var(--hairline);
     }
     .suggestion-item:last-child { border-bottom: none; }
-    .suggestion-item:hover { background: var(--surface-soft); }
-    .sug-main { font-weight: 700; font-size: 0.92rem; color: var(--navy); }
-    .sug-sub { font-size: 0.78rem; color: var(--muted); }
-    .sug-tag {
-      font-size: 0.74rem;
-      font-weight: 700;
-      padding: 2px 9px;
-      border-radius: 999px;
-      background: var(--copper-soft);
-      color: var(--copper);
-    }
+    .suggestion-item:hover { background: var(--canvas); }
+    .sug-main { font-family: "Tajawal", system-ui, sans-serif; font-weight: 700; font-size: 0.9rem; color: var(--ink); }
+    .sug-sub { font-size: 0.76rem; color: var(--muted); }
+    .sug-tag { font-size: 0.7rem; font-weight: 600; padding: 2px 8px; border-radius: 6px; background: var(--accent-soft); color: var(--accent); }
 
     .section-head {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      margin: 22px 0 14px;
+      margin: 24px 0 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--hairline);
       flex-wrap: wrap;
     }
     .section-head h3 {
       margin: 0;
-      font-family: "Tajawal", sans-serif;
-      font-size: 1.15rem;
+      font-family: "Tajawal", system-ui, sans-serif;
+      font-size: 1.08rem;
       font-weight: 800;
-      color: var(--navy);
+      color: var(--ink);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .section-head h3::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 2px;
+      background: var(--accent);
     }
     .back-btn {
-      border: 1px solid var(--border);
+      border: 1px solid var(--hairline-strong);
       background: var(--surface);
-      color: var(--navy);
-      padding: 8px 14px;
-      border-radius: 12px;
-      font-family: inherit;
+      color: var(--ink);
+      padding: 6px 13px;
+      border-radius: var(--r-ctrl);
+      font-family: "Tajawal", system-ui, sans-serif;
       font-weight: 700;
-      font-size: 0.88rem;
+      font-size: 0.84rem;
       cursor: pointer;
-      box-shadow: var(--shadow-sm);
+      transition: all 0.2s var(--ease);
     }
+    .back-btn:hover { border-color: var(--accent); color: var(--accent); }
 
+    /* Global SaaS Bento Grid with sheen sweep */
     .categories-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 14px;
-      padding-bottom: 52px;
+      gap: 12px;
+      padding-bottom: 60px;
     }
-    @media (min-width: 768px) {
+    @media (min-width: 820px) {
       .categories-grid {
-        grid-template-columns: repeat(4, minmax(0, 1fr));
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+        grid-auto-flow: dense;
       }
+      .cat-card { grid-column: span 2; }
+      .cat-card--wide { grid-column: span 3; }
     }
     .cat-card {
+      position: relative;
       background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 18px 14px;
-      text-align: center;
+      border: 1px solid var(--hairline);
+      border-radius: var(--r-card);
+      padding: 18px;
       cursor: pointer;
+      overflow: hidden;
       box-shadow: var(--shadow-sm);
-      transition: all 0.22s ease;
+      transition: transform 0.28s var(--ease), box-shadow 0.28s var(--ease), border-color 0.25s ease;
       display: flex;
       flex-direction: column;
-      align-items: center;
-      gap: 7px;
+      justify-content: space-between;
+      gap: 14px;
+      animation: cardIn 0.5s var(--ease) both;
+      animation-delay: calc(var(--i, 0) * 28ms);
     }
-    .cat-card:hover {
-      transform: translateY(-4px);
-      box-shadow: var(--shadow-md);
-      border-color: rgba(200, 109, 45, 0.4);
+    .cat-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      inset-inline-start: -100%;
+      width: 60%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(37, 99, 235, 0.05), transparent);
+      transition: inset-inline-start 0.6s var(--ease);
+      pointer-events: none;
     }
+    .cat-card:hover::before { inset-inline-start: 120%; }
+    .cat-card::after {
+      content: "";
+      position: absolute;
+      inset-inline-start: 0;
+      top: 0;
+      bottom: 0;
+      width: 3px;
+      background: var(--accent);
+      opacity: 0;
+      transition: opacity 0.22s ease;
+    }
+    .cat-card:hover::after { opacity: 1; }
+    .cat-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); border-color: rgba(37, 99, 235, 0.35); }
+    .cat-top-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
     .cat-icon {
-      width: 54px;
-      height: 54px;
-      border-radius: 16px;
-      background: linear-gradient(145deg, #e7eef8, #d6e2f2);
+      width: 40px;
+      height: 40px;
+      border-radius: var(--r-ctrl);
+      background: var(--canvas);
+      border: 1px solid var(--hairline);
       display: grid;
       place-items: center;
-      font-size: 1.55rem;
+      font-size: 1.25rem;
     }
-    .cat-name { font-family: "Tajawal", sans-serif; font-weight: 800; font-size: 0.98rem; color: var(--navy); margin: 0; }
-    .cat-fr { font-size: 0.76rem; font-weight: 600; color: var(--muted); direction: ltr; margin-top: -3px; }
     .cat-count {
-      font-size: 0.75rem;
+      font-size: 0.72rem;
       font-weight: 700;
-      color: var(--copper);
-      background: var(--copper-soft);
-      padding: 2px 10px;
+      padding: 3px 8px;
       border-radius: 999px;
+      background: rgba(5, 150, 105, 0.1);
+      color: var(--accent-emerald);
     }
+    .cat-card:nth-child(3n+2) .cat-count { background: rgba(79, 70, 229, 0.1); color: var(--accent-violet); }
+    .cat-card:nth-child(3n) .cat-count { background: rgba(220, 38, 38, 0.1); color: var(--accent-coral); }
+    .cat-name { margin: 0; font-family: "Tajawal", system-ui, sans-serif; font-weight: 800; font-size: 0.98rem; color: var(--ink); letter-spacing: -0.01em; }
+    .cat-fr { font-size: 0.75rem; font-weight: 500; color: var(--muted); direction: ltr; text-align: right; margin-top: 2px; }
 
-    .artisans-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
-      gap: 20px;
-      padding-bottom: 56px;
-    }
+    .artisans-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 16px; padding-bottom: 58px; }
     .profile-card {
       background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
+      border: 1px solid var(--hairline);
+      border-radius: var(--r-card);
       overflow: hidden;
       box-shadow: var(--shadow-sm);
       display: flex;
       flex-direction: column;
+      transition: transform 0.28s var(--ease), box-shadow 0.28s var(--ease);
+      animation: cardIn 0.48s var(--ease) both;
     }
-    .cover {
-      height: 150px;
-      background: linear-gradient(135deg, var(--navy), #2b4c7e);
-      position: relative;
-      overflow: hidden;
-    }
+    .profile-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); }
+    .cover { height: 148px; background: linear-gradient(135deg, var(--rail-navy), var(--rail-blue)); position: relative; overflow: hidden; }
     .cover img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .avatar-wrap { padding: 0 18px; margin-top: -42px; position: relative; z-index: 2; }
+    .avatar-wrap { padding: 0 18px; margin-top: -38px; position: relative; z-index: 2; }
     .avatar-img {
-      width: 82px;
-      height: 82px;
-      border-radius: 50%;
-      border: 4px solid #fff;
-      background: #e2eaf4;
+      width: 74px;
+      height: 74px;
+      border-radius: 10px;
+      border: 3px solid #fff;
+      background: var(--surface-muted);
       object-fit: cover;
-      box-shadow: 0 8px 18px rgba(9, 22, 43, 0.16);
+      box-shadow: var(--shadow-md);
       display: grid;
       place-items: center;
-      font-weight: 900;
-      font-size: 1.45rem;
-      color: var(--navy);
+      font-family: "Tajawal", system-ui, sans-serif;
+      font-weight: 800;
+      font-size: 1.35rem;
+      color: var(--rail-navy);
       overflow: hidden;
     }
     .avatar-img img { width: 100%; height: 100%; object-fit: cover; }
-    .profile-body { padding: 12px 18px 18px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
-    .p-name { margin: 0; font-family: "Tajawal", sans-serif; font-size: 1.12rem; font-weight: 900; color: var(--navy); }
-    .p-spec { font-size: 0.85rem; font-weight: 700; color: var(--copper); }
-    .p-desc { margin: 0; font-size: 0.88rem; color: #475569; }
-    .social-row { display: flex; flex-wrap: wrap; gap: 7px; }
+    .profile-body { padding: 12px 18px 18px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+    .p-name { margin: 0; font-family: "Tajawal", system-ui, sans-serif; font-size: 1.08rem; font-weight: 800; color: var(--ink); }
+    .p-spec { font-size: 0.82rem; font-weight: 700; color: var(--accent); }
+    .p-desc { margin: 0; font-size: 0.86rem; color: var(--muted); }
+    .social-row { display: flex; flex-wrap: wrap; gap: 6px; }
     .chip {
-      padding: 6px 11px;
-      border-radius: 10px;
-      background: var(--surface-soft);
-      color: var(--navy);
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: var(--canvas);
+      color: var(--ink-secondary);
       text-decoration: none;
-      font-size: 0.8rem;
-      font-weight: 700;
+      font-size: 0.78rem;
+      font-weight: 600;
+      border: 1px solid var(--hairline);
+      transition: border-color 0.2s ease;
     }
+    .chip:hover { border-color: var(--accent); color: var(--accent); }
     .btn {
       border: none;
-      border-radius: 12px;
-      padding: 10px 16px;
-      font-family: inherit;
+      border-radius: var(--r-ctrl);
+      padding: 9px 15px;
+      font-family: "Tajawal", system-ui, sans-serif;
       font-weight: 700;
-      font-size: 0.9rem;
+      font-size: 0.86rem;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 6px;
+      transition: all 0.2s var(--ease);
     }
-    .btn-primary { background: var(--navy); color: #fff; }
-    .btn-copper { background: var(--copper); color: #fff; }
-    .btn-outline { background: #fff; color: var(--navy); border: 1px solid var(--border); }
-    .btn-danger { background: #fee2e2; color: var(--danger); }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-primary { background: var(--rail-navy); color: #fff; }
+    .btn-primary:hover { background: var(--accent); }
+    .btn-copper { background: var(--accent-emerald); color: #fff; }
+    .btn-outline { background: var(--surface); color: var(--ink); border: 1px solid var(--hairline-strong); }
+    .btn-danger { background: #fef2f2; color: var(--danger); border: 1px solid #fecaca; }
 
-    .empty-state {
-      background: var(--surface);
-      border: 1px dashed rgba(15, 35, 66, 0.18);
-      border-radius: 20px;
-      padding: 38px 20px;
-      text-align: center;
-      color: var(--muted);
-      grid-column: 1 / -1;
-    }
-
-    .panel {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 20px;
-      box-shadow: var(--shadow-sm);
-      margin-bottom: 18px;
-    }
-    .panel h4 {
-      margin: 0 0 12px;
-      font-family: "Tajawal", sans-serif;
-      font-size: 1.02rem;
-      font-weight: 800;
-      color: var(--navy);
-    }
-    .form-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 12px;
-    }
-    label { display: block; font-size: 0.83rem; font-weight: 700; margin-bottom: 4px; color: var(--navy); }
-    input, select, textarea {
-      width: 100%;
-      padding: 10px 12px;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      font-family: inherit;
-      font-size: 0.92rem;
-      background: #f8fafc;
-      color: var(--text);
-      outline: none;
-    }
+    .empty-state { background: var(--surface); border: 1px dashed var(--hairline-strong); border-radius: var(--r-card); padding: 36px 20px; text-align: center; color: var(--muted); grid-column: 1 / -1; }
+    .panel { background: var(--surface); border: 1px solid var(--hairline); border-radius: var(--r-card); padding: 20px; box-shadow: var(--shadow-sm); margin-bottom: 16px; }
+    .panel h4 { margin: 0 0 12px; font-family: "Tajawal", system-ui, sans-serif; font-size: 0.98rem; font-weight: 800; color: var(--ink); }
+    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+    label { display: block; font-family: "Tajawal", system-ui, sans-serif; font-size: 0.8rem; font-weight: 700; margin-bottom: 4px; color: var(--ink-secondary); }
+    input, select, textarea { width: 100%; padding: 9px 12px; border-radius: var(--r-ctrl); border: 1px solid var(--hairline-strong); font-family: "Tajawal", system-ui, sans-serif; font-size: 0.9rem; background: var(--surface-elevated); color: var(--ink); outline: none; }
+    input:focus, select:focus, textarea:focus { border-color: var(--accent); background: #fff; }
     textarea { min-height: 80px; resize: vertical; }
-    .order-list {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 10px;
-    }
-    @media (min-width: 700px) {
-      .order-list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-    }
-    .order-item {
-      border: 1px solid var(--border);
-      background: #f8fafc;
-      border-radius: 14px;
-      padding: 10px 12px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      font-weight: 700;
-      font-size: 0.88rem;
-    }
+    .order-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    @media (min-width: 700px) { .order-list { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+    .order-item { border: 1px solid var(--hairline); background: var(--canvas); border-radius: var(--r-ctrl); padding: 9px 12px; display: flex; align-items: center; justify-content: space-between; gap: 8px; font-weight: 700; font-size: 0.85rem; }
     .order-btns { display: flex; gap: 4px; }
-    .mini-btn {
-      border: 1px solid var(--border);
-      background: #fff;
-      border-radius: 8px;
-      padding: 3px 8px;
-      cursor: pointer;
-      font-weight: 700;
-    }
-    .gallery-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
-      gap: 10px;
-      margin-top: 10px;
-    }
+    .mini-btn { border: 1px solid var(--hairline-strong); background: #fff; border-radius: 5px; padding: 2px 8px; cursor: pointer; font-weight: 700; }
+    .gallery-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 10px; margin-top: 10px; }
     .gallery-thumb { position: relative; }
-    .gallery-thumb img {
-      width: 100%;
-      height: 125px;
-      object-fit: cover;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      display: block;
-    }
-    .del-photo-btn {
-      position: absolute;
-      top: 6px;
-      left: 6px;
-      border: none;
-      background: rgba(220, 38, 38, 0.9);
-      color: #fff;
-      border-radius: 8px;
-      padding: 2px 7px;
-      font-size: 0.75rem;
-      cursor: pointer;
-      font-weight: 700;
-    }
+    .gallery-thumb img { width: 100%; height: 125px; object-fit: cover; border-radius: var(--r-ctrl); border: 1px solid var(--hairline); display: block; }
+    .del-photo-btn { position: absolute; top: 6px; left: 6px; border: none; background: rgba(220, 38, 38, 0.92); color: #fff; border-radius: 5px; padding: 2px 7px; font-size: 0.75rem; cursor: pointer; font-weight: 700; }
 
-    .modal {
-      position: fixed;
-      inset: 0;
-      background: rgba(9, 22, 43, 0.65);
-      backdrop-filter: blur(4px);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-      z-index: 60;
-    }
-    .modal.open { display: flex; }
-    .modal-box {
-      background: var(--surface);
-      border-radius: 24px;
-      width: 100%;
-      max-width: 740px;
-      max-height: 90vh;
-      overflow: auto;
-      padding: 22px;
-    }
+    .modal { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.62); backdrop-filter: blur(8px); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 60; }
+    .modal.open { display: flex; animation: fadeIn 0.2s ease both; }
+    .modal-box { background: var(--surface); border: 1px solid var(--hairline); border-radius: var(--r-shell); width: 100%; max-width: 740px; max-height: 90vh; overflow: auto; padding: 22px; box-shadow: var(--shadow-lg); animation: modalPop 0.26s var(--ease) both; }
     .modal-sm { max-width: 410px; }
-    .status { margin-top: 10px; font-size: 0.88rem; font-weight: 700; color: var(--navy); }
+    .status { margin-top: 10px; font-size: 0.86rem; font-weight: 600; color: var(--ink-secondary); }
     .hidden { display: none !important; }
+
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes cardIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes modalPop { from { opacity: 0; transform: translateY(10px) scale(0.985); } to { opacity: 1; transform: translateY(0) scale(1); } }
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
   </style>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
+
 <body>
 
+  <div class="workspace-backdrop" aria-hidden="true">
+    <div class="float-shape shape-a"></div>
+    <div class="float-shape shape-b"></div>
+  </div>
+
   <header class="city-banner">
-    <img class="city-banner-bg" id="cityBannerImg" src="" alt="بلدية عين العلوي" />
-    <div class="city-banner-scrim">
-      <div class="wrap topbar-inner">
-        <div class="brand" id="goHomeBrand">
-          <div class="page-logo-square" id="pageLogoBox" title="شعار الصفحة">
-            <span class="page-logo-fallback">ع</span>
+    <div class="city-banner-inner">
+      <img class="city-banner-bg" id="cityBannerImg" src="" alt="بلدية عين العلوي" />
+      <div class="city-banner-scrim">
+        <div class="wrap topbar-inner">
+          <div class="brand" id="goHomeBrand">
+            <div class="page-logo-square" id="pageLogoBox" title="شعار الصفحة">
+              <span class="page-logo-fallback">ع</span>
+            </div>
+            <div>
+              <h1 class="brand-title">دليل حرفيي عين العلوي</h1>
+              <p class="brand-sub">الخدمات والحرف المحلية</p>
+            </div>
           </div>
-          <div>
-            <h1 class="brand-title">دليل حرفيي عين العلوي</h1>
-            <p class="brand-sub">الخدمات والحرف المحلية</p>
-          </div>
+
+          <button class="icon-square-btn" id="openAdminBtn" title="لوحة الإدارة" aria-label="لوحة الإدارة">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+              <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+            </svg>
+          </button>
         </div>
 
-        <button class="icon-square-btn" id="openAdminBtn" title="لوحة الإدارة" aria-label="لوحة الإدارة">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
-            <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
-          </svg>
-        </button>
-      </div>
-
-      <div class="wrap">
-        <span class="city-pill">📍 عين العلوي • ولاية البويرة</span>
+        <div class="wrap welcome-ribbon-wrap">
+          <div class="banner-meta-stack">
+            <span class="banner-designer">تصميم التطبيق : فارس قصري</span>
+          </div>
+        </div>
       </div>
     </div>
   </header>
 
+  <div class="artisan-ticker-wrap" aria-label="شريط حسابات الحرفيين">
+    <div class="artisan-ticker-track" id="artisanTickerTrack"></div>
+  </div>
+
   <main class="wrap">
     <section id="categoriesView">
-      <div class="hero">
-        <h2>اختر الحرفة التي تبحث عنها</h2>
-        <p>تصفح الأصناف في صفوف متناسقة للوصول إلى الحرفيين مباشرة.</p>
-        <div class="search-wrapper">
-          <div class="search-shell">
-            <input type="search" id="globalSearch" autocomplete="off" placeholder="ابحث عن حرفة أو اسم حرفي (عربي / فرنسي)..." />
+      <div class="hero-board">
+        <aside class="hero-rail">
+          <span class="hero-rail-badge">✦ لوحة الخدمات</span>
+          <h2>أكتب هنا علامن راك تحوس</h2>
+          <p>تصفح الأصناف في توزيع Bento مرن للوصول إلى الحرفيين مباشرة.</p>
+        </aside>
+
+        <div class="hero-canvas">
+          <div class="hero-canvas-label">بحث سريع في الحرف والحرفيين</div>
+          <div class="search-wrapper">
+            <div class="search-shell">
+              <input type="search" id="globalSearch" autocomplete="off" placeholder="ابحث عن حرفة أو اسم حرفي (عربي / فرنسي)..." />
+            </div>
+            <div class="suggestions-box hidden" id="suggestionsBox"></div>
           </div>
-          <div class="suggestions-box hidden" id="suggestionsBox"></div>
         </div>
       </div>
 
@@ -608,50 +725,17 @@
         <form id="artisanForm">
           <input type="hidden" id="editId" />
           <div class="form-grid">
-            <div>
-              <label>الاسم الكامل *</label>
-              <input type="text" id="fullName" required />
-            </div>
-            <div>
-              <label>صنف الحرفة *</label>
-              <select id="categorySelect" required></select>
-            </div>
-            <div>
-              <label>التخصص الدقيق / فرنسي</label>
-              <input type="text" id="specialtyFr" placeholder="Ex: Électricien" />
-            </div>
-            <div>
-              <label>رقم الهاتف</label>
-              <input type="tel" id="phone" placeholder="05..." />
-            </div>
-            <div>
-              <label>رابط واتساب</label>
-              <input type="url" id="whatsappUrl" placeholder="https://wa.me/213..." />
-            </div>
-            <div>
-              <label>رابط فيسبوك</label>
-              <input type="url" id="facebookUrl" placeholder="https://facebook.com/..." />
-            </div>
-            <div>
-              <label>رابط تيك توك</label>
-              <input type="url" id="tiktokUrl" placeholder="https://tiktok.com/@..." />
-            </div>
-            <div>
-              <label>كلمات بحث إضافية</label>
-              <input type="text" id="searchKeywords" />
-            </div>
-            <div>
-              <label>الصورة الشخصية (Avatar)</label>
-              <input type="file" id="avatarFile" accept="image/*" />
-            </div>
-            <div>
-              <label>صورة الخلفية / كارت فيزيت (مثل غلاف فيسبوك)</label>
-              <input type="file" id="coverFile" accept="image/*" />
-            </div>
-            <div>
-              <label>صور الأعمال (حتى 20 صورة)</label>
-              <input type="file" id="galleryFiles" accept="image/*" multiple />
-            </div>
+            <div><label>الاسم الكامل *</label><input type="text" id="fullName" required /></div>
+            <div><label>صنف الحرفة *</label><select id="categorySelect" required></select></div>
+            <div><label>التخصص الدقيق / فرنسي</label><input type="text" id="specialtyFr" placeholder="Ex: Électricien" /></div>
+            <div><label>رقم الهاتف</label><input type="tel" id="phone" placeholder="05..." /></div>
+            <div><label>رابط واتساب</label><input type="url" id="whatsappUrl" placeholder="https://wa.me/213..." /></div>
+            <div><label>رابط فيسبوك</label><input type="url" id="facebookUrl" placeholder="https://facebook.com/..." /></div>
+            <div><label>رابط تيك توك</label><input type="url" id="tiktokUrl" placeholder="https://tiktok.com/@..." /></div>
+            <div><label>كلمات بحث إضافية</label><input type="text" id="searchKeywords" /></div>
+            <div><label>الصورة الشخصية (Avatar)</label><input type="file" id="avatarFile" accept="image/*" /></div>
+            <div><label>صورة الخلفية / كارت فيزيت (مثل غلاف فيسبوك)</label><input type="file" id="coverFile" accept="image/*" /></div>
+            <div><label>صور الأعمال (حتى 20 صورة)</label><input type="file" id="galleryFiles" accept="image/*" multiple /></div>
           </div>
 
           <div id="editGalleryPreviewWrap" class="hidden" style="margin-top:12px;">
@@ -659,10 +743,7 @@
             <div class="gallery-grid" id="editGalleryPreview"></div>
           </div>
 
-          <div style="margin-top:12px;">
-            <label>وصف الخدمات</label>
-            <textarea id="servicesDesc"></textarea>
-          </div>
+          <div style="margin-top:12px;"><label>وصف الخدمات</label><textarea id="servicesDesc"></textarea></div>
           <div style="margin-top:14px; display:flex; gap:10px; flex-wrap:wrap;">
             <button class="btn btn-copper" type="submit">حفظ الحرفي</button>
             <button class="btn btn-outline" type="button" id="resetFormBtn">إلغاء التعديل / تفريغ</button>
@@ -677,10 +758,7 @@
 
   <div class="modal" id="passwordModal">
     <div class="modal-box modal-sm">
-      <div class="section-head" style="margin-top:0;">
-        <h3>دخول الإدارة</h3>
-        <button class="back-btn" id="closePassModal">إغلاق</button>
-      </div>
+      <div class="section-head" style="margin-top:0;"><h3>دخول الإدارة</h3><button class="back-btn" id="closePassModal">إغلاق</button></div>
       <label>كلمة السر</label>
       <input type="password" id="adminPassInput" placeholder="أدخل كلمة السر..." />
       <div class="status" id="passError" style="color: var(--danger);"></div>
@@ -690,15 +768,12 @@
 
   <div class="modal" id="detailModal">
     <div class="modal-box">
-      <div class="section-head" style="margin-top:0;">
-        <h3 id="detailTitle">تفاصيل الحرفي</h3>
-        <button class="back-btn" id="closeDetailModal">إغلاق</button>
-      </div>
+      <div class="section-head" style="margin-top:0;"><h3 id="detailTitle">تفاصيل الحرفي</h3><button class="back-btn" id="closeDetailModal">إغلاق</button></div>
       <div id="detailBody"></div>
     </div>
   </div>
 
-  <script>
+<script>
     const ADMIN_PASSWORD = "fares0202";
     const STORAGE_KEY = "ain_laloui_artisans_v4";
     const BRAND_KEY = "ain_laloui_brand_v4";
@@ -825,6 +900,34 @@
       else box.innerHTML = `<span class="page-logo-fallback">ع</span>`;
     }
 
+    function renderArtisanTicker() {
+      const track = document.getElementById("artisanTickerTrack");
+      if (!track) return;
+      if (!artisans.length) {
+        track.style.animation = "none";
+        track.innerHTML = `<div class="ticker-empty">ستظهر حسابات الحرفيين هنا تلقائياً فور إضافتها من لوحة الإدارة.</div>`;
+        return;
+      }
+
+      const cardHtml = (a) => {
+        const initial = (a.full_name || "ح").trim().slice(0, 1);
+        const craft = a.specialty_fr ? `${a.category} • ${a.specialty_fr}` : (a.category || "حرفي");
+        return `
+          <div class="ticker-card" onclick="openDetails('${a.id}')" title="${a.full_name} - ${craft}">
+            <div class="ticker-avatar">${a.avatar_url ? `<img src="${a.avatar_url}" alt="${a.full_name}" />` : initial}</div>
+            <div class="ticker-info">
+              <div class="ticker-name">${a.full_name}</div>
+              <div class="ticker-craft">${craft}</div>
+            </div>
+          </div>
+        `;
+      };
+
+      const items = artisans.map(cardHtml).join("");
+      track.style.animation = artisans.length > 1 ? "tickerLeftToRight 34s linear infinite" : "none";
+      track.innerHTML = artisans.length > 1 ? items + items : items;
+    }
+
     function fileToDataUrl(file) {
       return new Promise((resolve) => {
         if (!file) return resolve("");
@@ -846,14 +949,19 @@
         if (!q) return true;
         return c.name.toLowerCase().includes(q) || c.fr.toLowerCase().includes(q) || c.keywords.toLowerCase().includes(q);
       });
-      grid.innerHTML = list.map(c => {
+      grid.innerHTML = list.map((c, idx) => {
         const count = artisans.filter(a => a.category === c.id).length;
+        const featuredClass = (!q && (idx === 0 || idx === 5)) ? "cat-card--wide" : "";
         return `
-          <div class="cat-card" onclick="openCategory('${c.id}')">
-            <div class="cat-icon">${c.icon}</div>
-            <h4 class="cat-name">${c.name}</h4>
-            <div class="cat-fr">${c.fr}</div>
-            <span class="cat-count">${count} حرفي</span>
+          <div class="cat-card ${featuredClass}" style="--i:${idx}" onclick="openCategory('${c.id}')">
+            <div class="cat-top-row">
+              <div class="cat-icon">${c.icon}</div>
+              <span class="cat-count">${count} حرفي</span>
+            </div>
+            <div class="cat-meta">
+              <h4 class="cat-name">${c.name}</h4>
+              <div class="cat-fr">${c.fr}</div>
+            </div>
           </div>
         `;
       }).join("");
@@ -1040,6 +1148,7 @@
       }
       artisans = artisans.filter(x => x.id !== id);
       saveArtisans();
+      renderArtisanTicker();
       renderAdminGrid();
       renderCategories();
     }
@@ -1105,6 +1214,7 @@
       saveArtisans();
       statusEl.textContent = sb ? "تم حفظ الحرفي وصوره في Supabase بنجاح." : "تم حفظ الحرفي محلياً.";
       resetForm();
+      renderArtisanTicker();
       renderAdminGrid();
       renderCategories();
     });
@@ -1177,15 +1287,26 @@
       if (!e.target.closest(".search-wrapper")) document.getElementById("suggestionsBox").classList.add("hidden");
     });
 
+
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+        }
+      });
+    }, { threshold: 0.08 });
+    document.querySelectorAll(".cat-card, .panel, .profile-card").forEach(el => revealObserver.observe(el));
+
     loadAll();
     applyBrand();
+    renderArtisanTicker();
     populateCategorySelect();
     renderCategories();
     syncFromSupabase().then(() => {
+      renderArtisanTicker();
       renderCategories(document.getElementById("globalSearch").value);
       if (activeCategory) openCategory(activeCategory);
       if (!document.getElementById("adminView").classList.contains("hidden")) renderAdminGrid();
     });
   </script>
 </body>
-</html>
