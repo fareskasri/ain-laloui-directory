@@ -162,12 +162,6 @@
       flex-shrink: 0;
     }
     .icon-square-btn:hover { background: #fff; color: var(--rail-navy); }
-100% { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
-    }
-100% { box-shadow: 0 12px 28px rgba(15, 23, 42, 0.34), 0 0 18px rgba(96, 165, 250, 0.35); }
-    }
-50% { transform: scale(1.35); opacity: 0.65; }
-    }
     .banner-meta-stack {
       display: flex;
       align-items: center;
@@ -844,10 +838,16 @@
           .select("*")
           .order("created_at", { ascending: false });
         if (!error && Array.isArray(rows)) {
-          artisans = rows.map(r => ({
-            ...r,
-            gallery: Array.isArray(r.gallery) ? r.gallery : []
-          }));
+          const remoteIds = new Set(rows.map(r => r.id));
+          const localOnly = artisans.filter(a => !remoteIds.has(a.id));
+          const merged = [
+            ...rows.map(r => ({
+              ...r,
+              gallery: Array.isArray(r.gallery) ? r.gallery : []
+            })),
+            ...localOnly
+          ];
+          artisans = merged;
           saveArtisans();
         }
       } catch (e) {
@@ -1204,15 +1204,23 @@
         gallery: uploadedGallery
       };
 
+      let savedToCloud = false;
       if (sb) {
         const { error } = await sb.from("artisans").upsert(record, { onConflict: "id" });
-        if (error) console.warn("Supabase upsert error:", error);
+        if (error) {
+          console.warn("Supabase upsert error:", error);
+          statusEl.textContent = "تعذر الحفظ في Supabase (" + error.message + ") — تم الحفظ محلياً فقط.";
+        } else {
+          savedToCloud = true;
+        }
       }
 
       if (id) artisans = artisans.map(x => x.id === id ? record : x);
       else artisans.unshift(record);
       saveArtisans();
-      statusEl.textContent = sb ? "تم حفظ الحرفي وصوره في Supabase بنجاح." : "تم حفظ الحرفي محلياً.";
+      if (savedToCloud || !sb) {
+        statusEl.textContent = savedToCloud ? "تم حفظ الحرفي وصوره في Supabase بنجاح." : "تم حفظ الحرفي محلياً.";
+      }
       resetForm();
       renderArtisanTicker();
       renderAdminGrid();
@@ -1262,15 +1270,24 @@
         if (cityFile) brandState.cityPhoto = await fileToDataUrl(cityFile);
         if (logoFile) brandState.pageLogo = await fileToDataUrl(logoFile);
       }
+      let brandCloudOk = false;
       if (sb) {
-        await sb.from("site_settings").upsert([
+        const { error } = await sb.from("site_settings").upsert([
           { key: "city_banner_url", value: brandState.cityPhoto, updated_at: new Date().toISOString() },
           { key: "page_logo_url", value: brandState.pageLogo, updated_at: new Date().toISOString() }
         ], { onConflict: "key" });
+        if (error) {
+          console.warn("Supabase branding upsert error:", error);
+          statusEl.textContent = "تعذر حفظ الهوية في Supabase (" + error.message + ") — تم الحفظ محلياً.";
+        } else {
+          brandCloudOk = true;
+        }
       }
       saveBrand();
       applyBrand();
-      statusEl.textContent = "تم حفظ صورة البلدية والشعار في Supabase.";
+      if (brandCloudOk || !sb) {
+        statusEl.textContent = brandCloudOk ? "تم حفظ صورة البلدية والشعار في Supabase." : "تم حفظ الهوية محلياً.";
+      }
     };
 
     document.getElementById("exitAdminBtn").onclick = goHome;
@@ -1286,7 +1303,6 @@
     document.addEventListener("click", (e) => {
       if (!e.target.closest(".search-wrapper")) document.getElementById("suggestionsBox").classList.add("hidden");
     });
-
 
     const revealObserver = new IntersectionObserver((entries) => {
       entries.forEach(entry => {
@@ -1310,3 +1326,4 @@
     });
   </script>
 </body>
+</html>
