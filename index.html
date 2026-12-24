@@ -111,9 +111,10 @@
       padding: 18px 22px;
       background: linear-gradient(
         180deg,
-        rgba(15, 23, 42, 0.44) 0%,
-        rgba(15, 23, 42, 0.14) 50%,
-        rgba(15, 23, 42, 0.58) 100%
+        rgba(15, 23, 42, 0.92) 0%,
+        rgba(30, 58, 138, 0.68) 34%,
+        rgba(15, 23, 42, 0.16) 66%,
+        rgba(15, 23, 42, 0.72) 100%
       );
     }
     .wrap { max-width: 1160px; margin: 0 auto; padding: 0 16px; width: 100%; position: relative; z-index: 2; }
@@ -144,14 +145,14 @@
       color: #fff;
       letter-spacing: -0.015em;
       line-height: 1.2;
-      text-shadow: 0 2px 10px rgba(15, 23, 42, 0.65);
+      text-shadow: 0 2px 12px rgba(15, 23, 42, 0.85);
     }
     .brand-sub {
       margin: 2px 0 0;
       font-size: 0.77rem;
-      color: rgba(248, 250, 252, 0.94);
+      color: rgba(248, 250, 252, 0.96);
       font-weight: 600;
-      text-shadow: 0 1px 6px rgba(15, 23, 42, 0.65);
+      text-shadow: 0 1px 8px rgba(15, 23, 42, 0.8);
     }
     .icon-square-btn {
       width: 38px;
@@ -361,7 +362,6 @@
       color: var(--ink);
     }
 
-    /* ظهور انسيابي للنتائج بدون قفز أو خلل */
     .suggestions-box {
       position: absolute;
       top: calc(100% + 8px);
@@ -403,9 +403,7 @@
       transition: background-color 0.2s ease, opacity 0.25s ease;
     }
     .suggestion-item:last-child { border-bottom: none; }
-    .suggestion-item:hover {
-      background: rgba(37, 99, 235, 0.06);
-    }
+    .suggestion-item:hover { background: rgba(37, 99, 235, 0.06); }
     .sug-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
     .sug-thumb {
       width: 34px;
@@ -855,13 +853,8 @@
         setTimeout(() => { tickerDragged = false; }, 60);
       });
 
-      wrap.addEventListener("wheel", () => {
-        pauseTickerTemporarily();
-      }, { passive: true });
-
-      wrap.addEventListener("touchstart", () => {
-        pauseTickerTemporarily();
-      }, { passive: true });
+      wrap.addEventListener("wheel", () => { pauseTickerTemporarily(); }, { passive: true });
+      wrap.addEventListener("touchstart", () => { pauseTickerTemporarily(); }, { passive: true });
 
       function stepTicker() {
         const half = wrap.scrollWidth / 2;
