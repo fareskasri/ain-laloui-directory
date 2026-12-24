@@ -834,10 +834,12 @@
         if (coverFile) cover_url = await uploadImageToSupabase(await compressImage(coverFile, 960, 0.75), "covers");
         const finalGallery = await Promise.all(gallerySnapshot.map(item => item.startsWith("http") ? Promise.resolve(item) : uploadImageToSupabase(item, "gallery")));
 
+        const categoryVal = document.getElementById("categorySelect").value;
         const record = {
           id: id || generateUuid(),
           full_name: document.getElementById("fullName").value.trim(),
-          category: document.getElementById("categorySelect").value,
+          category: categoryVal,
+          specialty_ar: categoryVal,
           specialty_fr: document.getElementById("specialtyFr").value.trim(),
           phone: document.getElementById("phone").value.trim(),
           whatsapp_url: document.getElementById("whatsappUrl").value.trim(),
