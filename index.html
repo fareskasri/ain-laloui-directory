@@ -16,7 +16,7 @@
       --rail-navy: #0f172a;
       --rail-blue: #1e3a8a;
       --accent: #2563eb;
-      --accent-soft: rgba(37, 99, 235, 0.08);
+      --accent-soft: rgba(37, 99, 235, 0.09);
       --accent-emerald: #059669;
       --accent-violet: #4f46e5;
       --accent-coral: #dc2626;
@@ -30,8 +30,8 @@
       --r-card: 12px;
       --r-ctrl: 8px;
       --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04);
-      --shadow-md: 0 8px 24px -6px rgba(15, 23, 42, 0.07), 0 2px 6px -1px rgba(15, 23, 42, 0.04);
-      --shadow-lg: 0 24px 48px -12px rgba(15, 23, 42, 0.14), 0 4px 12px -2px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 8px 24px -6px rgba(15, 23, 42, 0.08), 0 2px 6px -1px rgba(15, 23, 42, 0.04);
+      --shadow-lg: 0 24px 48px -12px rgba(15, 23, 42, 0.16), 0 4px 12px -2px rgba(15, 23, 42, 0.07);
       --ease: cubic-bezier(0.16, 1, 0.3, 1);
     }
 
@@ -41,7 +41,7 @@
       font-family: "Tajawal", system-ui, sans-serif;
       background-color: var(--canvas);
       background-image:
-        radial-gradient(ellipse 900px 420px at 50% -60px, rgba(37, 99, 235, 0.09), transparent 70%),
+        radial-gradient(ellipse 900px 420px at 50% -60px, rgba(37, 99, 235, 0.1), transparent 70%),
         radial-gradient(ellipse 600px 300px at 12% 18%, rgba(79, 70, 229, 0.05), transparent 65%);
       color: var(--ink);
       line-height: 1.68;
@@ -69,7 +69,7 @@
       position: relative;
       z-index: 2;
       width: 100%;
-      height: 250px;
+      height: 254px;
       background: var(--rail-navy);
       overflow: hidden;
       box-shadow: var(--shadow-md);
@@ -92,13 +92,14 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
-      opacity: 0.82;
+      opacity: 0.96;
+      filter: contrast(1.16) saturate(1.14) brightness(1.06);
       animation: slowPan 28s ease-in-out infinite alternate;
       pointer-events: none;
     }
     @keyframes slowPan {
       0% { transform: scale(1.01) translate3d(0, 0, 0); }
-      100% { transform: scale(1.06) translate3d(-8px, -3px, 0); }
+      100% { transform: scale(1.05) translate3d(-8px, -3px, 0); }
     }
     .city-banner-scrim {
       position: relative;
@@ -110,9 +111,9 @@
       padding: 18px 22px;
       background: linear-gradient(
         180deg,
-        rgba(15, 23, 42, 0.72) 0%,
-        rgba(15, 23, 42, 0.45) 55%,
-        rgba(15, 23, 42, 0.84) 100%
+        rgba(15, 23, 42, 0.44) 0%,
+        rgba(15, 23, 42, 0.14) 50%,
+        rgba(15, 23, 42, 0.58) 100%
       );
     }
     .wrap { max-width: 1160px; margin: 0 auto; padding: 0 16px; width: 100%; position: relative; z-index: 2; }
@@ -124,33 +125,40 @@
       height: 44px;
       border-radius: 10px;
       background: #ffffff;
-      border: 1px solid rgba(255, 255, 255, 0.4);
+      border: 1px solid rgba(255, 255, 255, 0.55);
       display: grid;
       place-items: center;
       overflow: hidden;
       flex-shrink: 0;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
       transition: transform 0.25s var(--ease);
     }
-    .brand:hover .page-logo-square { transform: scale(1.03); }
+    .brand:hover .page-logo-square { transform: scale(1.04); }
     .page-logo-square img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .page-logo-fallback { font-family: "Tajawal", system-ui, sans-serif; font-weight: 800; font-size: 1.05rem; color: var(--rail-navy); }
     .brand-title {
       margin: 0;
       font-family: "Tajawal", system-ui, sans-serif;
-      font-size: 1.22rem;
+      font-size: 1.24rem;
       font-weight: 800;
       color: #fff;
       letter-spacing: -0.015em;
       line-height: 1.2;
+      text-shadow: 0 2px 10px rgba(15, 23, 42, 0.65);
     }
-    .brand-sub { margin: 2px 0 0; font-size: 0.76rem; color: rgba(241, 245, 249, 0.8); font-weight: 500; }
+    .brand-sub {
+      margin: 2px 0 0;
+      font-size: 0.77rem;
+      color: rgba(248, 250, 252, 0.94);
+      font-weight: 600;
+      text-shadow: 0 1px 6px rgba(15, 23, 42, 0.65);
+    }
     .icon-square-btn {
       width: 38px;
       height: 38px;
       border-radius: var(--r-ctrl);
-      border: 1px solid rgba(255, 255, 255, 0.24);
-      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      background: rgba(15, 23, 42, 0.42);
       backdrop-filter: blur(10px);
       color: #fff;
       display: grid;
@@ -176,61 +184,71 @@
       color: #ffffff;
       font-weight: 500;
       letter-spacing: 0.01em;
-      background: linear-gradient(135deg, rgba(30, 58, 138, 0.78), rgba(37, 99, 235, 0.58));
-      border: 1px solid rgba(191, 219, 254, 0.35);
+      background: linear-gradient(135deg, rgba(30, 58, 138, 0.84), rgba(37, 99, 235, 0.68));
+      border: 1px solid rgba(191, 219, 254, 0.42);
       box-shadow: 0 3px 10px rgba(15, 23, 42, 0.28);
       backdrop-filter: blur(6px);
       text-shadow: 0 1px 3px rgba(15, 23, 42, 0.65);
     }
 
-    .artisan-ticker-wrap {
+    /* شريط الحرفيين القابل للتمرير الحر مع استمرار الحركة التلقائية */
+    .ticker-section {
       position: relative;
       z-index: 2;
       max-width: 1160px;
       margin: 10px auto 0;
+      padding: 0 16px;
+    }
+    .artisan-ticker-wrap {
+      position: relative;
+      width: 100%;
       border-radius: var(--r-card);
-      overflow: hidden;
-      padding: 8px 0;
+      overflow-x: auto;
+      overflow-y: hidden;
+      padding: 8px 10px;
       background: var(--surface);
       border: 1px solid var(--hairline);
       box-shadow: var(--shadow-sm);
       direction: ltr;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+      cursor: grab;
     }
+    .artisan-ticker-wrap::-webkit-scrollbar { display: none; }
+    .artisan-ticker-wrap.dragging { cursor: grabbing; }
     .artisan-ticker-track {
       display: flex;
       align-items: center;
       gap: 8px;
       width: max-content;
-      animation: tickerLeftToRight 34s linear infinite;
-      will-change: transform;
-    }
-    .artisan-ticker-wrap:hover .artisan-ticker-track,
-    .artisan-ticker-wrap:active .artisan-ticker-track { animation-play-state: paused; }
-    @keyframes tickerLeftToRight {
-      0% { transform: translateX(-50%); }
-      100% { transform: translateX(0%); }
+      will-change: scroll-position;
     }
     .ticker-card {
-      width: 120px;
-      height: 54px;
-      padding: 5px 7px;
+      width: 126px;
+      height: 56px;
+      padding: 5px 8px;
       border-radius: var(--r-ctrl);
       background: var(--surface-elevated);
       border: 1px solid var(--hairline);
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 7px;
       cursor: pointer;
       flex-shrink: 0;
       text-align: right;
       direction: rtl;
-      transition: border-color 0.2s ease, transform 0.2s var(--ease);
+      user-select: none;
+      transition: border-color 0.2s ease, transform 0.2s var(--ease), box-shadow 0.2s ease;
     }
-    .ticker-card:hover { border-color: var(--accent); transform: translateY(-1px); }
+    .ticker-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.1);
+    }
     .ticker-avatar {
-      width: 30px;
-      height: 42px;
-      border-radius: 5px;
+      width: 31px;
+      height: 43px;
+      border-radius: 6px;
       background: var(--surface-muted);
       border: 1px solid var(--hairline);
       overflow: hidden;
@@ -243,9 +261,37 @@
     }
     .ticker-avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .ticker-info { min-width: 0; flex: 1; display: flex; flex-direction: column; justify-content: center; line-height: 1.18; }
-    .ticker-name { font-family: "Tajawal", system-ui, sans-serif; font-size: 0.68rem; font-weight: 700; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .ticker-craft { margin-top: 2px; font-size: 0.56rem; font-weight: 500; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .ticker-empty { direction: rtl; padding: 0 18px; font-size: 0.8rem; font-weight: 500; color: var(--muted); }
+    .ticker-name { font-family: "Tajawal", system-ui, sans-serif; font-size: 0.69rem; font-weight: 700; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .ticker-craft { margin-top: 2px; font-size: 0.57rem; font-weight: 500; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .ticker-empty { direction: rtl; padding: 6px 12px; font-size: 0.8rem; font-weight: 500; color: var(--muted); }
+
+    .ticker-actions {
+      display: flex;
+      justify-content: center;
+      margin-top: 8px;
+    }
+    .show-all-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--hairline-strong);
+      background: var(--surface);
+      color: var(--rail-navy);
+      font-family: "Tajawal", system-ui, sans-serif;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: var(--shadow-sm);
+      transition: all 0.2s var(--ease);
+    }
+    .show-all-btn:hover {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent);
+      transform: translateY(-1px);
+    }
 
     .hero-board {
       margin-top: 14px;
@@ -255,7 +301,7 @@
       border: 1px solid var(--hairline);
       border-radius: 14px;
       box-shadow: var(--shadow-md);
-      overflow: hidden;
+      overflow: visible;
       animation: fadeUp 0.6s var(--ease) 0.08s both;
     }
     @media (min-width: 900px) { .hero-board { grid-template-columns: 360px 1fr; } }
@@ -268,6 +314,10 @@
       flex-direction: column;
       justify-content: center;
       gap: 8px;
+      border-radius: 14px 14px 0 0;
+    }
+    @media (min-width: 900px) {
+      .hero-rail { border-radius: 0 14px 14px 0; }
     }
     .hero-rail-badge {
       display: inline-flex;
@@ -276,36 +326,99 @@
       width: fit-content;
       padding: 3px 10px;
       border-radius: 6px;
-      background: rgba(255, 255, 255, 0.12);
-      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.22);
       font-size: 0.72rem;
       font-weight: 700;
       color: #dbeafe;
     }
     .hero-rail h2 { margin: 2px 0 0; font-size: 1.32rem; font-weight: 900; line-height: 1.35; }
-    .hero-rail p { margin: 0; font-size: 0.84rem; color: rgba(226, 232, 240, 0.82); }
-    .hero-canvas { background: var(--surface); padding: 24px 28px; display: flex; flex-direction: column; justify-content: center; gap: 10px; }
+    .hero-rail p { margin: 0; font-size: 0.84rem; color: rgba(226, 232, 240, 0.88); }
+    .hero-canvas { background: var(--surface); padding: 24px 28px; display: flex; flex-direction: column; justify-content: center; gap: 10px; border-radius: 14px; }
     .hero-canvas-label { font-size: 0.94rem; font-weight: 700; color: var(--ink); }
     .search-wrapper { position: relative; }
     .search-shell {
       background: var(--surface-elevated);
-      border: 1px solid var(--hairline-strong);
-      border-radius: 10px;
-      padding: 4px 12px;
+      border: 1.5px solid var(--hairline-strong);
+      border-radius: 12px;
+      padding: 4px 14px;
       display: flex;
       align-items: center;
+      gap: 8px;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
     }
-    .search-shell input { border: none; outline: none; flex: 1; padding: 10px 8px; font-family: "Tajawal", system-ui, sans-serif; font-size: 0.94rem; background: transparent; color: var(--ink); }
+    .search-shell:focus-within {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.12);
+    }
+    .search-shell input { border: none; outline: none; flex: 1; padding: 10px 4px; font-family: "Tajawal", system-ui, sans-serif; font-size: 0.95rem; background: transparent; color: var(--ink); }
+
+    /* نتائج البحث الانسيابية */
     .suggestions-box {
-      position: absolute; top: calc(100% + 6px); left: 0; right: 0;
-      background: var(--surface); border: 1px solid var(--hairline-strong); border-radius: var(--r-card);
-      box-shadow: var(--shadow-lg); z-index: 45; overflow: hidden; text-align: right;
+      position: absolute;
+      top: calc(100% + 8px);
+      left: 0;
+      right: 0;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      border-radius: 14px;
+      box-shadow: var(--shadow-lg);
+      z-index: 45;
+      overflow: hidden;
+      text-align: right;
+      max-height: 360px;
+      overflow-y: auto;
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      transition: opacity 0.22s var(--ease), transform 0.25s var(--ease);
     }
-    .suggestion-item { padding: 10px 14px; display: flex; align-items: center; justify-content: space-between; gap: 10px; cursor: pointer; border-bottom: 1px solid var(--hairline); }
-    .suggestion-item:hover { background: var(--canvas); }
-    .sug-main { font-weight: 700; font-size: 0.9rem; color: var(--ink); }
-    .sug-sub { font-size: 0.76rem; color: var(--muted); }
-    .sug-tag { font-size: 0.7rem; font-weight: 600; padding: 2px 8px; border-radius: 6px; background: var(--accent-soft); color: var(--accent); }
+    .suggestions-box.hidden {
+      display: block !important;
+      opacity: 0;
+      transform: translateY(-6px) scale(0.985);
+      pointer-events: none;
+    }
+    .suggestion-item {
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      cursor: pointer;
+      border-bottom: 1px solid rgba(226, 232, 240, 0.75);
+      transition: background 0.18s ease, padding-right 0.18s ease;
+      animation: sugFadeIn 0.24s var(--ease) both;
+    }
+    .suggestion-item:last-child { border-bottom: none; }
+    .suggestion-item:hover {
+      background: rgba(37, 99, 235, 0.06);
+      padding-right: 18px;
+    }
+    @keyframes sugFadeIn {
+      from { opacity: 0; transform: translateY(5px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .sug-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .sug-thumb {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      background: var(--surface-muted);
+      border: 1px solid var(--hairline);
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      flex-shrink: 0;
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: var(--rail-navy);
+    }
+    .sug-thumb img { width: 100%; height: 100%; object-fit: cover; }
+    .sug-main { font-weight: 700; font-size: 0.9rem; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .sug-sub { font-size: 0.75rem; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .sug-tag { font-size: 0.7rem; font-weight: 700; padding: 3px 9px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); flex-shrink: 0; }
+    .sug-tag.cat { background: rgba(5, 150, 105, 0.12); color: var(--accent-emerald); }
 
     .section-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 24px 0 12px; padding-bottom: 8px; border-bottom: 1px solid var(--hairline); flex-wrap: wrap; }
     .section-head h3 { margin: 0; font-size: 1.08rem; font-weight: 800; color: var(--ink); display: inline-flex; align-items: center; gap: 8px; }
@@ -318,7 +431,8 @@
       .cat-card { grid-column: span 2; }
       .cat-card--wide { grid-column: span 3; }
     }
-    .cat-card { background: var(--surface); border: 1px solid var(--hairline); border-radius: var(--r-card); padding: 18px; cursor: pointer; box-shadow: var(--shadow-sm); display: flex; flex-direction: column; justify-content: space-between; gap: 14px; }
+    .cat-card { background: var(--surface); border: 1px solid var(--hairline); border-radius: var(--r-card); padding: 18px; cursor: pointer; box-shadow: var(--shadow-sm); display: flex; flex-direction: column; justify-content: space-between; gap: 14px; transition: transform 0.2s var(--ease), border-color 0.2s ease, box-shadow 0.2s ease; }
+    .cat-card:hover { transform: translateY(-2px); border-color: rgba(37, 99, 235, 0.35); box-shadow: var(--shadow-md); }
     .cat-top-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
     .cat-icon { width: 40px; height: 40px; border-radius: var(--r-ctrl); background: var(--canvas); border: 1px solid var(--hairline); display: grid; place-items: center; font-size: 1.25rem; }
     .cat-count { font-size: 0.72rem; font-weight: 700; padding: 3px 8px; border-radius: 999px; background: rgba(5, 150, 105, 0.1); color: var(--accent-emerald); }
@@ -410,8 +524,16 @@
     </div>
   </header>
 
-  <div class="artisan-ticker-wrap" aria-label="شريط حسابات الحرفيين">
-    <div class="artisan-ticker-track" id="artisanTickerTrack"></div>
+  <div class="ticker-section">
+    <div class="artisan-ticker-wrap" id="artisanTickerWrap" aria-label="شريط حسابات الحرفيين">
+      <div class="artisan-ticker-track" id="artisanTickerTrack"></div>
+    </div>
+    <div class="ticker-actions">
+      <button class="show-all-btn" id="showAllArtisansBtn" type="button">
+        <span>إظهار كل الحرفيين</span>
+        <span id="allArtisansCountBadge">(0)</span>
+      </button>
+    </div>
   </div>
 
   <main class="wrap">
@@ -427,6 +549,7 @@
           <div class="hero-canvas-label">بحث سريع في الحرف والحرفيين</div>
           <div class="search-wrapper">
             <div class="search-shell">
+              <span style="color:var(--muted); font-size:1rem;">🔍</span>
               <input type="search" id="globalSearch" autocomplete="off" placeholder="ابحث عن حرفة أو اسم حرفي (عربي / فرنسي)..." />
             </div>
             <div class="suggestions-box hidden" id="suggestionsBox"></div>
@@ -667,22 +790,103 @@
       box.innerHTML = logoSrc ? `<img src="${logoSrc}" alt="شعار الصفحة" />` : `<span class="page-logo-fallback">ع</span>`;
     }
 
+    /* تحكم ذكي بالحركة التلقائية + التمرير اليدوي الحر */
+    let tickerPausedByUser = false;
+    let tickerResumeTimer = null;
+    let tickerDragged = false;
+    let tickerRafId = null;
+
+    function pauseTickerTemporarily() {
+      tickerPausedByUser = true;
+      clearTimeout(tickerResumeTimer);
+      tickerResumeTimer = setTimeout(() => {
+        tickerPausedByUser = false;
+      }, 1400);
+    }
+
+    function setupTickerControls() {
+      const wrap = document.getElementById("artisanTickerWrap");
+      if (!wrap || wrap.dataset.bound) return;
+      wrap.dataset.bound = "1";
+
+      let isPointerDown = false;
+      let startX = 0;
+      let startScrollLeft = 0;
+
+      wrap.addEventListener("pointerdown", (e) => {
+        if (e.button !== 0 && e.pointerType === "mouse") return;
+        isPointerDown = true;
+        tickerDragged = false;
+        startX = e.clientX;
+        startScrollLeft = wrap.scrollLeft;
+        wrap.classList.add("dragging");
+        pauseTickerTemporarily();
+      });
+
+      window.addEventListener("pointermove", (e) => {
+        if (!isPointerDown) return;
+        const dx = e.clientX - startX;
+        if (Math.abs(dx) > 5) tickerDragged = true;
+        wrap.scrollLeft = startScrollLeft - dx;
+        pauseTickerTemporarily();
+      });
+
+      window.addEventListener("pointerup", () => {
+        if (!isPointerDown) return;
+        isPointerDown = false;
+        wrap.classList.remove("dragging");
+        pauseTickerTemporarily();
+        setTimeout(() => { tickerDragged = false; }, 60);
+      });
+
+      wrap.addEventListener("wheel", () => {
+        pauseTickerTemporarily();
+      }, { passive: true });
+
+      wrap.addEventListener("touchstart", () => {
+        pauseTickerTemporarily();
+      }, { passive: true });
+
+      function stepTicker() {
+        const half = wrap.scrollWidth / 2;
+        if (half > 20 && !tickerPausedByUser && !isPointerDown) {
+          wrap.scrollLeft -= 0.65;
+          if (wrap.scrollLeft <= 2) {
+            wrap.scrollLeft = half;
+          }
+        }
+        tickerRafId = requestAnimationFrame(stepTicker);
+      }
+      if (tickerRafId) cancelAnimationFrame(tickerRafId);
+      tickerRafId = requestAnimationFrame(stepTicker);
+    }
+
     function renderArtisanTicker() {
+      const wrap = document.getElementById("artisanTickerWrap");
       const track = document.getElementById("artisanTickerTrack");
-      if (!track) return;
+      const badge = document.getElementById("allArtisansCountBadge");
+      if (badge) badge.textContent = `(${artisans.length})`;
+      if (!track || !wrap) return;
+
       if (!artisans.length) {
-        track.style.animation = "none";
         track.innerHTML = `<div class="ticker-empty">ستظهر حسابات الحرفيين هنا تلقائياً فور إضافتها من لوحة الإدارة.</div>`;
         return;
       }
+
       const cardHtml = (a) => {
         const initial = (a.full_name || "ح").trim().slice(0, 1);
         const craft = a.specialty_fr ? `${a.category} • ${a.specialty_fr}` : (a.category || "حرفي");
-        return `<div class="ticker-card" onclick="openDetails('${a.id}')"><div class="ticker-avatar">${a.avatar_url ? `<img src="${a.avatar_url}" alt="${a.full_name}" />` : initial}</div><div class="ticker-info"><div class="ticker-name">${a.full_name}</div><div class="ticker-craft">${craft}</div></div></div>`;
+        return `<div class="ticker-card" onclick="if (!tickerDragged) openDetails('${a.id}')"><div class="ticker-avatar">${a.avatar_url ? `<img src="${a.avatar_url}" alt="${a.full_name}" />` : initial}</div><div class="ticker-info"><div class="ticker-name">${a.full_name}</div><div class="ticker-craft">${craft}</div></div></div>`;
       };
       const items = artisans.map(cardHtml).join("");
-      track.style.animation = artisans.length > 1 ? "tickerLeftToRight 34s linear infinite" : "none";
       track.innerHTML = artisans.length > 1 ? items + items : items;
+
+      requestAnimationFrame(() => {
+        const half = wrap.scrollWidth / 2;
+        if (half > 20 && wrap.scrollLeft <= 2) {
+          wrap.scrollLeft = half;
+        }
+      });
     }
 
     function populateCategorySelect() {
@@ -715,11 +919,36 @@
       const box = document.getElementById("suggestionsBox");
       const clean = q.trim().toLowerCase();
       if (!clean) return box.classList.add("hidden");
-      const catMatches = categories.filter(c => c.name.toLowerCase().includes(clean) || c.fr.toLowerCase().includes(clean) || c.keywords.toLowerCase().includes(clean)).slice(0, 5).map(c => ({ type: "cat", id: c.id, title: `${c.icon} ${c.name}`, sub: c.fr, tag: "صنف" }));
-      const artMatches = artisans.filter(a => `${a.full_name} ${a.category} ${a.specialty_fr || ""} ${a.search_keywords || ""}`.toLowerCase().includes(clean)).slice(0, 5).map(a => ({ type: "art", id: a.id, title: a.full_name, sub: a.category, tag: "حرفي" }));
-      const items = [...catMatches, ...artMatches];
-      if (!items.length) return box.classList.add("hidden");
-      box.innerHTML = items.map(it => `<div class="suggestion-item" onclick="pickSuggestion('${it.type}', '${it.id}')"><div><div class="sug-main">${it.title}</div><div class="sug-sub">${it.sub}</div></div><span class="sug-tag">${it.tag}</span></div>`).join("");
+
+      const catMatches = categories
+        .filter(c => c.name.toLowerCase().includes(clean) || c.fr.toLowerCase().includes(clean) || c.keywords.toLowerCase().includes(clean))
+        .slice(0, 4)
+        .map(c => ({ type: "cat", id: c.id, title: c.name, sub: c.fr, icon: c.icon, avatar: "", tag: "صنف", tagClass: "cat" }));
+
+      const artMatches = artisans
+        .filter(a => `${a.full_name} ${a.category} ${a.specialty_fr || ""} ${a.search_keywords || ""}`.toLowerCase().includes(clean))
+        .slice(0, 6)
+        .map(a => ({ type: "art", id: a.id, title: a.full_name, sub: `${a.category}${a.specialty_fr ? ` • ${a.specialty_fr}` : ""}`, icon: (a.full_name || "ح").slice(0, 1), avatar: a.avatar_url || "", tag: "حرفي", tagClass: "" }));
+
+      const items = [...artMatches, ...catMatches];
+      if (!items.length) {
+        box.innerHTML = `<div class="suggestion-item" style="cursor:default;"><div class="sug-left"><div class="sug-thumb">∅</div><div><div class="sug-main">لا توجد نتائج مطابقة</div><div class="sug-sub">جرّب كتابة اسم حرفي أو صنف آخر</div></div></div></div>`;
+        box.classList.remove("hidden");
+        return;
+      }
+
+      box.innerHTML = items.map((it, i) => `
+        <div class="suggestion-item" style="animation-delay:${i * 25}ms;" onclick="pickSuggestion('${it.type}', '${it.id}')">
+          <div class="sug-left">
+            <div class="sug-thumb">${it.avatar ? `<img src="${it.avatar}" alt="${it.title}" />` : it.icon}</div>
+            <div style="min-width:0;">
+              <div class="sug-main">${it.title}</div>
+              <div class="sug-sub">${it.sub}</div>
+            </div>
+          </div>
+          <span class="sug-tag ${it.tagClass}">${it.tag}</span>
+        </div>
+      `).join("");
       box.classList.remove("hidden");
     }
 
@@ -727,6 +956,17 @@
       document.getElementById("suggestionsBox").classList.add("hidden");
       if (type === "cat") openCategory(id);
       else { const a = artisans.find(x => x.id === id); if (a) { openCategory(a.category); openDetails(a.id); } }
+    }
+
+    function openAllArtisans() {
+      activeCategory = "__ALL__";
+      document.getElementById("categoriesView").classList.add("hidden");
+      document.getElementById("adminView").classList.add("hidden");
+      document.getElementById("artisansView").classList.remove("hidden");
+      document.getElementById("selectedCatTitle").textContent = `كل الحرفيين (${artisans.length})`;
+      document.getElementById("artisansGrid").innerHTML = artisans.length
+        ? artisans.map(a => buildProfileCard(a, false)).join("")
+        : `<div class="empty-state"><h4>لا يوجد حرفيون مضافون بعد</h4></div>`;
     }
 
     function openCategory(catId) {
@@ -937,6 +1177,7 @@
       }
     };
 
+    document.getElementById("showAllArtisansBtn").onclick = openAllArtisans;
     document.getElementById("exitAdminBtn").onclick = goHome;
     document.getElementById("backToCatsBtn").onclick = goHome;
     document.getElementById("goHomeBrand").onclick = goHome;
@@ -948,13 +1189,15 @@
 
     loadAll();
     applyBrand();
+    setupTickerControls();
     renderArtisanTicker();
     populateCategorySelect();
     renderCategories();
     syncFromSupabase().then(() => {
       renderArtisanTicker();
       renderCategories(document.getElementById("globalSearch").value);
-      if (activeCategory) openCategory(activeCategory);
+      if (activeCategory === "__ALL__") openAllArtisans();
+      else if (activeCategory) openCategory(activeCategory);
       if (!document.getElementById("adminView").classList.contains("hidden")) renderAdminGrid();
     });
   </script>
