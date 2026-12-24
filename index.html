@@ -562,6 +562,17 @@
       ? window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY)
       : null;
 
+    function generateUuid() {
+      if (window.crypto && typeof window.crypto.randomUUID === "function") {
+        return window.crypto.randomUUID();
+      }
+      return "xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g, (c) => {
+        const r = (Math.random() * 16) | 0;
+        const v = c === "x" ? r : (r & 0x3) | 0x8;
+        return v.toString(16);
+      });
+    }
+
     function compressImage(fileOrDataUrl, maxWidth = 960, quality = 0.72) {
       return new Promise((resolve) => {
         if (!fileOrDataUrl) return resolve("");
@@ -824,7 +835,7 @@
         const finalGallery = await Promise.all(gallerySnapshot.map(item => item.startsWith("http") ? Promise.resolve(item) : uploadImageToSupabase(item, "gallery")));
 
         const record = {
-          id: id || ("a-" + Date.now()),
+          id: id || generateUuid(),
           full_name: document.getElementById("fullName").value.trim(),
           category: document.getElementById("categorySelect").value,
           specialty_fr: document.getElementById("specialtyFr").value.trim(),
