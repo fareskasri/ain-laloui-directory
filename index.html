@@ -191,7 +191,6 @@
       text-shadow: 0 1px 3px rgba(15, 23, 42, 0.65);
     }
 
-    /* شريط الحرفيين القابل للتمرير الحر مع استمرار الحركة التلقائية */
     .ticker-section {
       position: relative;
       z-index: 2;
@@ -332,7 +331,7 @@
       font-weight: 700;
       color: #dbeafe;
     }
-    .hero-rail h2 { margin: 2px 0 0; font-size: 1.32rem; font-weight: 900; line-height: 1.35; }
+    .hero-rail h2 { margin: 2px 0 0; font-size: 1.16rem; font-weight: 900; line-height: 1.45; }
     .hero-rail p { margin: 0; font-size: 0.84rem; color: rgba(226, 232, 240, 0.88); }
     .hero-canvas { background: var(--surface); padding: 24px 28px; display: flex; flex-direction: column; justify-content: center; gap: 10px; border-radius: 14px; }
     .hero-canvas-label { font-size: 0.94rem; font-weight: 700; color: var(--ink); }
@@ -345,21 +344,30 @@
       display: flex;
       align-items: center;
       gap: 8px;
-      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+      transition: border-color 0.22s ease, box-shadow 0.22s ease;
     }
     .search-shell:focus-within {
       border-color: var(--accent);
       box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.12);
     }
-    .search-shell input { border: none; outline: none; flex: 1; padding: 10px 4px; font-family: "Tajawal", system-ui, sans-serif; font-size: 0.95rem; background: transparent; color: var(--ink); }
+    .search-shell input {
+      border: none;
+      outline: none;
+      flex: 1;
+      padding: 10px 4px;
+      font-family: "Tajawal", system-ui, sans-serif;
+      font-size: 0.95rem;
+      background: transparent;
+      color: var(--ink);
+    }
 
-    /* نتائج البحث الانسيابية */
+    /* ظهور انسيابي للنتائج بدون قفز أو خلل */
     .suggestions-box {
       position: absolute;
       top: calc(100% + 8px);
       left: 0;
       right: 0;
-      background: rgba(255, 255, 255, 0.96);
+      background: rgba(255, 255, 255, 0.98);
       backdrop-filter: blur(16px);
       border: 1px solid rgba(148, 163, 184, 0.35);
       border-radius: 14px;
@@ -370,14 +378,19 @@
       max-height: 360px;
       overflow-y: auto;
       opacity: 1;
-      transform: translateY(0) scale(1);
-      transition: opacity 0.22s var(--ease), transform 0.25s var(--ease);
+      transform: translate3d(0, 0, 0);
+      visibility: visible;
+      transition: opacity 0.26s var(--ease), transform 0.28s var(--ease), max-height 0.32s var(--ease), visibility 0.28s linear;
     }
     .suggestions-box.hidden {
       display: block !important;
+      max-height: 0;
       opacity: 0;
-      transform: translateY(-6px) scale(0.985);
+      transform: translate3d(0, -4px, 0);
+      visibility: hidden;
       pointer-events: none;
+      border-color: transparent;
+      box-shadow: none;
     }
     .suggestion-item {
       padding: 10px 14px;
@@ -387,17 +400,11 @@
       gap: 12px;
       cursor: pointer;
       border-bottom: 1px solid rgba(226, 232, 240, 0.75);
-      transition: background 0.18s ease, padding-right 0.18s ease;
-      animation: sugFadeIn 0.24s var(--ease) both;
+      transition: background-color 0.2s ease, opacity 0.25s ease;
     }
     .suggestion-item:last-child { border-bottom: none; }
     .suggestion-item:hover {
       background: rgba(37, 99, 235, 0.06);
-      padding-right: 18px;
-    }
-    @keyframes sugFadeIn {
-      from { opacity: 0; transform: translateY(5px); }
-      to { opacity: 1; transform: translateY(0); }
     }
     .sug-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
     .sug-thumb {
@@ -541,17 +548,27 @@
       <div class="hero-board">
         <aside class="hero-rail">
           <span class="hero-rail-badge">✦ لوحة الخدمات</span>
-          <h2>أكتب هنا علامن راك تحوس</h2>
+          <h2>اكتب هنا اسم الحرفي او المهنة لي راك تحوس عليها</h2>
           <p>تصفح الأصناف في توزيع Bento مرن للوصول إلى الحرفيين مباشرة.</p>
         </aside>
 
         <div class="hero-canvas">
           <div class="hero-canvas-label">بحث سريع في الحرف والحرفيين</div>
           <div class="search-wrapper">
-            <div class="search-shell">
+            <form class="search-shell" autocomplete="off" onsubmit="event.preventDefault(); renderSuggestions(document.getElementById('globalSearch').value);">
               <span style="color:var(--muted); font-size:1rem;">🔍</span>
-              <input type="search" id="globalSearch" autocomplete="off" placeholder="ابحث عن حرفة أو اسم حرفي (عربي / فرنسي)..." />
-            </div>
+              <input
+                type="search"
+                id="globalSearch"
+                name="app_search_query"
+                autocomplete="off"
+                autocorrect="off"
+                autocapitalize="off"
+                spellcheck="false"
+                enterkeyhint="search"
+                placeholder="ابحث عن حرفة أو اسم حرفي (عربي / فرنسي)..."
+              />
+            </form>
             <div class="suggestions-box hidden" id="suggestionsBox"></div>
           </div>
         </div>
@@ -790,7 +807,6 @@
       box.innerHTML = logoSrc ? `<img src="${logoSrc}" alt="شعار الصفحة" />` : `<span class="page-logo-fallback">ع</span>`;
     }
 
-    /* تحكم ذكي بالحركة التلقائية + التمرير اليدوي الحر */
     let tickerPausedByUser = false;
     let tickerResumeTimer = null;
     let tickerDragged = false;
@@ -915,41 +931,48 @@
       saveOrder(); renderCategoryOrderList(); populateCategorySelect(); renderCategories(document.getElementById("globalSearch").value);
     }
 
+    let searchRenderTimer = null;
     function renderSuggestions(q) {
       const box = document.getElementById("suggestionsBox");
       const clean = q.trim().toLowerCase();
-      if (!clean) return box.classList.add("hidden");
-
-      const catMatches = categories
-        .filter(c => c.name.toLowerCase().includes(clean) || c.fr.toLowerCase().includes(clean) || c.keywords.toLowerCase().includes(clean))
-        .slice(0, 4)
-        .map(c => ({ type: "cat", id: c.id, title: c.name, sub: c.fr, icon: c.icon, avatar: "", tag: "صنف", tagClass: "cat" }));
-
-      const artMatches = artisans
-        .filter(a => `${a.full_name} ${a.category} ${a.specialty_fr || ""} ${a.search_keywords || ""}`.toLowerCase().includes(clean))
-        .slice(0, 6)
-        .map(a => ({ type: "art", id: a.id, title: a.full_name, sub: `${a.category}${a.specialty_fr ? ` • ${a.specialty_fr}` : ""}`, icon: (a.full_name || "ح").slice(0, 1), avatar: a.avatar_url || "", tag: "حرفي", tagClass: "" }));
-
-      const items = [...artMatches, ...catMatches];
-      if (!items.length) {
-        box.innerHTML = `<div class="suggestion-item" style="cursor:default;"><div class="sug-left"><div class="sug-thumb">∅</div><div><div class="sug-main">لا توجد نتائج مطابقة</div><div class="sug-sub">جرّب كتابة اسم حرفي أو صنف آخر</div></div></div></div>`;
-        box.classList.remove("hidden");
+      if (!clean) {
+        box.classList.add("hidden");
         return;
       }
 
-      box.innerHTML = items.map((it, i) => `
-        <div class="suggestion-item" style="animation-delay:${i * 25}ms;" onclick="pickSuggestion('${it.type}', '${it.id}')">
-          <div class="sug-left">
-            <div class="sug-thumb">${it.avatar ? `<img src="${it.avatar}" alt="${it.title}" />` : it.icon}</div>
-            <div style="min-width:0;">
-              <div class="sug-main">${it.title}</div>
-              <div class="sug-sub">${it.sub}</div>
+      clearTimeout(searchRenderTimer);
+      searchRenderTimer = setTimeout(() => {
+        const catMatches = categories
+          .filter(c => c.name.toLowerCase().includes(clean) || c.fr.toLowerCase().includes(clean) || c.keywords.toLowerCase().includes(clean))
+          .slice(0, 4)
+          .map(c => ({ type: "cat", id: c.id, title: c.name, sub: c.fr, icon: c.icon, avatar: "", tag: "صنف", tagClass: "cat" }));
+
+        const artMatches = artisans
+          .filter(a => `${a.full_name} ${a.category} ${a.specialty_fr || ""} ${a.search_keywords || ""}`.toLowerCase().includes(clean))
+          .slice(0, 6)
+          .map(a => ({ type: "art", id: a.id, title: a.full_name, sub: `${a.category}${a.specialty_fr ? ` • ${a.specialty_fr}` : ""}`, icon: (a.full_name || "ح").slice(0, 1), avatar: a.avatar_url || "", tag: "حرفي", tagClass: "" }));
+
+        const items = [...artMatches, ...catMatches];
+        if (!items.length) {
+          box.innerHTML = `<div class="suggestion-item" style="cursor:default;"><div class="sug-left"><div class="sug-thumb">∅</div><div><div class="sug-main">لا توجد نتائج مطابقة</div><div class="sug-sub">جرّب كتابة اسم حرفي أو صنف آخر</div></div></div></div>`;
+          box.classList.remove("hidden");
+          return;
+        }
+
+        box.innerHTML = items.map((it) => `
+          <div class="suggestion-item" onclick="pickSuggestion('${it.type}', '${it.id}')">
+            <div class="sug-left">
+              <div class="sug-thumb">${it.avatar ? `<img src="${it.avatar}" alt="${it.title}" />` : it.icon}</div>
+              <div style="min-width:0;">
+                <div class="sug-main">${it.title}</div>
+                <div class="sug-sub">${it.sub}</div>
+              </div>
             </div>
+            <span class="sug-tag ${it.tagClass}">${it.tag}</span>
           </div>
-          <span class="sug-tag ${it.tagClass}">${it.tag}</span>
-        </div>
-      `).join("");
-      box.classList.remove("hidden");
+        `).join("");
+        box.classList.remove("hidden");
+      }, 60);
     }
 
     function pickSuggestion(type, id) {
@@ -1184,8 +1207,16 @@
     document.getElementById("closeDetailModal").onclick = () => document.getElementById("detailModal").classList.remove("open");
 
     const searchInput = document.getElementById("globalSearch");
-    searchInput.addEventListener("input", (e) => { renderCategories(e.target.value); renderSuggestions(e.target.value); });
-    document.addEventListener("click", (e) => { if (!e.target.closest(".search-wrapper")) document.getElementById("suggestionsBox").classList.add("hidden"); });
+    searchInput.addEventListener("input", (e) => {
+      renderCategories(e.target.value);
+      renderSuggestions(e.target.value);
+    });
+    searchInput.addEventListener("focus", (e) => {
+      if (e.target.value.trim()) renderSuggestions(e.target.value);
+    });
+    document.addEventListener("click", (e) => {
+      if (!e.target.closest(".search-wrapper")) document.getElementById("suggestionsBox").classList.add("hidden");
+    });
 
     loadAll();
     applyBrand();
