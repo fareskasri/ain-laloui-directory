@@ -56,14 +56,14 @@
       justify-content: space-between;
       gap: 10px;
     }
-    .greeting-block { display: flex; align-items: center; gap: 10px; cursor: pointer; min-width: 0; flex: 1; }
+    .greeting-block { display: flex; align-items: center; gap: 10px; cursor: pointer; min-width: 0; flex: 1; user-select: none; -webkit-user-select: none; }
     .greeting-block > div { min-width: 0; }
     .page-logo-circle {
       width: 42px; height: 42px; border-radius: var(--r-ctrl);
       background: var(--surface); border: 1px solid var(--border); box-shadow: var(--shadow-soft);
       display: grid; place-items: center; overflow: hidden; flex-shrink: 0;
     }
-    .page-logo-circle img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .page-logo-circle img { width: 100%; height: 100%; object-fit: cover; display: block; pointer-events: none; }
     .page-logo-fallback { font-weight: 900; font-size: 1.05rem; color: var(--blue-deep); }
     .greeting-title {
       margin: 0;
@@ -88,19 +88,13 @@
 
     .topbar-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
     .portal-btn {
-      height: 40px; padding: 0 13px; border-radius: var(--r-ctrl);
+      height: 40px; padding: 0 14px; border-radius: var(--r-ctrl);
       border: 1px solid var(--border); background: var(--surface); color: var(--blue-deep);
       box-shadow: var(--shadow-soft); font-family: "Tajawal", system-ui, sans-serif;
       font-weight: 800; font-size: 0.82rem; cursor: pointer;
       display: inline-flex; align-items: center; gap: 6px; white-space: nowrap;
     }
     .portal-btn:hover { background: var(--blue-soft); border-color: var(--blue-primary); }
-    .admin-circle-btn {
-      width: 40px; height: 40px; border-radius: var(--r-ctrl);
-      border: 1px solid var(--border); background: var(--surface); color: var(--ink);
-      box-shadow: var(--shadow-soft); display: grid; place-items: center; cursor: pointer; flex-shrink: 0;
-    }
-    .admin-circle-btn:hover { background: var(--blue-deep); color: #ffffff; border-color: var(--blue-deep); }
 
     .hero-showcase {
       position: relative; border-radius: var(--r-hero); background: var(--surface);
@@ -276,7 +270,7 @@
 <body>
   <div class="wrap">
     <header class="app-topbar">
-      <div class="greeting-block" id="goHomeBrand">
+      <div class="greeting-block" id="goHomeBrand" title="اضغط مطولاً أو 3 مرات للدخول إلى الإدارة">
         <div class="page-logo-circle" id="pageLogoBox"><span class="page-logo-fallback">ع</span></div>
         <div>
           <h1 class="greeting-title">دليل حرفيي عين العلوي</h1>
@@ -286,12 +280,6 @@
 
       <div class="topbar-actions">
         <button class="portal-btn" id="openArtisanPortalBtn" type="button">حساب الحرفي</button>
-        <button class="admin-circle-btn" id="openAdminBtn" title="لوحة الإدارة" aria-label="لوحة الإدارة">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-            <rect x="3" y="11" width="18" height="11" rx="2"></rect>
-            <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
-          </svg>
-        </button>
       </div>
     </header>
 
@@ -680,6 +668,7 @@
       document.getElementById("detailModal").classList.add("open");
     }
 
+    // بوابة الحرفي
     document.getElementById("openArtisanPortalBtn").onclick = () => {
       if (loggedArtisan) { openSelfAccount(loggedArtisan.data, true); return; }
       document.getElementById("portalStatus").textContent = "";
@@ -809,7 +798,55 @@
     document.getElementById("logoutArtisanBtn").onclick = () => { loggedArtisan = null; showView("categoriesView"); };
     document.getElementById("exitArtisanAccountBtn").onclick = () => showView("categoriesView");
 
-    document.getElementById("openAdminBtn").onclick = () => { document.getElementById("adminPassInput").value = ""; document.getElementById("passwordModal").classList.add("open"); };
+    // دخول الإدارة المموّه عبر الشعار (ضغط مطوّل أو 3 نقرات سريعة)
+    function openAdminPasswordModal() {
+      document.getElementById("adminPassInput").value = "";
+      document.getElementById("passError").textContent = "";
+      document.getElementById("passwordModal").classList.add("open");
+      setTimeout(() => document.getElementById("adminPassInput").focus(), 60);
+    }
+
+    const brandTrigger = document.getElementById("goHomeBrand");
+    let pressTimer = null;
+    let longPressTriggered = false;
+    let tapCount = 0;
+    let tapTimer = null;
+
+    function startBrandPress() {
+      longPressTriggered = false;
+      clearTimeout(pressTimer);
+      pressTimer = setTimeout(() => {
+        longPressTriggered = true;
+        openAdminPasswordModal();
+      }, 650);
+    }
+    function cancelBrandPress() {
+      clearTimeout(pressTimer);
+    }
+
+    brandTrigger.addEventListener("pointerdown", startBrandPress);
+    brandTrigger.addEventListener("pointerup", cancelBrandPress);
+    brandTrigger.addEventListener("pointerleave", cancelBrandPress);
+    brandTrigger.addEventListener("pointercancel", cancelBrandPress);
+
+    brandTrigger.addEventListener("click", () => {
+      if (longPressTriggered) {
+        longPressTriggered = false;
+        return;
+      }
+      tapCount += 1;
+      clearTimeout(tapTimer);
+      if (tapCount >= 3) {
+        tapCount = 0;
+        openAdminPasswordModal();
+        return;
+      }
+      tapTimer = setTimeout(() => {
+        tapCount = 0;
+        showView("categoriesView");
+      }, 450);
+    });
+
     document.getElementById("closePassModal").onclick = () => document.getElementById("passwordModal").classList.remove("open");
     document.getElementById("confirmPassBtn").onclick = () => {
       if (document.getElementById("adminPassInput").value === ADMIN_PASSWORD) {
@@ -925,7 +962,6 @@
     document.getElementById("resetFormBtn").onclick = () => { document.getElementById("artisanForm").reset(); document.getElementById("editId").value = ""; draftGallery = []; renderDraftGallery(); };
     document.getElementById("exitAdminBtn").onclick = () => showView("categoriesView");
     document.getElementById("backToCatsBtn").onclick = () => showView("categoriesView");
-    document.getElementById("goHomeBrand").onclick = () => showView("categoriesView");
     document.getElementById("closeDetailModal").onclick = () => document.getElementById("detailModal").classList.remove("open");
     document.getElementById("testSupabaseBtn").onclick = async () => {
       const r = await syncFromSupabase();
