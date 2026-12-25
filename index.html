@@ -47,12 +47,7 @@
       -webkit-font-smoothing: antialiased;
     }
 
-    .wrap {
-      max-width: 1060px;
-      margin: 0 auto;
-      padding: 0 16px;
-      width: 100%;
-    }
+    .wrap { max-width: 1060px; margin: 0 auto; padding: 0 16px; width: 100%; }
 
     .app-topbar {
       padding: 16px 0 12px;
@@ -61,448 +56,191 @@
       justify-content: space-between;
       gap: 12px;
     }
-    .greeting-block {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      cursor: pointer;
-    }
+    .greeting-block { display: flex; align-items: center; gap: 12px; cursor: pointer; }
     .page-logo-circle {
-      width: 44px;
-      height: 44px;
-      border-radius: var(--r-ctrl);
-      background: var(--surface);
-      border: 1px solid var(--border);
-      box-shadow: var(--shadow-soft);
-      display: grid;
-      place-items: center;
-      overflow: hidden;
-      flex-shrink: 0;
+      width: 44px; height: 44px; border-radius: var(--r-ctrl);
+      background: var(--surface); border: 1px solid var(--border); box-shadow: var(--shadow-soft);
+      display: grid; place-items: center; overflow: hidden; flex-shrink: 0;
     }
     .page-logo-circle img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .page-logo-fallback { font-weight: 900; font-size: 1.1rem; color: var(--blue-deep); }
-    .greeting-title {
-      margin: 0;
-      font-size: 1.22rem;
-      font-weight: 900;
-      color: var(--ink);
-      line-height: 1.2;
+    .greeting-title { margin: 0; font-size: 1.22rem; font-weight: 900; color: var(--ink); line-height: 1.2; }
+    .greeting-sub { margin: 2px 0 0; font-size: 0.77rem; color: var(--muted); font-weight: 500; }
+
+    .topbar-actions { display: flex; align-items: center; gap: 8px; }
+    .portal-btn {
+      height: 42px; padding: 0 14px; border-radius: var(--r-ctrl);
+      border: 1px solid var(--border); background: var(--surface); color: var(--blue-deep);
+      box-shadow: var(--shadow-soft); font-family: "Tajawal", system-ui, sans-serif;
+      font-weight: 800; font-size: 0.84rem; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 6px; white-space: nowrap;
     }
-    .greeting-sub {
-      margin: 2px 0 0;
-      font-size: 0.77rem;
-      color: var(--muted);
-      font-weight: 500;
-    }
+    .portal-btn:hover { background: var(--blue-soft); border-color: var(--blue-primary); }
     .admin-circle-btn {
-      width: 42px;
-      height: 42px;
-      border-radius: var(--r-ctrl);
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--ink);
-      box-shadow: var(--shadow-soft);
-      display: grid;
-      place-items: center;
-      cursor: pointer;
-      transition: transform 0.2s var(--ease), background 0.2s ease, color 0.2s ease;
-      flex-shrink: 0;
+      width: 42px; height: 42px; border-radius: var(--r-ctrl);
+      border: 1px solid var(--border); background: var(--surface); color: var(--ink);
+      box-shadow: var(--shadow-soft); display: grid; place-items: center; cursor: pointer; flex-shrink: 0;
     }
-    .admin-circle-btn:hover {
-      background: var(--blue-deep);
-      color: #ffffff;
-      border-color: var(--blue-deep);
-      transform: translateY(-1px);
-    }
+    .admin-circle-btn:hover { background: var(--blue-deep); color: #ffffff; border-color: var(--blue-deep); }
 
     .hero-showcase {
-      position: relative;
-      border-radius: var(--r-hero);
-      background: var(--surface);
-      border: 1px solid var(--border);
-      padding: 6px;
-      box-shadow: var(--shadow-card);
-      overflow: visible;
+      position: relative; border-radius: var(--r-hero); background: var(--surface);
+      border: 1px solid var(--border); padding: 6px; box-shadow: var(--shadow-card); overflow: visible;
     }
     .hero-photo-frame {
-      position: relative;
-      height: 224px;
-      border-radius: var(--r-img);
-      overflow: hidden;
+      position: relative; height: 224px; border-radius: var(--r-img); overflow: hidden;
       background: linear-gradient(135deg, #0f172a, #1d4ed8);
     }
-    .hero-photo-frame img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      filter: contrast(1.12) saturate(1.12) brightness(1.04);
-      display: block;
-    }
+    .hero-photo-frame img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .hero-photo-scrim {
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(
-        180deg,
-        rgba(15, 23, 42, 0.25) 0%,
-        rgba(15, 23, 42, 0.05) 55%,
-        rgba(15, 23, 42, 0.45) 100%
-      );
+      position: absolute; inset: 0;
+      background: linear-gradient(180deg, rgba(15, 23, 42, 0.25) 0%, rgba(15, 23, 42, 0.05) 55%, rgba(15, 23, 42, 0.45) 100%);
       pointer-events: none;
     }
     .hero-designer-pill {
-      position: absolute;
-      top: 12px;
-      left: 12px;
-      padding: 3px 10px;
-      border-radius: 7px;
-      background: rgba(15, 23, 42, 0.72);
-      backdrop-filter: blur(8px);
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      color: #ffffff;
-      font-size: 0.63rem;
-      font-weight: 600;
+      position: absolute; top: 12px; left: 12px; padding: 3px 10px; border-radius: 7px;
+      background: rgba(15, 23, 42, 0.72); backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.25); color: #ffffff; font-size: 0.63rem; font-weight: 600;
     }
 
-    /* اللافتة الزرقاء الاحترافية بنفس اللون والموضع مع شريط البحث بداخلها */
     .hero-blue-dock {
-      position: relative;
-      margin-top: -28px;
-      margin-inline: 8px;
-      margin-bottom: 4px;
-      border-radius: 14px;
-      padding: 14px 16px 16px;
+      position: relative; margin-top: -28px; margin-inline: 8px; margin-bottom: 4px;
+      border-radius: 14px; padding: 14px 16px 16px;
       background: linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 52%, #2563eb 100%);
-      color: #ffffff;
-      box-shadow: var(--shadow-blue);
-      border: 1px solid rgba(191, 219, 254, 0.28);
-      z-index: 4;
+      color: #ffffff; box-shadow: var(--shadow-blue);
+      border: 1px solid rgba(191, 219, 254, 0.28); z-index: 4;
     }
-    .hero-search-label {
-      font-size: 0.9rem;
-      font-weight: 800;
-      color: #ffffff;
-      margin-bottom: 9px;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
+    .hero-search-label { font-size: 0.9rem; font-weight: 800; color: #ffffff; margin-bottom: 9px; }
     .search-wrapper { position: relative; }
     .search-shell {
-      background: var(--surface);
-      border: 1.5px solid rgba(255, 255, 255, 0.85);
-      border-radius: var(--r-ctrl);
-      padding: 3px 12px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.14);
-      transition: border-color 0.2s ease, box-shadow 0.2s ease;
-    }
-    .search-shell:focus-within {
-      border-color: #dbeafe;
-      box-shadow: 0 0 0 3px rgba(219, 234, 254, 0.45);
+      background: var(--surface); border: 1.5px solid rgba(255, 255, 255, 0.85);
+      border-radius: var(--r-ctrl); padding: 3px 12px; display: flex; align-items: center; gap: 8px;
     }
     .search-shell input {
-      border: none;
-      outline: none;
-      flex: 1;
-      padding: 8px 4px;
-      font-family: "Tajawal", system-ui, sans-serif;
-      font-size: 0.92rem;
-      background: transparent;
-      color: var(--ink);
+      border: none; outline: none; flex: 1; padding: 8px 4px;
+      font-family: "Tajawal", system-ui, sans-serif; font-size: 0.92rem; background: transparent; color: var(--ink);
     }
     .suggestions-box {
-      position: absolute;
-      top: calc(100% + 6px);
-      left: 0;
-      right: 0;
-      background: rgba(255, 255, 255, 0.99);
-      border: 1px solid var(--border);
-      border-radius: var(--r-ctrl);
-      box-shadow: var(--shadow-card);
-      z-index: 45;
-      overflow: hidden;
-      text-align: right;
-      max-height: 360px;
-      overflow-y: auto;
-      opacity: 1;
-      transform: translate3d(0, 0, 0);
-      visibility: visible;
-      transition: opacity 0.22s var(--ease), transform 0.24s var(--ease), max-height 0.28s var(--ease), visibility 0.24s linear;
-    }
-    .suggestions-box.hidden {
-      display: block !important;
-      max-height: 0;
-      opacity: 0;
-      transform: translate3d(0, -4px, 0);
-      visibility: hidden;
-      pointer-events: none;
-      border-color: transparent;
-      box-shadow: none;
+      position: absolute; top: calc(100% + 6px); left: 0; right: 0;
+      background: #ffffff; border: 1px solid var(--border); border-radius: var(--r-ctrl);
+      box-shadow: var(--shadow-card); z-index: 45; max-height: 360px; overflow-y: auto;
     }
     .suggestion-item {
-      padding: 10px 14px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      cursor: pointer;
-      border-bottom: 1px solid #eef2f7;
+      padding: 10px 14px; display: flex; align-items: center; justify-content: space-between;
+      gap: 12px; cursor: pointer; border-bottom: 1px solid #eef2f7;
     }
     .suggestion-item:last-child { border-bottom: none; }
     .suggestion-item:hover { background: var(--blue-soft); }
     .sug-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
     .sug-thumb {
-      width: 34px;
-      height: 34px;
-      border-radius: 8px;
-      background: var(--blue-soft);
-      color: var(--blue-deep);
-      display: grid;
-      place-items: center;
-      overflow: hidden;
-      flex-shrink: 0;
-      font-size: 0.92rem;
-      font-weight: 800;
+      width: 34px; height: 34px; border-radius: 8px; background: var(--blue-soft); color: var(--blue-deep);
+      display: grid; place-items: center; overflow: hidden; flex-shrink: 0; font-weight: 800;
     }
     .sug-thumb img { width: 100%; height: 100%; object-fit: cover; }
-    .sug-main { font-weight: 700; font-size: 0.88rem; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .sug-sub { font-size: 0.73rem; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .sug-tag { font-size: 0.68rem; font-weight: 700; padding: 3px 9px; border-radius: 6px; background: var(--blue-soft); color: var(--blue-deep); flex-shrink: 0; }
+    .sug-main { font-weight: 700; font-size: 0.88rem; color: var(--ink); }
+    .sug-sub { font-size: 0.73rem; color: var(--muted); }
+    .sug-tag { font-size: 0.68rem; font-weight: 700; padding: 3px 9px; border-radius: 6px; background: var(--blue-soft); color: var(--blue-deep); }
     .sug-tag.cat { background: #ecfdf5; color: var(--emerald); }
 
     .ticker-section { margin-top: 14px; }
     .artisan-ticker-wrap {
-      width: 100%;
-      overflow-x: auto;
-      overflow-y: hidden;
-      padding: 6px 2px 8px;
-      direction: ltr;
-      scrollbar-width: none;
-      -webkit-overflow-scrolling: touch;
-      cursor: grab;
+      width: 100%; overflow-x: auto; overflow-y: hidden; padding: 6px 2px 8px;
+      direction: ltr; scrollbar-width: none; cursor: grab;
     }
     .artisan-ticker-wrap::-webkit-scrollbar { display: none; }
-    .artisan-ticker-wrap.dragging { cursor: grabbing; }
-    .artisan-ticker-track {
-      display: flex;
-      align-items: center;
-      gap: 9px;
-      width: max-content;
-      will-change: scroll-position;
-    }
+    .artisan-ticker-track { display: flex; align-items: center; gap: 9px; width: max-content; }
     .ticker-card {
-      width: 142px;
-      height: 58px;
-      padding: 6px 9px;
-      border-radius: var(--r-ctrl);
-      background: var(--surface);
-      border: 1px solid var(--border);
-      box-shadow: var(--shadow-soft);
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      cursor: pointer;
-      flex-shrink: 0;
-      text-align: right;
-      direction: rtl;
-      user-select: none;
-      transition: transform 0.2s var(--ease), border-color 0.2s ease;
+      width: 142px; height: 58px; padding: 6px 9px; border-radius: var(--r-ctrl);
+      background: var(--surface); border: 1px solid var(--border); box-shadow: var(--shadow-soft);
+      display: flex; align-items: center; gap: 8px; cursor: pointer; flex-shrink: 0; direction: rtl;
     }
-    .ticker-card:hover { transform: translateY(-2px); border-color: var(--blue-primary); }
     .ticker-avatar {
-      width: 34px;
-      height: 44px;
-      border-radius: 7px;
-      background: var(--blue-soft);
-      color: var(--blue-deep);
-      border: 1px solid var(--border);
-      overflow: hidden;
-      flex-shrink: 0;
-      display: grid;
-      place-items: center;
-      font-weight: 800;
-      font-size: 0.85rem;
+      width: 34px; height: 44px; border-radius: 7px; background: var(--blue-soft); color: var(--blue-deep);
+      border: 1px solid var(--border); overflow: hidden; flex-shrink: 0; display: grid; place-items: center; font-weight: 800;
     }
-    .ticker-avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .ticker-avatar img { width: 100%; height: 100%; object-fit: cover; }
     .ticker-info { min-width: 0; flex: 1; line-height: 1.2; }
-    .ticker-name { font-size: 0.72rem; font-weight: 800; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .ticker-craft { font-size: 0.6rem; font-weight: 500; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 2px; }
-    .ticker-empty { direction: rtl; padding: 10px 14px; font-size: 0.82rem; color: var(--muted); }
-
+    .ticker-name { font-size: 0.72rem; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .ticker-craft { font-size: 0.6rem; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 2px; }
     .ticker-actions { display: flex; justify-content: center; margin-top: 4px; }
     .show-all-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 8px 20px;
-      border-radius: var(--r-pill);
-      border: none;
-      background: linear-gradient(135deg, #1d4ed8, #2563eb);
-      color: #ffffff;
-      font-family: "Tajawal", system-ui, sans-serif;
-      font-size: 0.84rem;
-      font-weight: 700;
-      cursor: pointer;
-      box-shadow: var(--shadow-blue);
-      transition: transform 0.2s var(--ease);
+      display: inline-flex; align-items: center; gap: 8px; padding: 8px 20px; border-radius: var(--r-pill);
+      border: none; background: linear-gradient(135deg, #1d4ed8, #2563eb); color: #ffffff;
+      font-family: "Tajawal", system-ui, sans-serif; font-size: 0.84rem; font-weight: 700; cursor: pointer; box-shadow: var(--shadow-blue);
     }
-    .show-all-btn:hover { transform: translateY(-1px); }
 
     .section-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      margin: 22px 0 12px;
-      padding-bottom: 8px;
-      border-bottom: 1px solid var(--border);
-      flex-wrap: wrap;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      margin: 22px 0 12px; padding-bottom: 8px; border-bottom: 1px solid var(--border); flex-wrap: wrap;
     }
-    .section-head h3 {
-      margin: 0;
-      font-size: 1.06rem;
-      font-weight: 900;
-      color: var(--ink);
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-    }
-    .section-head h3::before {
-      content: "";
-      width: 7px;
-      height: 7px;
-      border-radius: 2px;
-      background: var(--blue-deep);
-    }
+    .section-head h3 { margin: 0; font-size: 1.06rem; font-weight: 900; display: inline-flex; align-items: center; gap: 8px; }
+    .section-head h3::before { content: ""; width: 7px; height: 7px; border-radius: 2px; background: var(--blue-deep); }
     .back-btn {
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--ink);
-      padding: 6px 14px;
-      border-radius: var(--r-ctrl);
-      font-family: "Tajawal", system-ui, sans-serif;
-      font-weight: 700;
-      font-size: 0.82rem;
-      cursor: pointer;
-      box-shadow: var(--shadow-soft);
+      border: 1px solid var(--border); background: var(--surface); color: var(--ink);
+      padding: 6px 14px; border-radius: var(--r-ctrl); font-family: "Tajawal", system-ui, sans-serif; font-weight: 700; font-size: 0.82rem; cursor: pointer;
     }
-    .back-btn:hover { background: var(--blue-soft); color: var(--blue-deep); border-color: var(--blue-primary); }
 
-    .categories-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 12px;
-      padding-bottom: 60px;
-    }
+    .categories-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; padding-bottom: 60px; }
     @media (min-width: 720px) { .categories-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
     @media (min-width: 980px) { .categories-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
     .cat-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--r-card);
-      padding: 16px;
-      cursor: pointer;
-      box-shadow: var(--shadow-soft);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 12px;
-      transition: transform 0.2s var(--ease), border-color 0.2s ease, box-shadow 0.2s ease;
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-card);
+      padding: 16px; cursor: pointer; box-shadow: var(--shadow-soft); display: flex; flex-direction: column; gap: 12px;
     }
-    .cat-card:hover { transform: translateY(-2px); border-color: var(--blue-primary); box-shadow: var(--shadow-card); }
-    .cat-top-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-    .cat-icon {
-      width: 42px;
-      height: 42px;
-      border-radius: var(--r-ctrl);
-      background: var(--surface-soft);
-      border: 1px solid var(--border);
-      display: grid;
-      place-items: center;
-      font-size: 1.25rem;
-    }
+    .cat-top-row { display: flex; align-items: center; justify-content: space-between; }
+    .cat-icon { width: 42px; height: 42px; border-radius: var(--r-ctrl); background: var(--surface-soft); border: 1px solid var(--border); display: grid; place-items: center; font-size: 1.25rem; }
     .cat-count { font-size: 0.72rem; font-weight: 700; padding: 3px 9px; border-radius: 7px; background: var(--blue-soft); color: var(--blue-deep); }
-    .cat-name { margin: 0; font-weight: 800; font-size: 0.96rem; color: var(--ink); }
-    .cat-fr { font-size: 0.73rem; color: var(--muted); direction: ltr; text-align: right; margin-top: 2px; }
+    .cat-name { margin: 0; font-weight: 800; font-size: 0.96rem; }
+    .cat-fr { font-size: 0.73rem; color: var(--muted); direction: ltr; text-align: right; }
 
     .artisans-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(295px, 1fr)); gap: 16px; padding-bottom: 58px; }
-    .profile-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--r-card);
-      overflow: hidden;
-      box-shadow: var(--shadow-soft);
-      padding: 6px;
-      display: flex;
-      flex-direction: column;
-    }
-    .cover { height: 142px; border-radius: var(--r-img); background: linear-gradient(135deg, #1e3a8a, #2563eb); position: relative; overflow: hidden; }
+    .profile-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-card); padding: 6px; display: flex; flex-direction: column; }
+    .cover { height: 142px; border-radius: var(--r-img); background: linear-gradient(135deg, #1e3a8a, #2563eb); overflow: hidden; }
     .cover img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .avatar-wrap { padding: 0 12px; margin-top: -34px; position: relative; z-index: 2; }
     .avatar-img {
-      width: 66px;
-      height: 66px;
-      border-radius: var(--r-ctrl);
-      border: 3px solid #ffffff;
-      background: var(--blue-soft);
-      color: var(--blue-deep);
-      box-shadow: var(--shadow-soft);
-      display: grid;
-      place-items: center;
-      font-weight: 900;
-      font-size: 1.25rem;
-      overflow: hidden;
+      width: 66px; height: 66px; border-radius: var(--r-ctrl); border: 3px solid #ffffff;
+      background: var(--blue-soft); color: var(--blue-deep); display: grid; place-items: center; font-weight: 900; overflow: hidden;
     }
     .avatar-img img { width: 100%; height: 100%; object-fit: cover; }
     .profile-body { padding: 10px 10px 12px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
-    .p-name { margin: 0; font-size: 1.05rem; font-weight: 800; color: var(--ink); }
+    .p-name { margin: 0; font-size: 1.05rem; font-weight: 800; }
     .p-spec { font-size: 0.8rem; font-weight: 700; color: var(--blue-deep); }
     .p-desc { margin: 0; font-size: 0.84rem; color: var(--ink-soft); }
     .social-row { display: flex; flex-wrap: wrap; gap: 6px; }
     .chip { padding: 4px 10px; border-radius: 7px; background: var(--surface-soft); color: var(--ink-soft); text-decoration: none; font-size: 0.76rem; font-weight: 700; border: 1px solid var(--border); }
 
     .btn {
-      border: none;
-      border-radius: var(--r-ctrl);
-      padding: 9px 16px;
-      font-family: "Tajawal", system-ui, sans-serif;
-      font-weight: 700;
-      font-size: 0.85rem;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
+      border: none; border-radius: var(--r-ctrl); padding: 9px 16px;
+      font-family: "Tajawal", system-ui, sans-serif; font-weight: 700; font-size: 0.85rem;
+      cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
     }
-    .btn-primary { background: linear-gradient(135deg, #1d4ed8, #2563eb); color: #ffffff; box-shadow: var(--shadow-blue); }
+    .btn-primary { background: linear-gradient(135deg, #1d4ed8, #2563eb); color: #ffffff; }
     .btn-copper { background: var(--emerald); color: #ffffff; }
     .btn-outline { background: var(--surface-soft); color: var(--ink); border: 1px solid var(--border); }
     .btn-danger { background: #fef2f2; color: var(--danger); border: 1px solid #fecaca; }
 
-    .empty-state { background: var(--surface); border: 1.5px dashed var(--border); border-radius: var(--r-card); padding: 36px 20px; text-align: center; color: var(--muted); grid-column: 1 / -1; }
-    .panel { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-card); padding: 20px; box-shadow: var(--shadow-soft); margin-bottom: 16px; }
-    .panel h4 { margin: 0 0 12px; font-size: 0.98rem; font-weight: 800; color: var(--ink); }
+    .panel { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-card); padding: 20px; margin-bottom: 16px; }
+    .panel h4 { margin: 0 0 12px; font-size: 0.98rem; font-weight: 800; }
     .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
     label { display: block; font-size: 0.8rem; font-weight: 700; margin-bottom: 4px; color: var(--ink-soft); }
-    input, select, textarea { width: 100%; padding: 9px 12px; border-radius: var(--r-ctrl); border: 1px solid var(--border); font-family: "Tajawal", system-ui, sans-serif; font-size: 0.9rem; background: var(--surface-soft); color: var(--ink); outline: none; }
-    input:focus, select:focus, textarea:focus { background: #ffffff; border-color: var(--blue-primary); }
+    input, select, textarea {
+      width: 100%; padding: 9px 12px; border-radius: var(--r-ctrl); border: 1px solid var(--border);
+      font-family: "Tajawal", system-ui, sans-serif; font-size: 0.9rem; background: var(--surface-soft); color: var(--ink);
+    }
     textarea { min-height: 80px; resize: vertical; }
-    .order-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-    @media (min-width: 700px) { .order-list { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-    .order-item { border: 1px solid var(--border); background: var(--surface-soft); border-radius: var(--r-ctrl); padding: 9px 12px; display: flex; align-items: center; justify-content: space-between; gap: 8px; font-weight: 700; font-size: 0.85rem; }
-    .order-btns { display: flex; gap: 4px; }
-    .mini-btn { border: 1px solid var(--border); background: #fff; border-radius: 6px; padding: 2px 8px; cursor: pointer; font-weight: 700; }
-    .gallery-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 10px; margin-top: 10px; }
+    .gallery-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 10px; margin-top: 10px; }
     .gallery-thumb { position: relative; }
-    .gallery-thumb img { width: 100%; height: 125px; object-fit: cover; border-radius: var(--r-ctrl); border: 1px solid var(--border); display: block; }
-    .del-photo-btn { position: absolute; top: 6px; left: 6px; border: none; background: rgba(220, 38, 38, 0.94); color: #fff; border-radius: 6px; padding: 2px 7px; font-size: 0.75rem; cursor: pointer; font-weight: 700; }
+    .gallery-thumb img { width: 100%; height: 115px; object-fit: cover; border-radius: var(--r-ctrl); border: 1px solid var(--border); display: block; }
+    .del-photo-btn { position: absolute; top: 6px; left: 6px; border: none; background: rgba(220,38,38,0.94); color: #fff; border-radius: 6px; padding: 2px 7px; font-size: 0.75rem; cursor: pointer; font-weight: 700; }
 
     .modal { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.52); backdrop-filter: blur(8px); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 60; }
     .modal.open { display: flex; }
-    .modal-box { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-hero); width: 100%; max-width: 720px; max-height: 90vh; overflow: auto; padding: 22px; box-shadow: var(--shadow-card); }
-    .modal-sm { max-width: 400px; }
+    .modal-box { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-hero); width: 100%; max-width: 720px; max-height: 90vh; overflow: auto; padding: 22px; }
+    .modal-sm { max-width: 420px; }
+    .tabs { display: flex; gap: 8px; margin-bottom: 14px; }
+    .tab-btn { flex: 1; padding: 9px; border-radius: var(--r-ctrl); border: 1px solid var(--border); background: var(--surface-soft); font-family: "Tajawal", system-ui, sans-serif; font-weight: 800; cursor: pointer; }
+    .tab-btn.active { background: var(--blue-deep); color: #fff; border-color: var(--blue-deep); }
     .status { margin-top: 10px; font-size: 0.86rem; font-weight: 700; color: var(--ink-soft); }
     .status.err { color: var(--danger); }
     .status.ok { color: var(--emerald); }
@@ -514,21 +252,22 @@
   <div class="wrap">
     <header class="app-topbar">
       <div class="greeting-block" id="goHomeBrand">
-        <div class="page-logo-circle" id="pageLogoBox" title="شعار الصفحة">
-          <span class="page-logo-fallback">ع</span>
-        </div>
+        <div class="page-logo-circle" id="pageLogoBox"><span class="page-logo-fallback">ع</span></div>
         <div>
           <h1 class="greeting-title">دليل حرفيي عين العلوي</h1>
           <p class="greeting-sub">الخدمات والحرف المحلية في متناولك</p>
         </div>
       </div>
 
-      <button class="admin-circle-btn" id="openAdminBtn" title="لوحة الإدارة" aria-label="لوحة الإدارة">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-          <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
-          <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
-        </svg>
-      </button>
+      <div class="topbar-actions">
+        <button class="portal-btn" id="openArtisanPortalBtn" type="button">حساب الحرفي</button>
+        <button class="admin-circle-btn" id="openAdminBtn" title="لوحة الإدارة" aria-label="لوحة الإدارة">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <rect x="3" y="11" width="18" height="11" rx="2"></rect>
+            <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+          </svg>
+        </button>
+      </div>
     </header>
 
     <section class="hero-showcase">
@@ -542,18 +281,8 @@
         <div class="hero-search-label">بحث سريع داخل المنصة</div>
         <div class="search-wrapper">
           <form class="search-shell" autocomplete="off" onsubmit="event.preventDefault(); renderSuggestions(document.getElementById('globalSearch').value);">
-            <span style="color:var(--blue-deep); font-size:1rem;">🔍</span>
-            <input
-              type="search"
-              id="globalSearch"
-              name="app_search_query"
-              autocomplete="off"
-              autocorrect="off"
-              autocapitalize="off"
-              spellcheck="false"
-              enterkeyhint="search"
-              placeholder="ابحث عن حرفة أو اسم حرفي (عربي / فرنسي)..."
-            />
+            <span style="color:var(--blue-deep);">🔍</span>
+            <input type="search" id="globalSearch" placeholder="ابحث عن حرفة أو اسم حرفي (عربي / فرنسي)..." />
           </form>
           <div class="suggestions-box hidden" id="suggestionsBox"></div>
         </div>
@@ -561,7 +290,7 @@
     </section>
 
     <div class="ticker-section">
-      <div class="artisan-ticker-wrap" id="artisanTickerWrap" aria-label="شريط حسابات الحرفيين">
+      <div class="artisan-ticker-wrap" id="artisanTickerWrap">
         <div class="artisan-ticker-track" id="artisanTickerTrack"></div>
       </div>
       <div class="ticker-actions">
@@ -574,9 +303,7 @@
 
     <main>
       <section id="categoriesView">
-        <div class="section-head">
-          <h3>أصناف الحرف</h3>
-        </div>
+        <div class="section-head"><h3>أصناف الحرف</h3></div>
         <div class="categories-grid" id="categoriesGrid"></div>
       </section>
 
@@ -588,80 +315,128 @@
         <div class="artisans-grid" id="artisansGrid"></div>
       </section>
 
+      <!-- بوابة تعديل ملف الحرفي بعد دخوله برقم الهاتف وكلمة السر -->
+      <section id="artisanAccountView" class="hidden" style="padding: 16px 0 60px;">
+        <div class="section-head">
+          <h3 id="artisanAccountTitle">حسابي</h3>
+          <div style="display:flex; gap:8px;">
+            <button class="back-btn" id="logoutArtisanBtn" type="button">خروج</button>
+            <button class="back-btn" id="exitArtisanAccountBtn" type="button">العودة للدليل</button>
+          </div>
+        </div>
+        <div class="panel">
+          <form id="artisanSelfForm">
+            <div class="form-grid">
+              <div><label>الاسم الكامل *</label><input type="text" id="selfFullName" required /></div>
+              <div><label>صنف الحرفة *</label><select id="selfCategory" required></select></div>
+              <div><label>التخصص الدقيق / فرنسي</label><input type="text" id="selfSpecialtyFr" /></div>
+              <div><label>واتساب</label><input type="url" id="selfWhatsapp" /></div>
+              <div><label>فيسبوك</label><input type="url" id="selfFacebook" /></div>
+              <div><label>تيك توك</label><input type="url" id="selfTiktok" /></div>
+              <div><label>كلمات بحث</label><input type="text" id="selfKeywords" /></div>
+              <div><label>الصورة الشخصية</label><input type="file" id="selfAvatarFile" accept="image/*" /></div>
+              <div><label>صورة الخلفية</label><input type="file" id="selfCoverFile" accept="image/*" /></div>
+              <div><label>صور الأعمال (حتى 20)</label><input type="file" id="selfGalleryFiles" accept="image/*" multiple /></div>
+            </div>
+            <div id="selfGalleryWrap" class="hidden" style="margin-top:12px;">
+              <label>صور المعرض الحالية</label>
+              <div class="gallery-grid" id="selfGalleryGrid"></div>
+            </div>
+            <div style="margin-top:12px;"><label>وصف الخدمات</label><textarea id="selfDesc"></textarea></div>
+            <div style="margin-top:14px;">
+              <button class="btn btn-copper" type="submit" id="saveSelfBtn">حفظ تعديلاتي</button>
+            </div>
+            <div class="status" id="selfStatus"></div>
+          </form>
+        </div>
+      </section>
+
+      <!-- لوحة الإدارة -->
       <section id="adminView" class="hidden" style="padding: 16px 0 60px;">
-        <div class="section-head" style="margin-top:8px;">
+        <div class="section-head">
           <h3>لوحة الإدارة</h3>
           <div style="display:flex; gap:8px;">
-            <button class="back-btn" id="testSupabaseBtn" type="button">فحص اتصال Supabase</button>
+            <button class="back-btn" id="testSupabaseBtn" type="button">فحص Supabase</button>
             <button class="back-btn" id="exitAdminBtn">العودة للدليل</button>
           </div>
         </div>
-        <div class="status" id="diagStatus" style="margin-bottom:12px;"></div>
-
+        <div class="status" id="diagStatus"></div>
         <div class="panel">
-          <h4>هوية البلدية والشعار</h4>
-          <div class="form-grid">
-            <div><label>صورة بلدية عين العلوي</label><input type="file" id="cityPhotoInput" accept="image/*" /></div>
-            <div><label>شعار الصفحة الصغير</label><input type="file" id="pageLogoInput" accept="image/*" /></div>
-          </div>
-          <div style="margin-top:12px;">
-            <button class="btn btn-primary" id="saveBrandingBtn" type="button">حفظ الهوية</button>
-            <span class="status" id="brandStatus" style="margin-right:10px;"></span>
-          </div>
-        </div>
-
-        <div class="panel">
-          <h4>ترتيب أصناف الحرف</h4>
-          <div class="order-list" id="categoryOrderList"></div>
-        </div>
-
-        <div class="panel">
-          <h4 id="formHeading">إضافة حرفي جديد</h4>
+          <h4>إضافة / تعديل حرفي (إدارة)</h4>
           <form id="artisanForm">
             <input type="hidden" id="editId" />
             <div class="form-grid">
               <div><label>الاسم الكامل *</label><input type="text" id="fullName" required /></div>
               <div><label>صنف الحرفة *</label><select id="categorySelect" required></select></div>
-              <div><label>التخصص الدقيق / فرنسي</label><input type="text" id="specialtyFr" placeholder="Ex: Électricien" /></div>
-              <div><label>رقم الهاتف</label><input type="tel" id="phone" placeholder="05..." /></div>
-              <div><label>رابط واتساب</label><input type="url" id="whatsappUrl" placeholder="https://wa.me/213..." /></div>
-              <div><label>رابط فيسبوك</label><input type="url" id="facebookUrl" placeholder="https://facebook.com/..." /></div>
-              <div><label>رابط تيك توك</label><input type="url" id="tiktokUrl" placeholder="https://tiktok.com/@..." /></div>
-              <div><label>كلمات بحث إضافية</label><input type="text" id="searchKeywords" /></div>
-              <div><label>الصورة الشخصية (Avatar)</label><input type="file" id="avatarFile" accept="image/*" /></div>
-              <div><label>صورة الخلفية / كارت فيزيت</label><input type="file" id="coverFile" accept="image/*" /></div>
-              <div><label>صور الأعمال (حتى 20 صورة)</label><input type="file" id="galleryFiles" accept="image/*" multiple /></div>
+              <div><label>التخصص الدقيق / فرنسي</label><input type="text" id="specialtyFr" /></div>
+              <div><label>رقم الهاتف</label><input type="tel" id="phone" /></div>
+              <div><label>واتساب</label><input type="url" id="whatsappUrl" /></div>
+              <div><label>فيسبوك</label><input type="url" id="facebookUrl" /></div>
+              <div><label>تيك توك</label><input type="url" id="tiktokUrl" /></div>
+              <div><label>كلمات بحث</label><input type="text" id="searchKeywords" /></div>
+              <div><label>الصورة الشخصية</label><input type="file" id="avatarFile" accept="image/*" /></div>
+              <div><label>صورة الخلفية</label><input type="file" id="coverFile" accept="image/*" /></div>
+              <div><label>صور الأعمال (حتى 20)</label><input type="file" id="galleryFiles" accept="image/*" multiple /></div>
             </div>
-
             <div id="editGalleryPreviewWrap" class="hidden" style="margin-top:12px;">
               <label>صور المعرض الحالية</label>
               <div class="gallery-grid" id="editGalleryPreview"></div>
             </div>
-
             <div style="margin-top:12px;"><label>وصف الخدمات</label><textarea id="servicesDesc"></textarea></div>
             <div style="margin-top:14px; display:flex; gap:10px; flex-wrap:wrap;">
-              <button class="btn btn-copper" type="submit">حفظ الحرفي</button>
-              <button class="btn btn-outline" type="button" id="resetFormBtn">إلغاء التعديل / تفريغ</button>
+              <button class="btn btn-copper" type="submit" id="saveAdminBtn">حفظ الحرفي</button>
+              <button class="btn btn-outline" type="button" id="resetFormBtn">تفريغ</button>
             </div>
             <div class="status" id="formStatus"></div>
           </form>
         </div>
-
         <div class="artisans-grid" id="adminArtisansGrid"></div>
       </section>
     </main>
   </div>
 
+  <!-- نافذة دخول / فتح حساب الحرفي -->
+  <div class="modal" id="artisanPortalModal">
+    <div class="modal-box modal-sm">
+      <div class="section-head" style="margin-top:0;"><h3>حساب الحرفي</h3><button class="back-btn" id="closePortalModal">إغلاق</button></div>
+      <div class="tabs">
+        <button type="button" class="tab-btn active" id="tabLoginBtn">دخول</button>
+        <button type="button" class="tab-btn" id="tabRegisterBtn">فتح حساب جديد</button>
+      </div>
+      <div id="loginBox">
+        <label>رقم الهاتف (اسم المستخدم)</label>
+        <input type="tel" id="loginPhone" placeholder="05..." />
+        <label style="margin-top:10px;">كلمة السر</label>
+        <input type="password" id="loginPassword" placeholder="كلمة السر الخاصة بك" />
+        <button class="btn btn-primary" id="doLoginBtn" style="width:100%; margin-top:12px;">دخول إلى حسابي</button>
+      </div>
+      <div id="registerBox" class="hidden">
+        <label>الاسم الكامل *</label>
+        <input type="text" id="regName" />
+        <label style="margin-top:8px;">صنف الحرفة *</label>
+        <select id="regCategory"></select>
+        <label style="margin-top:8px;">رقم الهاتف (اسم المستخدم) *</label>
+        <input type="tel" id="regPhone" placeholder="05..." />
+        <label style="margin-top:8px;">كلمة سر قصيرة (4 خانات فأكثر) *</label>
+        <input type="password" id="regPassword" placeholder="مثال: 1234" />
+        <button class="btn btn-copper" id="doRegisterBtn" style="width:100%; margin-top:12px;">إنشاء الحساب</button>
+      </div>
+      <div class="status" id="portalStatus"></div>
+    </div>
+  </div>
+
+  <!-- نافذة كلمة سر الإدارة -->
   <div class="modal" id="passwordModal">
     <div class="modal-box modal-sm">
       <div class="section-head" style="margin-top:0;"><h3>دخول الإدارة</h3><button class="back-btn" id="closePassModal">إغلاق</button></div>
       <label>كلمة السر</label>
-      <input type="password" id="adminPassInput" placeholder="أدخل كلمة السر..." />
+      <input type="password" id="adminPassInput" />
       <div class="status err" id="passError"></div>
       <button class="btn btn-primary" id="confirmPassBtn" style="width:100%; margin-top:12px;">دخول</button>
     </div>
   </div>
 
+  <!-- نافذة التفاصيل -->
   <div class="modal" id="detailModal">
     <div class="modal-box">
       <div class="section-head" style="margin-top:0;"><h3 id="detailTitle">تفاصيل الحرفي</h3><button class="back-btn" id="closeDetailModal">إغلاق</button></div>
@@ -673,340 +448,316 @@
     const ADMIN_PASSWORD = "fares0202";
     const STORAGE_KEY = "ain_laloui_artisans_v4";
     const BRAND_KEY = "ain_laloui_brand_v4";
-    const ORDER_KEY = "ain_laloui_cat_order_v4";
-
-    const DEFAULT_CATEGORIES = [
-      { id: "كهرباء", name: "كهرباء", fr: "Électricité", icon: "⚡", keywords: "كهربائي كابلاج electricien" },
-      { id: "ميكانيك سيارات", name: "ميكانيك سيارات", fr: "Mécanique Auto", icon: "🚗", keywords: "ميكانيك سكانير mecanicien" },
-      { id: "بناء", name: "بناء", fr: "Maçonnerie", icon: "🧱", keywords: "ماصو اسمنت maçon" },
-      { id: "سباكة وترصيص", name: "سباكة وترصيص", fr: "Plomberie", icon: "🔧", keywords: "رصاصي تدفئة chauffage" },
-      { id: "نجارة وألمنيوم", name: "نجارة وألمنيوم", fr: "Menuiserie", icon: "🪚", keywords: "نجار المنيوم bois" },
-      { id: "طلاء وديكور", name: "طلاء وديكور", fr: "Peinture & Déco", icon: "🎨", keywords: "صباغة جبس placo" },
-      { id: "تبريد وتكييف", name: "تبريد وتكييف", fr: "Climatisation", icon: "❄️", keywords: "كليماتيزور froid" },
-      { id: "حدادة ولحام", name: "حدادة ولحام", fr: "Soudure & Fer", icon: "🔥", keywords: "سودور حداد ferronnerie" },
-      { id: "طبخ وحلويات", name: "طبخ وحلويات", fr: "Cuisine & Pâtisserie", icon: "🍰", keywords: "طباخ حلويات قاطو اعراس traiteur gateaux" },
-      { id: "خياطة وتفصيل", name: "خياطة وتفصيل", fr: "Couture", icon: "🧵", keywords: "خياط طرز couture" },
-      { id: "حلاقة وتجميل", name: "حلاقة وتجميل", fr: "Coiffure", icon: "✂️", keywords: "حلاق صالون coiffure" },
-      { id: "نقل وشحن", name: "نقل وشحن", fr: "Transport", icon: "🚚", keywords: "شاحنة توصيل transport" },
-      { id: "إلكترونيك وهواتف", name: "إلكترونيك وهواتف", fr: "Électronique", icon: "📱", keywords: "تصليح هواتف reparation" }
-    ];
-
-    let categories = [];
-    let artisans = [];
-    let activeCategory = null;
     const DEFAULT_CITY_BANNER = "https://qhhjbzzkwrnmjtlmsovc.supabase.co/storage/v1/object/public/artisan-media/brading/file_000000004358820c9f8fef5cd3a9db9f.jpg";
     const DEFAULT_PAGE_LOGO = "https://qhhjbzzkwrnmjtlmsovc.supabase.co/storage/v1/object/public/artisan-media/brading/FB_IMG_1797946385597.jpg";
     const SUPABASE_URL = "https://qhhjbzzkwrnmjtlmsovc.supabase.co";
     const SUPABASE_KEY = "sb_publishable_Q6g5du9c5YgVm-keDNblTQ_AiwJy-b4";
     const STORAGE_BUCKET = "artisan-media";
-    const sb = (window.supabase && SUPABASE_URL && SUPABASE_KEY)
-      ? window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY)
-      : null;
+    const sb = window.supabase ? window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY) : null;
+
+    const DEFAULT_CATEGORIES = [
+      { id: "كهرباء", name: "كهرباء", fr: "Électricité", icon: "⚡", keywords: "كهربائي electricien" },
+      { id: "ميكانيك سيارات", name: "ميكانيك سيارات", fr: "Mécanique Auto", icon: "🚗", keywords: "ميكانيك mecanicien" },
+      { id: "بناء", name: "بناء", fr: "Maçonnerie", icon: "🧱", keywords: "ماصو maçon" },
+      { id: "سباكة وترصيص", name: "سباكة وترصيص", fr: "Plomberie", icon: "🔧", keywords: "رصاصي chauffage" },
+      { id: "نجارة وألمنيوم", name: "نجارة وألمنيوم", fr: "Menuiserie", icon: "🪚", keywords: "نجار bois" },
+      { id: "طلاء وديكور", name: "طلاء وديكور", fr: "Peinture & Déco", icon: "🎨", keywords: "صباغة placo" },
+      { id: "تبريد وتكييف", name: "تبريد وتكييف", fr: "Climatisation", icon: "❄️", keywords: "كليماتيزور froid" },
+      { id: "حدادة ولحام", name: "حدادة ولحام", fr: "Soudure & Fer", icon: "🔥", keywords: "سودور حداد" },
+      { id: "طبخ وحلويات", name: "طبخ وحلويات", fr: "Cuisine & Pâtisserie", icon: "🍰", keywords: "طباخ حلويات" },
+      { id: "خياطة وتفصيل", name: "خياطة وتفصيل", fr: "Couture", icon: "🧵", keywords: "خياط couture" },
+      { id: "حلاقة وتجميل", name: "حلاقة وتجميل", fr: "Coiffure", icon: "✂️", keywords: "حلاق coiffure" },
+      { id: "نقل وشحن", name: "نقل وشحن", fr: "Transport", icon: "🚚", keywords: "نقل transport" },
+      { id: "إلكترونيك وهواتف", name: "إلكترونيك وهواتف", fr: "Électronique", icon: "📱", keywords: "هواتف reparation" }
+    ];
+
+    let artisans = [];
+    let brandState = { cityPhoto: DEFAULT_CITY_BANNER, pageLogo: DEFAULT_PAGE_LOGO };
+    let draftGallery = [];
+    let selfGallery = [];
+    let loggedArtisan = null; // { phone, password, data }
 
     function generateUuid() {
-      if (window.crypto && typeof window.crypto.randomUUID === "function") return window.crypto.randomUUID();
-      return "xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g, (c) => {
+      return window.crypto?.randomUUID ? crypto.randomUUID() : "xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g, c => {
         const r = (Math.random() * 16) | 0;
-        const v = c === "x" ? r : (r & 0x3) | 0x8;
-        return v.toString(16);
+        return ((c === "x" ? r : (r & 0x3) | 0x8)).toString(16);
       });
     }
 
-    function compressImage(fileOrDataUrl, maxWidth = 960, quality = 0.72) {
-      return new Promise((resolve) => {
+    function compressImage(fileOrDataUrl, maxWidth = 800, quality = 0.68) {
+      return new Promise(resolve => {
         if (!fileOrDataUrl) return resolve("");
         if (typeof fileOrDataUrl === "string" && fileOrDataUrl.startsWith("http")) return resolve(fileOrDataUrl);
         const img = new Image();
         img.onload = () => {
           const ratio = Math.min(1, maxWidth / img.width);
           const canvas = document.createElement("canvas");
-          canvas.width = Math.round(img.width * ratio);
-          canvas.height = Math.round(img.height * ratio);
+          canvas.width = Math.max(1, Math.round(img.width * ratio));
+          canvas.height = Math.max(1, Math.round(img.height * ratio));
           canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
           resolve(canvas.toDataURL("image/jpeg", quality));
         };
-        img.onerror = () => resolve(typeof fileOrDataUrl === "string" ? fileOrDataUrl : "");
+        img.onerror = () => resolve("");
         if (typeof fileOrDataUrl === "string") img.src = fileOrDataUrl;
-        else {
-          const r = new FileReader();
-          r.onload = () => { img.src = r.result; };
-          r.readAsDataURL(fileOrDataUrl);
-        }
+        else { const r = new FileReader(); r.onload = () => (img.src = r.result); r.readAsDataURL(fileOrDataUrl); }
       });
     }
 
     function dataUrlToBlob(dataUrl) {
       const parts = dataUrl.split(",");
       const mime = (parts[0].match(/:(.*?);/) || [])[1] || "image/jpeg";
-      const binary = atob(parts[1]);
-      const arr = new Uint8Array(binary.length);
-      for (let i = 0; i < binary.length; i++) arr[i] = binary.charCodeAt(i);
+      const bin = atob(parts[1]);
+      const arr = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
       return new Blob([arr], { type: mime });
     }
 
-    async function uploadImageToSupabase(fileOrDataUrl, folder = "artisans") {
+    async function uploadOne(fileOrDataUrl, folder) {
       if (!sb || !fileOrDataUrl) return "";
       if (typeof fileOrDataUrl === "string" && fileOrDataUrl.startsWith("http")) return fileOrDataUrl;
-      const compressed = await compressImage(fileOrDataUrl, folder === "avatars" ? 420 : 960, 0.72);
-      if (!compressed || !compressed.startsWith("data:")) return compressed || "";
-      const blob = dataUrlToBlob(compressed);
-      const path = `${folder}/${Date.now()}-${Math.random().toString(36).slice(2, 8)}.jpg`;
-      const { error } = await sb.storage.from(STORAGE_BUCKET).upload(path, blob, { upsert: true, contentType: "image/jpeg" });
+      const compressed = await compressImage(fileOrDataUrl, folder === "avatars" ? 360 : 800, 0.68);
+      if (!compressed.startsWith("data:")) return "";
+      const path = `${folder}/${Date.now()}-${Math.random().toString(36).slice(2, 7)}.jpg`;
+      const { error } = await sb.storage.from(STORAGE_BUCKET).upload(path, dataUrlToBlob(compressed), { upsert: true, contentType: "image/jpeg" });
       if (error) throw error;
       return sb.storage.from(STORAGE_BUCKET).getPublicUrl(path).data.publicUrl;
     }
 
-    async function syncFromSupabase() {
-      if (!sb) return { ok: false, reason: "Supabase client غير مهيأ" };
-      try {
-        const { data: rows, error } = await sb.from("artisans").select("*").order("created_at", { ascending: false });
-        if (error) return { ok: false, reason: error.message };
-        if (Array.isArray(rows)) {
-          artisans = rows.map(r => ({ ...r, gallery: Array.isArray(r.gallery) ? r.gallery : [] }));
-          saveArtisans();
+    async function uploadGallerySequential(list, onProgress) {
+      const out = [];
+      for (let i = 0; i < list.length; i++) {
+        const item = list[i];
+        if (typeof item === "string" && item.startsWith("http")) {
+          out.push(item);
+        } else {
+          if (onProgress) onProgress(i + 1, list.length);
+          const url = await uploadOne(item, "gallery");
+          if (url) out.push(url);
         }
-      } catch (e) {
-        return { ok: false, reason: e.message || String(e) };
       }
-      try {
-        const { data: settings, error } = await sb.from("site_settings").select("key, value");
-        if (!error && Array.isArray(settings)) {
-          const map = Object.fromEntries(settings.map(s => [s.key, s.value]));
-          if (map.city_banner_url) brandState.cityPhoto = map.city_banner_url;
-          if (map.page_logo_url) brandState.pageLogo = map.page_logo_url;
-          saveBrand(); applyBrand();
-        }
-      } catch {}
-      return { ok: true, count: artisans.length };
+      return out;
     }
 
-    let brandState = { cityPhoto: DEFAULT_CITY_BANNER, pageLogo: DEFAULT_PAGE_LOGO };
-    let draftGallery = [];
-
-    function loadAll() {
+    function loadLocal() {
       try { artisans = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]"); } catch { artisans = []; }
       try { brandState = Object.assign({ cityPhoto: DEFAULT_CITY_BANNER, pageLogo: DEFAULT_PAGE_LOGO }, JSON.parse(localStorage.getItem(BRAND_KEY) || "{}")); } catch {}
-      try {
-        const orderIds = JSON.parse(localStorage.getItem(ORDER_KEY) || "[]");
-        const map = new Map(DEFAULT_CATEGORIES.map(c => [c.id, c]));
-        categories = [...orderIds.map(id => map.get(id)).filter(Boolean), ...DEFAULT_CATEGORIES.filter(c => !orderIds.includes(c.id))];
-      } catch { categories = [...DEFAULT_CATEGORIES]; }
     }
-
-    function saveArtisans() { localStorage.setItem(STORAGE_KEY, JSON.stringify(artisans)); }
-    function saveBrand() { localStorage.setItem(BRAND_KEY, JSON.stringify(brandState)); }
-    function saveOrder() { localStorage.setItem(ORDER_KEY, JSON.stringify(categories.map(c => c.id))); }
+    function saveLocal() { localStorage.setItem(STORAGE_KEY, JSON.stringify(artisans)); }
 
     function applyBrand() {
       document.getElementById("cityBannerImg").src = brandState.cityPhoto || DEFAULT_CITY_BANNER;
       const box = document.getElementById("pageLogoBox");
-      const logoSrc = brandState.pageLogo || DEFAULT_PAGE_LOGO;
-      box.innerHTML = logoSrc ? `<img src="${logoSrc}" alt="شعار الصفحة" />` : `<span class="page-logo-fallback">ع</span>`;
+      box.innerHTML = brandState.pageLogo ? `<img src="${brandState.pageLogo}" alt="شعار" />` : `<span class="page-logo-fallback">ع</span>`;
     }
 
-    let tickerPausedByUser = false;
-    let tickerResumeTimer = null;
-    let tickerDragged = false;
-    let tickerRafId = null;
-
-    function pauseTickerTemporarily() {
-      tickerPausedByUser = true;
-      clearTimeout(tickerResumeTimer);
-      tickerResumeTimer = setTimeout(() => { tickerPausedByUser = false; }, 1400);
+    async function syncFromSupabase() {
+      if (!sb) return { ok: false, reason: "Supabase غير مهيأ" };
+      const { data, error } = await sb.from("artisans").select("id,full_name,category,specialty_ar,specialty_fr,phone,whatsapp_url,facebook_url,tiktok_url,search_keywords,services_description,avatar_url,cover_url,gallery").order("created_at", { ascending: false });
+      if (error) return { ok: false, reason: error.message };
+      artisans = (data || []).map(r => ({ ...r, gallery: Array.isArray(r.gallery) ? r.gallery : [] }));
+      saveLocal();
+      return { ok: true, count: artisans.length };
     }
 
-    function setupTickerControls() {
-      const wrap = document.getElementById("artisanTickerWrap");
-      if (!wrap || wrap.dataset.bound) return;
-      wrap.dataset.bound = "1";
-      let isPointerDown = false, startX = 0, startScrollLeft = 0;
-
-      wrap.addEventListener("pointerdown", (e) => {
-        if (e.button !== 0 && e.pointerType === "mouse") return;
-        isPointerDown = true; tickerDragged = false;
-        startX = e.clientX; startScrollLeft = wrap.scrollLeft;
-        wrap.classList.add("dragging"); pauseTickerTemporarily();
-      });
-      window.addEventListener("pointermove", (e) => {
-        if (!isPointerDown) return;
-        const dx = e.clientX - startX;
-        if (Math.abs(dx) > 5) tickerDragged = true;
-        wrap.scrollLeft = startScrollLeft - dx;
-        pauseTickerTemporarily();
-      });
-      window.addEventListener("pointerup", () => {
-        if (!isPointerDown) return;
-        isPointerDown = false; wrap.classList.remove("dragging"); pauseTickerTemporarily();
-        setTimeout(() => { tickerDragged = false; }, 60);
-      });
-      wrap.addEventListener("wheel", () => { pauseTickerTemporarily(); }, { passive: true });
-      wrap.addEventListener("touchstart", () => { pauseTickerTemporarily(); }, { passive: true });
-
-      function stepTicker() {
-        const half = wrap.scrollWidth / 2;
-        if (half > 20 && !tickerPausedByUser && !isPointerDown) {
-          wrap.scrollLeft -= 0.65;
-          if (wrap.scrollLeft <= 2) wrap.scrollLeft = half;
-        }
-        tickerRafId = requestAnimationFrame(stepTicker);
-      }
-      if (tickerRafId) cancelAnimationFrame(tickerRafId);
-      tickerRafId = requestAnimationFrame(stepTicker);
+    function populateSelects() {
+      const opts = DEFAULT_CATEGORIES.map(c => `<option value="${c.id}">${c.icon} ${c.name}</option>`).join("");
+      document.getElementById("categorySelect").innerHTML = opts;
+      document.getElementById("selfCategory").innerHTML = opts;
+      document.getElementById("regCategory").innerHTML = opts;
     }
 
-    function renderArtisanTicker() {
-      const wrap = document.getElementById("artisanTickerWrap");
+    function renderTicker() {
       const track = document.getElementById("artisanTickerTrack");
-      const badge = document.getElementById("allArtisansCountBadge");
-      if (badge) badge.textContent = `(${artisans.length})`;
-      if (!track || !wrap) return;
-      if (!artisans.length) {
-        track.innerHTML = `<div class="ticker-empty">ستظهر حسابات الحرفيين هنا تلقائياً فور إضافتها من لوحة الإدارة.</div>`;
-        return;
-      }
-      const cardHtml = (a) => {
-        const initial = (a.full_name || "ح").trim().slice(0, 1);
-        const craft = a.specialty_fr ? `${a.category} • ${a.specialty_fr}` : (a.category || "حرفي");
-        return `<div class="ticker-card" onclick="if (!tickerDragged) openDetails('${a.id}')"><div class="ticker-avatar">${a.avatar_url ? `<img src="${a.avatar_url}" alt="${a.full_name}" />` : initial}</div><div class="ticker-info"><div class="ticker-name">${a.full_name}</div><div class="ticker-craft">${craft}</div></div></div>`;
-      };
-      const items = artisans.map(cardHtml).join("");
-      track.innerHTML = artisans.length > 1 ? items + items : items;
-      requestAnimationFrame(() => {
-        const half = wrap.scrollWidth / 2;
-        if (half > 20 && wrap.scrollLeft <= 2) wrap.scrollLeft = half;
-      });
+      document.getElementById("allArtisansCountBadge").textContent = `(${artisans.length})`;
+      if (!artisans.length) { track.innerHTML = `<div style="padding:10px;color:var(--muted);direction:rtl;">لا يوجد حرفيون بعد.</div>`; return; }
+      const html = artisans.map(a => `<div class="ticker-card" onclick="openDetails('${a.id}')"><div class="ticker-avatar">${a.avatar_url ? `<img src="${a.avatar_url}" />` : (a.full_name || "ح").slice(0,1)}</div><div class="ticker-info"><div class="ticker-name">${a.full_name}</div><div class="ticker-craft">${a.category}</div></div></div>`).join("");
+      track.innerHTML = artisans.length > 1 ? html + html : html;
     }
 
-    function populateCategorySelect() {
-      document.getElementById("categorySelect").innerHTML = categories.map(c => `<option value="${c.id}">${c.icon} ${c.name} (${c.fr})</option>`).join("");
-    }
-
-    function renderCategories(filterText = "") {
-      const q = filterText.trim().toLowerCase();
+    function renderCategories(q = "") {
+      const s = q.trim().toLowerCase();
       const grid = document.getElementById("categoriesGrid");
-      const list = categories.filter(c => !q || c.name.toLowerCase().includes(q) || c.fr.toLowerCase().includes(q) || c.keywords.toLowerCase().includes(q));
-      grid.innerHTML = list.map((c) => {
+      const list = DEFAULT_CATEGORIES.filter(c => !s || c.name.toLowerCase().includes(s) || c.fr.toLowerCase().includes(s) || c.keywords.toLowerCase().includes(s));
+      grid.innerHTML = list.map(c => {
         const count = artisans.filter(a => a.category === c.id).length;
         return `<div class="cat-card" onclick="openCategory('${c.id}')"><div class="cat-top-row"><div class="cat-icon">${c.icon}</div><span class="cat-count">${count} حرفي</span></div><div><h4 class="cat-name">${c.name}</h4><div class="cat-fr">${c.fr}</div></div></div>`;
       }).join("");
     }
 
-    function renderCategoryOrderList() {
-      document.getElementById("categoryOrderList").innerHTML = categories.map((c, idx) => `<div class="order-item"><span>${c.icon} ${c.name}</span><div class="order-btns"><button type="button" class="mini-btn" onclick="moveCategory(${idx}, -1)">▲</button><button type="button" class="mini-btn" onclick="moveCategory(${idx}, 1)">▼</button></div></div>`).join("");
+    function buildCard(a, isAdmin) {
+      return `<article class="profile-card"><div class="cover">${a.cover_url ? `<img src="${a.cover_url}" />` : ""}</div><div class="avatar-wrap"><div class="avatar-img">${a.avatar_url ? `<img src="${a.avatar_url}" />` : (a.full_name || "ح").slice(0,1)}</div></div><div class="profile-body"><h4 class="p-name">${a.full_name}</h4><div class="p-spec">${a.category}${a.specialty_fr ? ` • ${a.specialty_fr}` : ""}</div>${a.services_description ? `<p class="p-desc">${a.services_description}</p>` : ""}<div class="social-row">${a.phone ? `<a class="chip" href="tel:${a.phone}">📞 ${a.phone}</a>` : ""}${a.whatsapp_url ? `<a class="chip" target="_blank" href="${a.whatsapp_url}">واتساب</a>` : ""}${a.facebook_url ? `<a class="chip" target="_blank" href="${a.facebook_url}">فيسبوك</a>` : ""}</div><div style="margin-top:auto;display:flex;gap:8px;padding-top:8px;">${isAdmin ? `<button class="btn btn-outline" onclick="editAdminArtisan('${a.id}')">تعديل</button><button class="btn btn-danger" onclick="deleteAdminArtisan('${a.id}')">حذف</button>` : `<button class="btn btn-primary" style="width:100%;" onclick="openDetails('${a.id}')">عرض الملف (${(a.gallery||[]).length}/20)</button>`}</div></div></article>`;
     }
 
-    function moveCategory(idx, delta) {
-      const target = idx + delta;
-      if (target < 0 || target >= categories.length) return;
-      [categories[idx], categories[target]] = [categories[target], categories[idx]];
-      saveOrder(); renderCategoryOrderList(); populateCategorySelect(); renderCategories(document.getElementById("globalSearch").value);
-    }
-
-    let searchRenderTimer = null;
-    function renderSuggestions(q) {
-      const box = document.getElementById("suggestionsBox");
-      const clean = q.trim().toLowerCase();
-      if (!clean) { box.classList.add("hidden"); return; }
-      clearTimeout(searchRenderTimer);
-      searchRenderTimer = setTimeout(() => {
-        const catMatches = categories
-          .filter(c => c.name.toLowerCase().includes(clean) || c.fr.toLowerCase().includes(clean) || c.keywords.toLowerCase().includes(clean))
-          .slice(0, 4)
-          .map(c => ({ type: "cat", id: c.id, title: c.name, sub: c.fr, icon: c.icon, avatar: "", tag: "صنف", tagClass: "cat" }));
-        const artMatches = artisans
-          .filter(a => `${a.full_name} ${a.category} ${a.specialty_fr || ""} ${a.search_keywords || ""}`.toLowerCase().includes(clean))
-          .slice(0, 6)
-          .map(a => ({ type: "art", id: a.id, title: a.full_name, sub: `${a.category}${a.specialty_fr ? ` • ${a.specialty_fr}` : ""}`, icon: (a.full_name || "ح").slice(0, 1), avatar: a.avatar_url || "", tag: "حرفي", tagClass: "" }));
-        const items = [...artMatches, ...catMatches];
-        if (!items.length) {
-          box.innerHTML = `<div class="suggestion-item" style="cursor:default;"><div class="sug-left"><div class="sug-thumb">∅</div><div><div class="sug-main">لا توجد نتائج مطابقة</div><div class="sug-sub">جرّب كتابة اسم حرفي أو صنف آخر</div></div></div></div>`;
-          box.classList.remove("hidden"); return;
-        }
-        box.innerHTML = items.map((it) => `
-          <div class="suggestion-item" onclick="pickSuggestion('${it.type}', '${it.id}')">
-            <div class="sug-left">
-              <div class="sug-thumb">${it.avatar ? `<img src="${it.avatar}" alt="${it.title}" />` : it.icon}</div>
-              <div style="min-width:0;">
-                <div class="sug-main">${it.title}</div>
-                <div class="sug-sub">${it.sub}</div>
-              </div>
-            </div>
-            <span class="sug-tag ${it.tagClass}">${it.tag}</span>
-          </div>
-        `).join("");
-        box.classList.remove("hidden");
-      }, 60);
-    }
-
-    function pickSuggestion(type, id) {
-      document.getElementById("suggestionsBox").classList.add("hidden");
-      if (type === "cat") openCategory(id);
-      else { const a = artisans.find(x => x.id === id); if (a) { openCategory(a.category); openDetails(a.id); } }
-    }
-
-    function openAllArtisans() {
-      activeCategory = "__ALL__";
-      document.getElementById("categoriesView").classList.add("hidden");
-      document.getElementById("adminView").classList.add("hidden");
-      document.getElementById("artisansView").classList.remove("hidden");
-      document.getElementById("selectedCatTitle").textContent = `كل الحرفيين (${artisans.length})`;
-      document.getElementById("artisansGrid").innerHTML = artisans.length ? artisans.map(a => buildProfileCard(a, false)).join("") : `<div class="empty-state"><h4>لا يوجد حرفيون مضافون بعد</h4></div>`;
+    function showView(id) {
+      ["categoriesView", "artisansView", "artisanAccountView", "adminView"].forEach(v => document.getElementById(v).classList.toggle("hidden", v !== id));
     }
 
     function openCategory(catId) {
-      activeCategory = catId;
-      document.getElementById("categoriesView").classList.add("hidden");
-      document.getElementById("adminView").classList.add("hidden");
-      document.getElementById("artisansView").classList.remove("hidden");
-      const cat = categories.find(c => c.id === catId);
-      document.getElementById("selectedCatTitle").textContent = cat ? `${cat.name} — ${cat.fr}` : catId;
+      showView("artisansView");
+      document.getElementById("selectedCatTitle").textContent = catId;
       const list = artisans.filter(a => a.category === catId);
-      document.getElementById("artisansGrid").innerHTML = list.length ? list.map(a => buildProfileCard(a, false)).join("") : `<div class="empty-state"><h4>لا يوجد حرفيون في هذا الصنف حالياً</h4></div>`;
+      document.getElementById("artisansGrid").innerHTML = list.length ? list.map(a => buildCard(a, false)).join("") : `<div style="padding:24px;text-align:center;color:var(--muted);">لا يوجد حرفيون في هذا الصنف.</div>`;
     }
 
-    function goHome() {
-      activeCategory = null;
-      document.getElementById("artisansView").classList.add("hidden");
-      document.getElementById("adminView").classList.add("hidden");
-      document.getElementById("categoriesView").classList.remove("hidden");
-      renderCategories(document.getElementById("globalSearch").value);
-    }
-
-    function buildProfileCard(a, isAdmin) {
-      const initials = (a.full_name || "ح").trim().slice(0, 1);
-      const galleryCount = (a.gallery || []).length;
-      return `<article class="profile-card"><div class="cover">${a.cover_url ? `<img src="${a.cover_url}" alt="كارت فيزيت" />` : ""}</div><div class="avatar-wrap"><div class="avatar-img">${a.avatar_url ? `<img src="${a.avatar_url}" alt="${a.full_name}" />` : initials}</div></div><div class="profile-body"><div><h4 class="p-name">${a.full_name}</h4><div class="p-spec">${a.category}${a.specialty_fr ? ` • ${a.specialty_fr}` : ""}</div></div>${a.services_description ? `<p class="p-desc">${a.services_description}</p>` : ""}<div class="social-row">${a.phone ? `<a class="chip" href="tel:${a.phone}">📞 ${a.phone}</a>` : ""}${a.whatsapp_url ? `<a class="chip" target="_blank" href="${a.whatsapp_url}">واتساب</a>` : ""}${a.facebook_url ? `<a class="chip" target="_blank" href="${a.facebook_url}">فيسبوك</a>` : ""}${a.tiktok_url ? `<a class="chip" target="_blank" href="${a.tiktok_url}">تيك توك</a>` : ""}</div><div style="margin-top:auto; display:flex; gap:8px; flex-wrap:wrap; padding-top:8px;">${isAdmin ? `<button class="btn btn-outline" onclick="editArtisan('${a.id}')">تعديل</button><button class="btn btn-danger" onclick="deleteArtisan('${a.id}')">حذف</button>` : `<button class="btn btn-primary" style="width:100%;" onclick="openDetails('${a.id}')">عرض الملف والمعرض (${galleryCount}/20)</button>`}</div></div></article>`;
-    }
+    document.getElementById("showAllArtisansBtn").onclick = () => {
+      showView("artisansView");
+      document.getElementById("selectedCatTitle").textContent = `كل الحرفيين (${artisans.length})`;
+      document.getElementById("artisansGrid").innerHTML = artisans.map(a => buildCard(a, false)).join("");
+    };
 
     function openDetails(id) {
       const a = artisans.find(x => x.id === id);
       if (!a) return;
-      const gallery = a.gallery || [];
       document.getElementById("detailTitle").textContent = a.full_name;
-      document.getElementById("detailBody").innerHTML = `<div class="cover" style="border-radius:12px; height:190px; margin-bottom:14px;">${a.cover_url ? `<img src="${a.cover_url}" alt="كارت فيزيت" />` : ""}</div><p style="margin:0 0 8px; font-weight:800; color:var(--blue-deep);">${a.category}${a.specialty_fr ? ` • ${a.specialty_fr}` : ""}</p>${a.services_description ? `<p style="margin:0 0 12px; color:#334155;">${a.services_description}</p>` : ""}<div class="social-row">${a.phone ? `<a class="chip" href="tel:${a.phone}">📞 ${a.phone}</a>` : ""}${a.whatsapp_url ? `<a class="chip" target="_blank" href="${a.whatsapp_url}">واتساب</a>` : ""}${a.facebook_url ? `<a class="chip" target="_blank" href="${a.facebook_url}">فيسبوك</a>` : ""}${a.tiktok_url ? `<a class="chip" target="_blank" href="${a.tiktok_url}">تيك توك</a>` : ""}</div><h4 style="margin:16px 0 6px;">معرض الأعمال (${gallery.length}/20)</h4><div class="gallery-grid">${gallery.length ? gallery.map(src => `<div class="gallery-thumb"><img src="${src}" alt="عمل" /></div>`).join("") : `<p style="color:var(--muted);">لا توجد صور أعمال بعد.</p>`}</div>`;
+      document.getElementById("detailBody").innerHTML = `<div class="cover" style="height:180px;margin-bottom:12px;">${a.cover_url ? `<img src="${a.cover_url}" />` : ""}</div><p style="font-weight:800;color:var(--blue-deep);">${a.category}</p><p>${a.services_description || ""}</p><div class="social-row">${a.phone ? `<a class="chip" href="tel:${a.phone}">📞 ${a.phone}</a>` : ""}${a.whatsapp_url ? `<a class="chip" target="_blank" href="${a.whatsapp_url}">واتساب</a>` : ""}</div><div class="gallery-grid">${(a.gallery||[]).map(src => `<div class="gallery-thumb"><img src="${src}" /></div>`).join("")}</div>`;
       document.getElementById("detailModal").classList.add("open");
     }
 
-    function renderAdminGrid() {
-      document.getElementById("adminArtisansGrid").innerHTML = artisans.length ? artisans.map(a => buildProfileCard(a, true)).join("") : `<div class="empty-state"><h4>لا يوجد حرفيون مضافون بعد</h4></div>`;
+    // بوابة الحرفي (رقم الهاتف + كلمة السر)
+    document.getElementById("openArtisanPortalBtn").onclick = () => {
+      if (loggedArtisan) { openSelfAccount(loggedArtisan.data); return; }
+      document.getElementById("portalStatus").textContent = "";
+      document.getElementById("artisanPortalModal").classList.add("open");
+    };
+    document.getElementById("closePortalModal").onclick = () => document.getElementById("artisanPortalModal").classList.remove("open");
+    document.getElementById("tabLoginBtn").onclick = () => {
+      document.getElementById("tabLoginBtn").classList.add("active");
+      document.getElementById("tabRegisterBtn").classList.remove("active");
+      document.getElementById("loginBox").classList.remove("hidden");
+      document.getElementById("registerBox").classList.add("hidden");
+    };
+    document.getElementById("tabRegisterBtn").onclick = () => {
+      document.getElementById("tabRegisterBtn").classList.add("active");
+      document.getElementById("tabLoginBtn").classList.remove("active");
+      document.getElementById("registerBox").classList.remove("hidden");
+      document.getElementById("loginBox").classList.add("hidden");
+    };
+
+    document.getElementById("doLoginBtn").onclick = async () => {
+      const phone = document.getElementById("loginPhone").value.trim();
+      const password = document.getElementById("loginPassword").value;
+      const st = document.getElementById("portalStatus");
+      st.className = "status"; st.textContent = "جاري التحقق...";
+      const { data, error } = await sb.rpc("login_artisan", { p_phone: phone, p_password: password });
+      if (error || !data?.ok) { st.className = "status err"; st.textContent = data?.error || error?.message || "فشل الدخول"; return; }
+      loggedArtisan = { phone, password, data: data.artisan };
+      document.getElementById("artisanPortalModal").classList.remove("open");
+      openSelfAccount(data.artisan);
+    };
+
+    document.getElementById("doRegisterBtn").onclick = async () => {
+      const full_name = document.getElementById("regName").value.trim();
+      const category = document.getElementById("regCategory").value;
+      const phone = document.getElementById("regPhone").value.trim();
+      const password = document.getElementById("regPassword").value;
+      const st = document.getElementById("portalStatus");
+      st.className = "status"; st.textContent = "جاري إنشاء الحساب...";
+      const { data, error } = await sb.rpc("register_artisan", { p_phone: phone, p_password: password, p_full_name: full_name, p_category: category });
+      if (error || !data?.ok) { st.className = "status err"; st.textContent = data?.error || error?.message || "تعذر إنشاء الحساب"; return; }
+      loggedArtisan = { phone, password, data: data.artisan };
+      await syncFromSupabase(); renderTicker(); renderCategories();
+      document.getElementById("artisanPortalModal").classList.remove("open");
+      openSelfAccount(data.artisan);
+    };
+
+    function openSelfAccount(a) {
+      showView("artisanAccountView");
+      document.getElementById("artisanAccountTitle").textContent = `حسابي: ${a.full_name}`;
+      document.getElementById("selfFullName").value = a.full_name || "";
+      document.getElementById("selfCategory").value = a.category || DEFAULT_CATEGORIES[0].id;
+      document.getElementById("selfSpecialtyFr").value = a.specialty_fr || "";
+      document.getElementById("selfWhatsapp").value = a.whatsapp_url || "";
+      document.getElementById("selfFacebook").value = a.facebook_url || "";
+      document.getElementById("selfTiktok").value = a.tiktok_url || "";
+      document.getElementById("selfKeywords").value = a.search_keywords || "";
+      document.getElementById("selfDesc").value = a.services_description || "";
+      selfGallery = [...(a.gallery || [])];
+      renderSelfGallery();
     }
+
+    function renderSelfGallery() {
+      const wrap = document.getElementById("selfGalleryWrap");
+      wrap.classList.toggle("hidden", !selfGallery.length);
+      document.getElementById("selfGalleryGrid").innerHTML = selfGallery.map((src, i) => `<div class="gallery-thumb"><img src="${src}" /><button type="button" class="del-photo-btn" onclick="selfGallery.splice(${i},1);renderSelfGallery();">✕</button></div>`).join("");
+    }
+
+    document.getElementById("selfGalleryFiles").onchange = async (e) => {
+      const files = [...e.target.files].slice(0, Math.max(0, 20 - selfGallery.length));
+      for (const f of files) selfGallery.push(await compressImage(f, 800, 0.68));
+      renderSelfGallery(); e.target.value = "";
+    };
+
+    document.getElementById("artisanSelfForm").onsubmit = async (e) => {
+      e.preventDefault();
+      if (!loggedArtisan) return;
+      const btn = document.getElementById("saveSelfBtn");
+      const st = document.getElementById("selfStatus");
+      btn.disabled = true; st.className = "status"; st.textContent = "جاري تجهيز الصور...";
+      try {
+        const cur = loggedArtisan.data;
+        const avFile = document.getElementById("selfAvatarFile").files[0];
+        const cvFile = document.getElementById("selfCoverFile").files[0];
+        const avatar_url = avFile ? await uploadOne(avFile, "avatars") : (cur.avatar_url || "");
+        const cover_url = cvFile ? await uploadOne(cvFile, "covers") : (cur.cover_url || "");
+        const gallery = await uploadGallerySequential(selfGallery.slice(0, 20), (i, n) => { st.textContent = `جاري رفع صور المعرض (${i}/${n})...`; });
+        st.textContent = "جاري حفظ البيانات...";
+        const { data, error } = await sb.rpc("update_artisan_profile", {
+          p_phone: loggedArtisan.phone,
+          p_password: loggedArtisan.password,
+          p_full_name: document.getElementById("selfFullName").value.trim(),
+          p_category: document.getElementById("selfCategory").value,
+          p_specialty_fr: document.getElementById("selfSpecialtyFr").value.trim(),
+          p_whatsapp_url: document.getElementById("selfWhatsapp").value.trim(),
+          p_facebook_url: document.getElementById("selfFacebook").value.trim(),
+          p_tiktok_url: document.getElementById("selfTiktok").value.trim(),
+          p_search_keywords: document.getElementById("selfKeywords").value.trim(),
+          p_services_description: document.getElementById("selfDesc").value.trim(),
+          p_avatar_url: avatar_url,
+          p_cover_url: cover_url,
+          p_gallery: gallery
+        });
+        if (error || !data?.ok) throw new Error(data?.error || error?.message || "فشل الحفظ");
+        loggedArtisan.data = data.artisan;
+        selfGallery = [...(data.artisan.gallery || [])];
+        renderSelfGallery();
+        await syncFromSupabase(); renderTicker(); renderCategories();
+        st.className = "status ok"; st.textContent = "✓ تم حفظ تعديلاتك بنجاح.";
+      } catch (err) {
+        st.className = "status err"; st.textContent = "✗ " + (err.message || err);
+      } finally { btn.disabled = false; }
+    };
+
+    document.getElementById("logoutArtisanBtn").onclick = () => { loggedArtisan = null; showView("categoriesView"); };
+    document.getElementById("exitArtisanAccountBtn").onclick = () => showView("categoriesView");
+
+    // الإدارة
+    document.getElementById("openAdminBtn").onclick = () => { document.getElementById("adminPassInput").value = ""; document.getElementById("passwordModal").classList.add("open"); };
+    document.getElementById("closePassModal").onclick = () => document.getElementById("passwordModal").classList.remove("open");
+    document.getElementById("confirmPassBtn").onclick = () => {
+      if (document.getElementById("adminPassInput").value === ADMIN_PASSWORD) {
+        document.getElementById("passwordModal").classList.remove("open");
+        showView("adminView");
+        document.getElementById("adminArtisansGrid").innerHTML = artisans.map(a => buildCard(a, true)).join("");
+      } else document.getElementById("passError").textContent = "كلمة السر غير صحيحة.";
+    };
 
     function renderDraftGallery() {
       const wrap = document.getElementById("editGalleryPreviewWrap");
-      const box = document.getElementById("editGalleryPreview");
-      if (!draftGallery.length) return wrap.classList.add("hidden");
-      wrap.classList.remove("hidden");
-      box.innerHTML = draftGallery.map((src, i) => `<div class="gallery-thumb"><img src="${src}" alt="عمل" /><button type="button" class="del-photo-btn" onclick="removeDraftPhoto(${i})">✕</button></div>`).join("");
+      wrap.classList.toggle("hidden", !draftGallery.length);
+      document.getElementById("editGalleryPreview").innerHTML = draftGallery.map((src, i) => `<div class="gallery-thumb"><img src="${src}" /><button type="button" class="del-photo-btn" onclick="draftGallery.splice(${i},1);renderDraftGallery();">✕</button></div>`).join("");
     }
-    function removeDraftPhoto(i) { draftGallery.splice(i, 1); renderDraftGallery(); }
+    document.getElementById("galleryFiles").onchange = async (e) => {
+      const files = [...e.target.files].slice(0, Math.max(0, 20 - draftGallery.length));
+      for (const f of files) draftGallery.push(await compressImage(f, 800, 0.68));
+      renderDraftGallery(); e.target.value = "";
+    };
 
-    function editArtisan(id) {
+    window.editAdminArtisan = (id) => {
       const a = artisans.find(x => x.id === id);
       if (!a) return;
-      document.getElementById("formHeading").textContent = `تعديل الحرفي: ${a.full_name}`;
       document.getElementById("editId").value = a.id;
       document.getElementById("fullName").value = a.full_name || "";
-      document.getElementById("categorySelect").value = a.category || categories[0].id;
+      document.getElementById("categorySelect").value = a.category || DEFAULT_CATEGORIES[0].id;
       document.getElementById("specialtyFr").value = a.specialty_fr || "";
       document.getElementById("phone").value = a.phone || "";
       document.getElementById("whatsappUrl").value = a.whatsapp_url || "";
@@ -1017,149 +768,69 @@
       draftGallery = [...(a.gallery || [])];
       renderDraftGallery();
       window.scrollTo({ top: 0, behavior: "smooth" });
-    }
+    };
 
-    async function deleteArtisan(id) {
-      if (!confirm("هل تريد حذف هذا الحرفي؟")) return;
-      artisans = artisans.filter(x => x.id !== id);
-      saveArtisans(); renderArtisanTicker(); renderAdminGrid(); renderCategories();
-      if (sb) {
-        const { error } = await sb.from("artisans").delete().eq("id", id);
-        if (error) alert("تعذر الحذف من Supabase: " + error.message);
-      }
-    }
+    window.deleteAdminArtisan = async (id) => {
+      if (!confirm("حذف هذا الحرفي؟")) return;
+      await sb.from("artisans").delete().eq("id", id);
+      await syncFromSupabase(); renderTicker(); renderCategories();
+      document.getElementById("adminArtisansGrid").innerHTML = artisans.map(a => buildCard(a, true)).join("");
+    };
 
-    document.getElementById("galleryFiles").addEventListener("change", async (e) => {
-      const files = [...e.target.files];
-      const remaining = Math.max(0, 20 - draftGallery.length);
-      const compressedList = await Promise.all(files.slice(0, remaining).map(f => compressImage(f, 960, 0.72)));
-      draftGallery.push(...compressedList.filter(Boolean));
-      renderDraftGallery(); e.target.value = "";
-    });
-
-    document.getElementById("artisanForm").addEventListener("submit", async (e) => {
+    document.getElementById("artisanForm").onsubmit = async (e) => {
       e.preventDefault();
-      const id = document.getElementById("editId").value || null;
-      const existing = id ? artisans.find(x => x.id === id) : null;
-      const statusEl = document.getElementById("formStatus");
-      statusEl.className = "status"; statusEl.textContent = "جاري الحفظ في Supabase...";
-
-      const avatarFile = document.getElementById("avatarFile").files[0];
-      const coverFile = document.getElementById("coverFile").files[0];
-      let avatar_url = existing?.avatar_url || "";
-      let cover_url = existing?.cover_url || "";
-      const gallerySnapshot = [...draftGallery].slice(0, 20);
-
+      const btn = document.getElementById("saveAdminBtn");
+      const st = document.getElementById("formStatus");
+      btn.disabled = true; st.className = "status"; st.textContent = "جاري تجهيز الصور...";
       try {
-        if (avatarFile) avatar_url = await uploadImageToSupabase(await compressImage(avatarFile, 420, 0.75), "avatars");
-        if (coverFile) cover_url = await uploadImageToSupabase(await compressImage(coverFile, 960, 0.75), "covers");
-        const finalGallery = await Promise.all(gallerySnapshot.map(item => item.startsWith("http") ? Promise.resolve(item) : uploadImageToSupabase(item, "gallery")));
-        const categoryVal = document.getElementById("categorySelect").value;
-        const record = {
-          id: id || generateUuid(),
-          full_name: document.getElementById("fullName").value.trim(),
-          category: categoryVal,
-          specialty_ar: categoryVal,
-          specialty_fr: document.getElementById("specialtyFr").value.trim(),
-          phone: document.getElementById("phone").value.trim(),
-          whatsapp_url: document.getElementById("whatsappUrl").value.trim(),
-          facebook_url: document.getElementById("facebookUrl").value.trim(),
-          tiktok_url: document.getElementById("tiktokUrl").value.trim(),
-          search_keywords: document.getElementById("searchKeywords").value.trim(),
-          services_description: document.getElementById("servicesDesc").value.trim(),
-          avatar_url, cover_url, gallery: finalGallery
-        };
-        if (sb) {
-          const { error } = await sb.from("artisans").upsert(record, { onConflict: "id" });
-          if (error) { statusEl.className = "status err"; statusEl.textContent = "✗ فشل الحفظ في Supabase: " + error.message; return; }
-        }
-        if (id) artisans = artisans.map(x => x.id === id ? record : x);
-        else artisans.unshift(record);
-        saveArtisans(); resetForm(); renderArtisanTicker(); renderAdminGrid(); renderCategories();
-        statusEl.className = "status ok"; statusEl.textContent = "✓ تم الحفظ في Supabase — سيظهر للجميع فوراً.";
+        const id = document.getElementById("editId").value || generateUuid();
+        const existing = artisans.find(x => x.id === id);
+        const avFile = document.getElementById("avatarFile").files[0];
+        const cvFile = document.getElementById("coverFile").files[0];
+        const avatar_url = avFile ? await uploadOne(avFile, "avatars") : (existing?.avatar_url || "");
+        const cover_url = cvFile ? await uploadOne(cvFile, "covers") : (existing?.cover_url || "");
+        const gallery = await uploadGallerySequential(draftGallery.slice(0, 20), (i, n) => { st.textContent = `جاري رفع صور المعرض (${i}/${n})...`; });
+        st.textContent = "جاري الحفظ في Supabase...";
+        const cat = document.getElementById("categorySelect").value;
+        const { error } = await sb.from("artisans").upsert({
+          id, full_name: document.getElementById("fullName").value.trim(), category: cat, specialty_ar: cat,
+          specialty_fr: document.getElementById("specialtyFr").value.trim(), phone: document.getElementById("phone").value.trim(),
+          whatsapp_url: document.getElementById("whatsappUrl").value.trim(), facebook_url: document.getElementById("facebookUrl").value.trim(),
+          tiktok_url: document.getElementById("tiktokUrl").value.trim(), search_keywords: document.getElementById("searchKeywords").value.trim(),
+          services_description: document.getElementById("servicesDesc").value.trim(), avatar_url, cover_url, gallery
+        }, { onConflict: "id" });
+        if (error) throw error;
+        document.getElementById("artisanForm").reset(); document.getElementById("editId").value = ""; draftGallery = []; renderDraftGallery();
+        await syncFromSupabase(); renderTicker(); renderCategories();
+        document.getElementById("adminArtisansGrid").innerHTML = artisans.map(a => buildCard(a, true)).join("");
+        st.className = "status ok"; st.textContent = "✓ تم الحفظ بنجاح.";
       } catch (err) {
-        statusEl.className = "status err"; statusEl.textContent = "✗ خطأ أثناء الرفع/الحفظ: " + (err.message || err);
-      }
-    });
-
-    document.getElementById("testSupabaseBtn").onclick = async () => {
-      const diag = document.getElementById("diagStatus");
-      diag.className = "status"; diag.textContent = "جاري فحص الاتصال بـ Supabase...";
-      const res = await syncFromSupabase();
-      if (res.ok) {
-        diag.className = "status ok"; diag.textContent = `✓ الاتصال سليم — عدد الحرفيين في قاعدة البيانات: ${res.count}`;
-        renderArtisanTicker(); renderAdminGrid(); renderCategories();
-      } else {
-        diag.className = "status err"; diag.textContent = `✗ مشكلة في Supabase: ${res.reason}`;
-      }
+        st.className = "status err"; st.textContent = "✗ " + (err.message || err);
+      } finally { btn.disabled = false; }
     };
 
-    function resetForm() {
-      document.getElementById("formHeading").textContent = "إضافة حرفي جديد";
-      document.getElementById("artisanForm").reset();
-      document.getElementById("editId").value = "";
-      draftGallery = []; renderDraftGallery();
-    }
-    document.getElementById("resetFormBtn").onclick = () => { resetForm(); document.getElementById("formStatus").textContent = ""; };
-
-    document.getElementById("openAdminBtn").onclick = () => {
-      document.getElementById("passError").textContent = "";
-      document.getElementById("adminPassInput").value = "";
-      document.getElementById("passwordModal").classList.add("open");
-    };
-    document.getElementById("closePassModal").onclick = () => document.getElementById("passwordModal").classList.remove("open");
-    document.getElementById("confirmPassBtn").onclick = () => {
-      if (document.getElementById("adminPassInput").value === ADMIN_PASSWORD) {
-        document.getElementById("passwordModal").classList.remove("open");
-        document.getElementById("categoriesView").classList.add("hidden");
-        document.getElementById("artisansView").classList.add("hidden");
-        document.getElementById("adminView").classList.remove("hidden");
-        renderCategoryOrderList(); renderAdminGrid();
-      } else {
-        document.getElementById("passError").textContent = "كلمة السر غير صحيحة.";
-      }
-    };
-
-    document.getElementById("saveBrandingBtn").onclick = async () => {
-      const statusEl = document.getElementById("brandStatus");
-      statusEl.className = "status"; statusEl.textContent = "جاري الحفظ...";
-      const cityFile = document.getElementById("cityPhotoInput").files[0];
-      const logoFile = document.getElementById("pageLogoInput").files[0];
-      try {
-        if (cityFile) brandState.cityPhoto = await uploadImageToSupabase(await compressImage(cityFile, 1280, 0.78), "brading");
-        if (logoFile) brandState.pageLogo = await uploadImageToSupabase(await compressImage(logoFile, 400, 0.8), "brading");
-        if (sb) {
-          const { error } = await sb.from("site_settings").upsert([
-            { key: "city_banner_url", value: brandState.cityPhoto, updated_at: new Date().toISOString() },
-            { key: "page_logo_url", value: brandState.pageLogo, updated_at: new Date().toISOString() }
-          ], { onConflict: "key" });
-          if (error) { statusEl.className = "status err"; statusEl.textContent = "✗ " + error.message; return; }
-        }
-        saveBrand(); applyBrand();
-        statusEl.className = "status ok"; statusEl.textContent = "✓ تم حفظ الهوية في Supabase.";
-      } catch (err) {
-        statusEl.className = "status err"; statusEl.textContent = "✗ " + (err.message || err);
-      }
-    };
-
-    document.getElementById("showAllArtisansBtn").onclick = openAllArtisans;
-    document.getElementById("exitAdminBtn").onclick = goHome;
-    document.getElementById("backToCatsBtn").onclick = goHome;
-    document.getElementById("goHomeBrand").onclick = goHome;
+    document.getElementById("resetFormBtn").onclick = () => { document.getElementById("artisanForm").reset(); document.getElementById("editId").value = ""; draftGallery = []; renderDraftGallery(); };
+    document.getElementById("exitAdminBtn").onclick = () => showView("categoriesView");
+    document.getElementById("backToCatsBtn").onclick = () => showView("categoriesView");
+    document.getElementById("goHomeBrand").onclick = () => showView("categoriesView");
     document.getElementById("closeDetailModal").onclick = () => document.getElementById("detailModal").classList.remove("open");
+    document.getElementById("testSupabaseBtn").onclick = async () => {
+      const r = await syncFromSupabase();
+      document.getElementById("diagStatus").textContent = r.ok ? `✓ متصل (${r.count} حرفي)` : `✗ ${r.reason}`;
+    };
 
-    const searchInput = document.getElementById("globalSearch");
-    searchInput.addEventListener("input", (e) => { renderCategories(e.target.value); renderSuggestions(e.target.value); });
-    searchInput.addEventListener("focus", (e) => { if (e.target.value.trim()) renderSuggestions(e.target.value); });
-    document.addEventListener("click", (e) => { if (!e.target.closest(".search-wrapper")) document.getElementById("suggestionsBox").classList.add("hidden"); });
+    function renderSuggestions(q) {
+      const box = document.getElementById("suggestionsBox");
+      const s = q.trim().toLowerCase();
+      if (!s) return box.classList.add("hidden");
+      const arts = artisans.filter(a => `${a.full_name} ${a.category} ${a.specialty_fr||""} ${a.search_keywords||""}`.toLowerCase().includes(s)).slice(0, 6);
+      box.innerHTML = arts.length ? arts.map(a => `<div class="suggestion-item" onclick="openDetails('${a.id}');document.getElementById('suggestionsBox').classList.add('hidden');"><div class="sug-left"><div class="sug-thumb">${a.avatar_url?`<img src="${a.avatar_url}"/>`:(a.full_name||"ح").slice(0,1)}</div><div><div class="sug-main">${a.full_name}</div><div class="sug-sub">${a.category}</div></div></div><span class="sug-tag">حرفي</span></div>`).join("") : `<div class="suggestion-item">لا توجد نتائج</div>`;
+      box.classList.remove("hidden");
+    }
+    document.getElementById("globalSearch").addEventListener("input", e => { renderCategories(e.target.value); renderSuggestions(e.target.value); });
 
-    loadAll(); applyBrand(); setupTickerControls(); renderArtisanTicker(); populateCategorySelect(); renderCategories();
-    syncFromSupabase().then(() => {
-      renderArtisanTicker(); renderCategories(document.getElementById("globalSearch").value);
-      if (activeCategory === "__ALL__") openAllArtisans();
-      else if (activeCategory) openCategory(activeCategory);
-      if (!document.getElementById("adminView").classList.contains("hidden")) renderAdminGrid();
-    });
+    loadLocal(); applyBrand(); populateSelects(); renderTicker(); renderCategories();
+    syncFromSupabase().then(() => { renderTicker(); renderCategories(); });
   </script>
 </body>
 </html>
