@@ -155,7 +155,7 @@
     .sug-sub { font-size: 0.73rem; color: var(--muted); }
     .sug-tag { font-size: 0.68rem; font-weight: 700; padding: 3px 9px; border-radius: 6px; background: var(--blue-soft); color: var(--blue-deep); }
 
-    /* الشريط المتحرك للحرفيين من اليسار إلى اليمين مع فاصل */
+    /* الشريط المتحرك للحرفيين من اليمين إلى اليسار مع فاصل */
     .ticker-section { margin-top: 14px; }
     .artisan-ticker-wrap {
       width: 100%; overflow-x: auto; overflow-y: hidden; padding: 6px 2px 10px;
@@ -741,16 +741,16 @@
         const firstGroup = track.querySelector(".ticker-group");
         const sep = track.querySelector(".ticker-separator");
         tickerCycleWidth = (firstGroup ? firstGroup.offsetWidth : 0) + (sep ? sep.offsetWidth + 11 : 0);
-        if (tickerCycleWidth > 0 && wrap.scrollLeft === 0) {
-          wrap.scrollLeft = tickerCycleWidth;
+        if (tickerCycleWidth > 0) {
+          wrap.scrollLeft = 0;
         }
       });
 
       tickerTimer = setInterval(() => {
         if (tickerPaused || tickerCycleWidth <= 0) return;
-        wrap.scrollLeft -= 1;
-        if (wrap.scrollLeft <= 2) {
-          wrap.scrollLeft = tickerCycleWidth;
+        wrap.scrollLeft += 1;
+        if (wrap.scrollLeft >= tickerCycleWidth) {
+          wrap.scrollLeft = 0;
         }
       }, 22);
     }
