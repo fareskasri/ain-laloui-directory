@@ -155,14 +155,30 @@
     .sug-sub { font-size: 0.73rem; color: var(--muted); }
     .sug-tag { font-size: 0.68rem; font-weight: 700; padding: 3px 9px; border-radius: 6px; background: var(--blue-soft); color: var(--blue-deep); }
 
-    /* الشريط المتحرك للحرفيين ببطاقات خلفية + إطار مربع للصورة الشخصية */
+    /* الشريط المتحرك للحرفيين من اليسار إلى اليمين مع فاصل */
     .ticker-section { margin-top: 14px; }
     .artisan-ticker-wrap {
       width: 100%; overflow-x: auto; overflow-y: hidden; padding: 6px 2px 10px;
       direction: ltr; scrollbar-width: none; cursor: grab;
     }
+    .artisan-ticker-wrap:active { cursor: grabbing; }
     .artisan-ticker-wrap::-webkit-scrollbar { display: none; }
     .artisan-ticker-track { display: flex; align-items: stretch; gap: 11px; width: max-content; }
+    .ticker-group { display: flex; align-items: stretch; gap: 11px; flex-shrink: 0; }
+    .ticker-separator {
+      width: 22px; flex-shrink: 0; display: flex; align-items: center; justify-content: center;
+      position: relative;
+    }
+    .ticker-separator::before {
+      content: ""; width: 2px; height: 78%; border-radius: 999px;
+      background: linear-gradient(180deg, transparent, var(--blue-primary), transparent);
+      opacity: 0.65;
+    }
+    .ticker-separator-dot {
+      position: absolute; width: 9px; height: 9px; border-radius: 50%;
+      background: var(--blue-deep); border: 2px solid var(--surface);
+      box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.2);
+    }
     .ticker-card {
       width: 184px; border-radius: 14px;
       background: var(--surface); border: 1px solid var(--border); box-shadow: var(--shadow-soft);
@@ -536,6 +552,56 @@
     let draftGallery = [];
     let selfGallery = [];
     let loggedArtisan = null;
+    let currentView = "categoriesView";
+    let isHandlingPopState = false;
+    let tickerTimer = null;
+    let tickerPaused = false;
+    let tickerCycleWidth = 0;
+
+    function getOpenModalId() {
+      for (const id of ["detailModal", "artisanPortalModal", "passwordModal"]) {
+        if (document.getElementById(id).classList.contains("open")) return id;
+      }
+      return null;
+    }
+
+    function pushNavState(view, modalId = null) {
+      if (isHandlingPopState) return;
+      const state = { appNav: true, view, modalId };
+      try { history.pushState(state, "", `#${modalId || view}`); } catch {}
+    }
+
+    function closeModalUI(id, syncHistory = true) {
+      const el = document.getElementById(id);
+      if (!el || !el.classList.contains("open")) return;
+      el.classList.remove("open");
+      if (syncHistory && history.state?.modalId === id) {
+        isHandlingPopState = true;
+        history.back();
+        setTimeout(() => { isHandlingPopState = false; }, 60);
+      }
+    }
+
+    function openModalUI(id) {
+      document.getElementById(id).classList.add("open");
+      pushNavState(currentView, id);
+    }
+
+    window.addEventListener("popstate", (e) => {
+      isHandlingPopState = true;
+      const openModal = getOpenModalId();
+      if (openModal) {
+        document.getElementById(openModal).classList.remove("open");
+        isHandlingPopState = false;
+        return;
+      }
+      const targetView = e.state?.view || "categoriesView";
+      currentView = targetView;
+      ["categoriesView", "artisansView", "artisanAccountView", "adminView"].forEach(v =>
+        document.getElementById(v).classList.toggle("hidden", v !== targetView)
+      );
+      setTimeout(() => { isHandlingPopState = false; }, 40);
+    });
 
     function generateUuid() {
       return window.crypto?.randomUUID ? crypto.randomUUID() : "xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g, c => {
@@ -642,11 +708,8 @@
       document.getElementById("regCategory").innerHTML = opts;
     }
 
-    function renderTicker() {
-      const track = document.getElementById("artisanTickerTrack");
-      document.getElementById("allArtisansCountBadge").textContent = `(${artisans.length})`;
-      if (!artisans.length) { track.innerHTML = `<div style="padding:10px;color:var(--muted);direction:rtl;">لا يوجد حرفيون بعد.</div>`; return; }
-      const html = artisans.map(a => {
+    function buildTickerCardsHtml() {
+      return artisans.map(a => {
         const initial = (a.full_name || "ح").slice(0, 1);
         const coverHtml = a.cover_url ? `<img src="${a.cover_url}" alt="خلفية ${a.full_name}" />` : "";
         const avatarHtml = a.avatar_url ? `<img src="${a.avatar_url}" alt="${a.full_name}" />` : initial;
@@ -666,7 +729,61 @@
           </div>
         `;
       }).join("");
-      track.innerHTML = artisans.length > 1 ? html + html : html;
+    }
+
+    function startTickerAutoScroll() {
+      clearInterval(tickerTimer);
+      const wrap = document.getElementById("artisanTickerWrap");
+      const track = document.getElementById("artisanTickerTrack");
+      if (!wrap || !track || artisans.length <= 1) return;
+
+      requestAnimationFrame(() => {
+        const firstGroup = track.querySelector(".ticker-group");
+        const sep = track.querySelector(".ticker-separator");
+        tickerCycleWidth = (firstGroup ? firstGroup.offsetWidth : 0) + (sep ? sep.offsetWidth + 11 : 0);
+        if (tickerCycleWidth > 0 && wrap.scrollLeft === 0) {
+          wrap.scrollLeft = tickerCycleWidth;
+        }
+      });
+
+      tickerTimer = setInterval(() => {
+        if (tickerPaused || tickerCycleWidth <= 0) return;
+        wrap.scrollLeft -= 1;
+        if (wrap.scrollLeft <= 2) {
+          wrap.scrollLeft = tickerCycleWidth;
+        }
+      }, 22);
+    }
+
+    function renderTicker() {
+      const track = document.getElementById("artisanTickerTrack");
+      const wrap = document.getElementById("artisanTickerWrap");
+      document.getElementById("allArtisansCountBadge").textContent = `(${artisans.length})`;
+      if (!artisans.length) {
+        clearInterval(tickerTimer);
+        track.innerHTML = `<div style="padding:10px;color:var(--muted);direction:rtl;">لا يوجد حرفيون بعد.</div>`;
+        return;
+      }
+      const cardsHtml = buildTickerCardsHtml();
+      const sepHtml = `<div class="ticker-separator" aria-hidden="true"><span class="ticker-separator-dot"></span></div>`;
+      if (artisans.length > 1) {
+        track.innerHTML = `
+          <div class="ticker-group">${cardsHtml}</div>
+          ${sepHtml}
+          <div class="ticker-group">${cardsHtml}</div>
+          ${sepHtml}
+        `;
+      } else {
+        track.innerHTML = `<div class="ticker-group">${cardsHtml}</div>`;
+      }
+      startTickerAutoScroll();
+
+      let isDragging = false, startX = 0, startScrollLeft = 0;
+      wrap.onpointerenter = () => { tickerPaused = true; };
+      wrap.onpointerleave = () => { isDragging = false; tickerPaused = false; };
+      wrap.onpointerdown = (e) => { isDragging = true; tickerPaused = true; startX = e.pageX; startScrollLeft = wrap.scrollLeft; };
+      wrap.onpointermove = (e) => { if (!isDragging) return; wrap.scrollLeft = startScrollLeft - (e.pageX - startX); };
+      wrap.onpointerup = () => { isDragging = false; setTimeout(() => { tickerPaused = false; }, 1200); };
     }
 
     function renderCategories(q = "") {
@@ -683,8 +800,11 @@
       return `<article class="profile-card"><div class="cover">${a.cover_url ? `<img src="${a.cover_url}" />` : ""}</div><div class="avatar-wrap"><div class="avatar-img">${a.avatar_url ? `<img src="${a.avatar_url}" />` : (a.full_name || "ح").slice(0,1)}</div></div><div class="profile-body"><h4 class="p-name">${a.full_name}</h4><div class="p-spec">${a.category}${a.specialty_fr ? ` • ${a.specialty_fr}` : ""}</div>${a.services_description ? `<p class="p-desc">${a.services_description}</p>` : ""}<div class="social-row">${a.phone ? `<a class="chip" href="tel:${a.phone}">📞 ${a.phone}</a>` : ""}${a.whatsapp_url ? `<a class="chip" target="_blank" href="${a.whatsapp_url}">واتساب</a>` : ""}${a.facebook_url ? `<a class="chip" target="_blank" href="${a.facebook_url}">فيسبوك</a>` : ""}</div><div style="margin-top:auto;display:flex;gap:8px;padding-top:8px;">${isAdmin ? `<button class="btn btn-outline" onclick="editAdminArtisan('${a.id}')">تعديل</button><button class="btn btn-danger" onclick="deleteAdminArtisan('${a.id}')">حذف</button>` : `<button class="btn btn-primary" style="width:100%;" onclick="openDetails('${a.id}')">عرض الملف (${(a.gallery||[]).length}/20)</button>`}</div></div></article>`;
     }
 
-    function showView(id) {
+    function showView(id, recordHistory = true) {
+      const changed = currentView !== id;
+      currentView = id;
       ["categoriesView", "artisansView", "artisanAccountView", "adminView"].forEach(v => document.getElementById(v).classList.toggle("hidden", v !== id));
+      if (recordHistory && changed) pushNavState(id, null);
     }
 
     function openCategory(catId) {
@@ -705,16 +825,15 @@
       if (!a) return;
       document.getElementById("detailTitle").textContent = a.full_name;
       document.getElementById("detailBody").innerHTML = `<div class="cover" style="height:180px;margin-bottom:12px;">${a.cover_url ? `<img src="${a.cover_url}" />` : ""}</div><p style="font-weight:800;color:var(--blue-deep);">${a.category}</p><p>${a.services_description || ""}</p><div class="social-row">${a.phone ? `<a class="chip" href="tel:${a.phone}">📞 ${a.phone}</a>` : ""}${a.whatsapp_url ? `<a class="chip" target="_blank" href="${a.whatsapp_url}">واتساب</a>` : ""}</div><div class="gallery-grid">${(a.gallery||[]).map(src => `<div class="gallery-thumb"><img src="${src}" /></div>`).join("")}</div>`;
-      document.getElementById("detailModal").classList.add("open");
+      openModalUI("detailModal");
     }
 
-    // بوابة الحرفي
     document.getElementById("openArtisanPortalBtn").onclick = () => {
       if (loggedArtisan) { openSelfAccount(loggedArtisan.data, true); return; }
       document.getElementById("portalStatus").textContent = "";
-      document.getElementById("artisanPortalModal").classList.add("open");
+      openModalUI("artisanPortalModal");
     };
-    document.getElementById("closePortalModal").onclick = () => document.getElementById("artisanPortalModal").classList.remove("open");
+    document.getElementById("closePortalModal").onclick = () => closeModalUI("artisanPortalModal");
     document.getElementById("tabLoginBtn").onclick = () => {
       document.getElementById("tabLoginBtn").classList.add("active");
       document.getElementById("tabRegisterBtn").classList.remove("active");
@@ -736,7 +855,7 @@
       const { data, error } = await sb.rpc("login_artisan", { p_phone: phone, p_password: password });
       if (error || !data?.ok) { st.className = "status err"; st.textContent = data?.error || error?.message || "فشل الدخول"; return; }
       loggedArtisan = { phone, password, data: data.artisan };
-      document.getElementById("artisanPortalModal").classList.remove("open");
+      closeModalUI("artisanPortalModal", false);
       openSelfAccount(data.artisan, true);
     };
 
@@ -751,7 +870,7 @@
       if (error || !data?.ok) { st.className = "status err"; st.textContent = data?.error || error?.message || "تعذر إنشاء الحساب"; return; }
       loggedArtisan = { phone, password, data: data.artisan };
       await syncFromSupabase(); renderTicker(); renderCategories();
-      document.getElementById("artisanPortalModal").classList.remove("open");
+      closeModalUI("artisanPortalModal", false);
       openSelfAccount(data.artisan, true);
     };
 
@@ -783,7 +902,6 @@
       openSelfAccount(loggedArtisan.data, true);
     };
 
-    // حذف حساب الحرفي نهائياً
     document.getElementById("deleteMyAccountBtn").onclick = async () => {
       if (!loggedArtisan) return;
       if (!confirm("هل أنت متأكد من حذف حسابك نهائياً من الدليل؟ لا يمكن التراجع عن هذا الإجراء.")) return;
@@ -885,17 +1003,16 @@
     document.getElementById("logoutArtisanBtn").onclick = () => { loggedArtisan = null; showView("categoriesView"); };
     document.getElementById("exitArtisanAccountBtn").onclick = () => showView("categoriesView");
 
-    // الضغط على الشعار العلوي يفتح واجهة الإدارة
     function openAdminPasswordModal() {
       document.getElementById("adminPassInput").value = "";
       document.getElementById("passError").textContent = "";
-      document.getElementById("passwordModal").classList.add("open");
+      openModalUI("passwordModal");
       setTimeout(() => document.getElementById("adminPassInput").focus(), 60);
     }
 
     function submitAdminPassword() {
       if (document.getElementById("adminPassInput").value === ADMIN_PASSWORD) {
-        document.getElementById("passwordModal").classList.remove("open");
+        closeModalUI("passwordModal", false);
         showView("adminView");
         applyBrand();
         document.getElementById("adminArtisansGrid").innerHTML = artisans.map(a => buildCard(a, true)).join("");
@@ -911,7 +1028,7 @@
     });
 
     document.getElementById("goHomeText").onclick = () => showView("categoriesView");
-    document.getElementById("closePassModal").onclick = () => document.getElementById("passwordModal").classList.remove("open");
+    document.getElementById("closePassModal").onclick = () => closeModalUI("passwordModal");
     document.getElementById("confirmPassBtn").onclick = submitAdminPassword;
     document.getElementById("adminPassInput").addEventListener("keydown", (e) => {
       if (e.key === "Enter") { e.preventDefault(); submitAdminPassword(); }
@@ -1022,7 +1139,7 @@
     document.getElementById("resetFormBtn").onclick = () => { document.getElementById("artisanForm").reset(); document.getElementById("editId").value = ""; draftGallery = []; renderDraftGallery(); };
     document.getElementById("exitAdminBtn").onclick = () => showView("categoriesView");
     document.getElementById("backToCatsBtn").onclick = () => showView("categoriesView");
-    document.getElementById("closeDetailModal").onclick = () => document.getElementById("detailModal").classList.remove("open");
+    document.getElementById("closeDetailModal").onclick = () => closeModalUI("detailModal");
     document.getElementById("testSupabaseBtn").onclick = async () => {
       const r = await syncFromSupabase();
       document.getElementById("diagStatus").textContent = r.ok ? `✓ متصل (${r.count} حرفي)` : `✗ ${r.reason}`;
@@ -1038,6 +1155,7 @@
     }
     document.getElementById("globalSearch").addEventListener("input", e => { renderCategories(e.target.value); renderSuggestions(e.target.value); });
 
+    try { history.replaceState({ appNav: true, view: "categoriesView", modalId: null }, "", "#categoriesView"); } catch {}
     loadLocal(); applyBrand(); populateSelects(); renderTicker(); renderCategories();
     syncFromSupabase().then(() => { renderTicker(); renderCategories(); });
   </script>
