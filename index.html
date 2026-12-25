@@ -56,28 +56,29 @@
       justify-content: space-between;
       gap: 10px;
     }
-    .greeting-block { display: flex; align-items: center; gap: 10px; cursor: pointer; min-width: 0; flex: 1; user-select: none; -webkit-user-select: none; }
-    .greeting-block > div { min-width: 0; }
+    .greeting-block { display: flex; align-items: center; gap: 10px; min-width: 0; flex: 1; user-select: none; -webkit-user-select: none; }
+    .greeting-text { cursor: pointer; min-width: 0; }
     .page-logo-circle {
       width: 42px; height: 42px; border-radius: var(--r-ctrl);
       background: var(--surface); border: 1px solid var(--border); box-shadow: var(--shadow-soft);
-      display: grid; place-items: center; overflow: hidden; flex-shrink: 0;
+      display: grid; place-items: center; overflow: hidden; flex-shrink: 0; cursor: pointer;
+      touch-action: manipulation;
     }
     .page-logo-circle img { width: 100%; height: 100%; object-fit: cover; display: block; pointer-events: none; }
     .page-logo-fallback { font-weight: 900; font-size: 1.05rem; color: var(--blue-deep); }
     .greeting-title {
       margin: 0;
-      font-size: clamp(0.94rem, 2.6vw, 1.16rem);
+      font-size: clamp(0.84rem, 2.2vw, 1.02rem);
       font-weight: 900;
       color: var(--ink);
-      line-height: 1.2;
+      line-height: 1.25;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
     .greeting-sub {
       margin: 2px 0 0;
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       color: var(--muted);
       font-weight: 600;
       white-space: nowrap;
@@ -270,9 +271,9 @@
 <body>
   <div class="wrap">
     <header class="app-topbar">
-      <div class="greeting-block" id="goHomeBrand" title="اضغط مطولاً أو 3 مرات للدخول إلى الإدارة">
-        <div class="page-logo-circle" id="pageLogoBox"><span class="page-logo-fallback">ع</span></div>
-        <div>
+      <div class="greeting-block" id="goHomeBrand">
+        <div class="page-logo-circle" id="pageLogoBox" title="اضغط مطولاً أو 3 مرات للإدارة"><span class="page-logo-fallback">ع</span></div>
+        <div class="greeting-text" id="goHomeText">
           <h1 class="greeting-title">دليل حرفيي عين العلوي</h1>
           <p class="greeting-sub">منصة الحرف والخدمات المحلية — عين العلوي</p>
         </div>
@@ -798,7 +799,7 @@
     document.getElementById("logoutArtisanBtn").onclick = () => { loggedArtisan = null; showView("categoriesView"); };
     document.getElementById("exitArtisanAccountBtn").onclick = () => showView("categoriesView");
 
-    // دخول الإدارة المموّه عبر الشعار (ضغط مطوّل أو 3 نقرات سريعة)
+    // دخول الإدارة عبر الشعار (ضغطة مطوّلة أو 3 نقرات سريعة)
     function openAdminPasswordModal() {
       document.getElementById("adminPassInput").value = "";
       document.getElementById("passError").textContent = "";
@@ -806,56 +807,54 @@
       setTimeout(() => document.getElementById("adminPassInput").focus(), 60);
     }
 
-    const brandTrigger = document.getElementById("goHomeBrand");
-    let pressTimer = null;
-    let longPressTriggered = false;
-    let tapCount = 0;
-    let tapTimer = null;
-
-    function startBrandPress() {
-      longPressTriggered = false;
-      clearTimeout(pressTimer);
-      pressTimer = setTimeout(() => {
-        longPressTriggered = true;
-        openAdminPasswordModal();
-      }, 650);
-    }
-    function cancelBrandPress() {
-      clearTimeout(pressTimer);
-    }
-
-    brandTrigger.addEventListener("pointerdown", startBrandPress);
-    brandTrigger.addEventListener("pointerup", cancelBrandPress);
-    brandTrigger.addEventListener("pointerleave", cancelBrandPress);
-    brandTrigger.addEventListener("pointercancel", cancelBrandPress);
-
-    brandTrigger.addEventListener("click", () => {
-      if (longPressTriggered) {
-        longPressTriggered = false;
-        return;
-      }
-      tapCount += 1;
-      clearTimeout(tapTimer);
-      if (tapCount >= 3) {
-        tapCount = 0;
-        openAdminPasswordModal();
-        return;
-      }
-      tapTimer = setTimeout(() => {
-        tapCount = 0;
-        showView("categoriesView");
-      }, 450);
-    });
-
-    document.getElementById("closePassModal").onclick = () => document.getElementById("passwordModal").classList.remove("open");
-    document.getElementById("confirmPassBtn").onclick = () => {
+    function submitAdminPassword() {
       if (document.getElementById("adminPassInput").value === ADMIN_PASSWORD) {
         document.getElementById("passwordModal").classList.remove("open");
         showView("adminView");
         applyBrand();
         document.getElementById("adminArtisansGrid").innerHTML = artisans.map(a => buildCard(a, true)).join("");
-      } else document.getElementById("passError").textContent = "كلمة السر غير صحيحة.";
-    };
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      } else {
+        document.getElementById("passError").textContent = "كلمة السر غير صحيحة.";
+      }
+    }
+
+    const logoTrigger = document.getElementById("pageLogoBox");
+    let logoPressTimer = null;
+    let logoLongPressed = false;
+    let logoTapCount = 0;
+    let logoTapTimer = null;
+
+    logoTrigger.addEventListener("pointerdown", () => {
+      logoLongPressed = false;
+      clearTimeout(logoPressTimer);
+      logoPressTimer = setTimeout(() => {
+        logoLongPressed = true;
+        openAdminPasswordModal();
+      }, 600);
+    });
+    ["pointerup", "pointerleave", "pointercancel"].forEach(ev => {
+      logoTrigger.addEventListener(ev, () => clearTimeout(logoPressTimer));
+    });
+    logoTrigger.addEventListener("click", (e) => {
+      e.stopPropagation();
+      if (logoLongPressed) { logoLongPressed = false; return; }
+      logoTapCount += 1;
+      clearTimeout(logoTapTimer);
+      if (logoTapCount >= 3) {
+        logoTapCount = 0;
+        openAdminPasswordModal();
+        return;
+      }
+      logoTapTimer = setTimeout(() => { logoTapCount = 0; }, 500);
+    });
+
+    document.getElementById("goHomeText").onclick = () => showView("categoriesView");
+    document.getElementById("closePassModal").onclick = () => document.getElementById("passwordModal").classList.remove("open");
+    document.getElementById("confirmPassBtn").onclick = submitAdminPassword;
+    document.getElementById("adminPassInput").addEventListener("keydown", (e) => {
+      if (e.key === "Enter") { e.preventDefault(); submitAdminPassword(); }
+    });
 
     document.getElementById("cityPhotoInput").onchange = async (e) => {
       const f = e.target.files[0];
