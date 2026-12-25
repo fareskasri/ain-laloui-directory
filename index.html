@@ -115,7 +115,6 @@
       transform: translateY(-1px);
     }
 
-    /* البطاقة الرئيسية + اللافتة الزرقاء الاحترافية */
     .hero-showcase {
       position: relative;
       border-radius: var(--r-hero);
@@ -164,80 +163,25 @@
       font-weight: 600;
     }
 
-    /* اللافتة الزرقاء الاحترافية أسفل الصورة */
+    /* اللافتة الزرقاء الاحترافية بنفس اللون والموضع مع شريط البحث بداخلها */
     .hero-blue-dock {
       position: relative;
       margin-top: -28px;
       margin-inline: 8px;
+      margin-bottom: 4px;
       border-radius: 14px;
-      padding: 14px 18px;
+      padding: 14px 16px 16px;
       background: linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 52%, #2563eb 100%);
       color: #ffffff;
       box-shadow: var(--shadow-blue);
       border: 1px solid rgba(191, 219, 254, 0.28);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 10px;
-      z-index: 3;
-    }
-    .dock-text h2 {
-      margin: 0;
-      font-size: 1.04rem;
-      font-weight: 800;
-      line-height: 1.3;
-    }
-    .dock-text p {
-      margin: 2px 0 0;
-      font-size: 0.77rem;
-      color: rgba(239, 246, 255, 0.92);
-      font-weight: 500;
-    }
-    .dock-stats {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-    .dock-stat-chip {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      background: rgba(15, 23, 42, 0.24);
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      padding: 5px 11px;
-      border-radius: 9px;
-      font-size: 0.76rem;
-      font-weight: 700;
-      color: #ffffff;
-    }
-    .dock-stat-icon {
-      width: 22px;
-      height: 22px;
-      border-radius: 6px;
-      background: #ffffff;
-      color: var(--blue-deep);
-      display: grid;
-      place-items: center;
-      font-size: 0.75rem;
-      font-weight: 900;
-    }
-
-    /* شريط البحث السريع داخل المنصة */
-    .hero-search-dock {
-      margin: 10px 8px 4px;
-      background: var(--surface-soft);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 12px 14px;
-      position: relative;
       z-index: 4;
     }
     .hero-search-label {
-      font-size: 0.86rem;
+      font-size: 0.9rem;
       font-weight: 800;
-      color: var(--ink);
-      margin-bottom: 8px;
+      color: #ffffff;
+      margin-bottom: 9px;
       display: flex;
       align-items: center;
       gap: 6px;
@@ -245,17 +189,18 @@
     .search-wrapper { position: relative; }
     .search-shell {
       background: var(--surface);
-      border: 1.5px solid var(--border);
+      border: 1.5px solid rgba(255, 255, 255, 0.85);
       border-radius: var(--r-ctrl);
       padding: 3px 12px;
       display: flex;
       align-items: center;
       gap: 8px;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.14);
       transition: border-color 0.2s ease, box-shadow 0.2s ease;
     }
     .search-shell:focus-within {
-      border-color: var(--blue-primary);
-      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14);
+      border-color: #dbeafe;
+      box-shadow: 0 0 0 3px rgba(219, 234, 254, 0.45);
     }
     .search-shell input {
       border: none;
@@ -327,7 +272,6 @@
     .sug-tag { font-size: 0.68rem; font-weight: 700; padding: 3px 9px; border-radius: 6px; background: var(--blue-soft); color: var(--blue-deep); flex-shrink: 0; }
     .sug-tag.cat { background: #ecfdf5; color: var(--emerald); }
 
-    /* شريط الحرفيين */
     .ticker-section { margin-top: 14px; }
     .artisan-ticker-wrap {
       width: 100%;
@@ -595,23 +539,6 @@
       </div>
 
       <div class="hero-blue-dock">
-        <div class="dock-text">
-          <h2>بلدية عين العلوي</h2>
-          <p>دليل الحرفيين والخدمات المحلية</p>
-        </div>
-        <div class="dock-stats">
-          <div class="dock-stat-chip">
-            <span class="dock-stat-icon" id="heroArtisanCount">0</span>
-            <span>حرفي</span>
-          </div>
-          <div class="dock-stat-chip">
-            <span class="dock-stat-icon" id="heroCatCount">13</span>
-            <span>صنف</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="hero-search-dock">
         <div class="hero-search-label">بحث سريع داخل المنصة</div>
         <div class="search-wrapper">
           <form class="search-shell" autocomplete="off" onsubmit="event.preventDefault(); renderSuggestions(document.getElementById('globalSearch').value);">
@@ -877,15 +804,6 @@
       box.innerHTML = logoSrc ? `<img src="${logoSrc}" alt="شعار الصفحة" />` : `<span class="page-logo-fallback">ع</span>`;
     }
 
-    function updateHeroStats() {
-      const aEl = document.getElementById("heroArtisanCount");
-      const cEl = document.getElementById("heroCatCount");
-      const badge = document.getElementById("allArtisansCountBadge");
-      if (aEl) aEl.textContent = artisans.length;
-      if (cEl) cEl.textContent = categories.length;
-      if (badge) badge.textContent = `(${artisans.length})`;
-    }
-
     let tickerPausedByUser = false;
     let tickerResumeTimer = null;
     let tickerDragged = false;
@@ -939,7 +857,8 @@
     function renderArtisanTicker() {
       const wrap = document.getElementById("artisanTickerWrap");
       const track = document.getElementById("artisanTickerTrack");
-      updateHeroStats();
+      const badge = document.getElementById("allArtisansCountBadge");
+      if (badge) badge.textContent = `(${artisans.length})`;
       if (!track || !wrap) return;
       if (!artisans.length) {
         track.innerHTML = `<div class="ticker-empty">ستظهر حسابات الحرفيين هنا تلقائياً فور إضافتها من لوحة الإدارة.</div>`;
@@ -970,7 +889,6 @@
         const count = artisans.filter(a => a.category === c.id).length;
         return `<div class="cat-card" onclick="openCategory('${c.id}')"><div class="cat-top-row"><div class="cat-icon">${c.icon}</div><span class="cat-count">${count} حرفي</span></div><div><h4 class="cat-name">${c.name}</h4><div class="cat-fr">${c.fr}</div></div></div>`;
       }).join("");
-      updateHeroStats();
     }
 
     function renderCategoryOrderList() {
