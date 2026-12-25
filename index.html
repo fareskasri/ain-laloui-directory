@@ -221,6 +221,10 @@
 
     .panel { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-card); padding: 20px; margin-bottom: 16px; }
     .panel h4 { margin: 0 0 12px; font-size: 0.98rem; font-weight: 800; }
+    .account-banner {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+      background: var(--blue-soft); border: 1px solid #bfdbfe; border-radius: var(--r-ctrl); padding: 12px 14px; margin-bottom: 14px;
+    }
     .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
     label { display: block; font-size: 0.8rem; font-weight: 700; margin-bottom: 4px; color: var(--ink-soft); }
     input, select, textarea {
@@ -317,15 +321,24 @@
         <div class="artisans-grid" id="artisansGrid"></div>
       </section>
 
+      <!-- حساب الحرفي واستمارة التعديل المباشرة -->
       <section id="artisanAccountView" class="hidden" style="padding: 16px 0 60px;">
         <div class="section-head">
           <h3 id="artisanAccountTitle">حسابي</h3>
-          <div style="display:flex; gap:8px;">
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button class="btn btn-primary" id="focusEditFormBtn" type="button">تعديل</button>
             <button class="back-btn" id="logoutArtisanBtn" type="button">خروج</button>
             <button class="back-btn" id="exitArtisanAccountBtn" type="button">العودة للدليل</button>
           </div>
         </div>
-        <div class="panel">
+        <div class="panel" id="artisanAccountPanel">
+          <div class="account-banner">
+            <div>
+              <div style="font-weight:800; color:var(--blue-deep);" id="accountPhoneSummary">رقم الهاتف: —</div>
+              <div style="font-size:0.8rem; color:var(--ink-soft);">استمارة تعديل معلوماتك ومعرض أعمالك مفتوحة مباشرة.</div>
+            </div>
+          </div>
+
           <form id="artisanSelfForm">
             <div class="form-grid">
               <div><label>الاسم الكامل *</label><input type="text" id="selfFullName" required /></div>
@@ -362,7 +375,6 @@
         </div>
         <div class="status" id="diagStatus"></div>
 
-        <!-- قسم هوية البلدية والشعار -->
         <div class="panel">
           <h4>هوية البلدية والشعار</h4>
           <div class="form-grid">
@@ -431,7 +443,7 @@
         <input type="tel" id="loginPhone" placeholder="05..." />
         <label style="margin-top:10px;">كلمة السر</label>
         <input type="password" id="loginPassword" placeholder="كلمة السر الخاصة بك" />
-        <button class="btn btn-primary" id="doLoginBtn" style="width:100%; margin-top:12px;">دخول إلى حسابي</button>
+        <button class="btn btn-primary" id="doLoginBtn" style="width:100%; margin-top:12px;">دخول وتعديل حسابي</button>
       </div>
       <div id="registerBox" class="hidden">
         <label>الاسم الكامل *</label>
@@ -652,7 +664,7 @@
 
     // بوابة الحرفي
     document.getElementById("openArtisanPortalBtn").onclick = () => {
-      if (loggedArtisan) { openSelfAccount(loggedArtisan.data); return; }
+      if (loggedArtisan) { openSelfAccount(loggedArtisan.data, true); return; }
       document.getElementById("portalStatus").textContent = "";
       document.getElementById("artisanPortalModal").classList.add("open");
     };
@@ -679,7 +691,7 @@
       if (error || !data?.ok) { st.className = "status err"; st.textContent = data?.error || error?.message || "فشل الدخول"; return; }
       loggedArtisan = { phone, password, data: data.artisan };
       document.getElementById("artisanPortalModal").classList.remove("open");
-      openSelfAccount(data.artisan);
+      openSelfAccount(data.artisan, true);
     };
 
     document.getElementById("doRegisterBtn").onclick = async () => {
@@ -694,12 +706,13 @@
       loggedArtisan = { phone, password, data: data.artisan };
       await syncFromSupabase(); renderTicker(); renderCategories();
       document.getElementById("artisanPortalModal").classList.remove("open");
-      openSelfAccount(data.artisan);
+      openSelfAccount(data.artisan, true);
     };
 
-    function openSelfAccount(a) {
+    function openSelfAccount(a, focusEdit = false) {
       showView("artisanAccountView");
       document.getElementById("artisanAccountTitle").textContent = `حسابي: ${a.full_name}`;
+      document.getElementById("accountPhoneSummary").textContent = `رقم الهاتف: ${a.phone || loggedArtisan?.phone || "—"}`;
       document.getElementById("selfFullName").value = a.full_name || "";
       document.getElementById("selfCategory").value = a.category || DEFAULT_CATEGORIES[0].id;
       document.getElementById("selfSpecialtyFr").value = a.specialty_fr || "";
@@ -708,9 +721,21 @@
       document.getElementById("selfTiktok").value = a.tiktok_url || "";
       document.getElementById("selfKeywords").value = a.search_keywords || "";
       document.getElementById("selfDesc").value = a.services_description || "";
+      document.getElementById("selfStatus").textContent = "";
       selfGallery = [...(a.gallery || [])];
       renderSelfGallery();
+      if (focusEdit) {
+        requestAnimationFrame(() => {
+          document.getElementById("artisanAccountPanel").scrollIntoView({ behavior: "smooth", block: "start" });
+          document.getElementById("selfFullName").focus();
+        });
+      }
     }
+
+    document.getElementById("focusEditFormBtn").onclick = () => {
+      if (!loggedArtisan) return;
+      openSelfAccount(loggedArtisan.data, true);
+    };
 
     function renderSelfGallery() {
       const wrap = document.getElementById("selfGalleryWrap");
