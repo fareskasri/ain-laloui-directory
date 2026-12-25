@@ -155,27 +155,45 @@
     .sug-sub { font-size: 0.73rem; color: var(--muted); }
     .sug-tag { font-size: 0.68rem; font-weight: 700; padding: 3px 9px; border-radius: 6px; background: var(--blue-soft); color: var(--blue-deep); }
 
+    /* الشريط المتحرك للحرفيين ببطاقات خلفية + إطار مربع للصورة الشخصية */
     .ticker-section { margin-top: 14px; }
     .artisan-ticker-wrap {
-      width: 100%; overflow-x: auto; overflow-y: hidden; padding: 6px 2px 8px;
+      width: 100%; overflow-x: auto; overflow-y: hidden; padding: 6px 2px 10px;
       direction: ltr; scrollbar-width: none; cursor: grab;
     }
     .artisan-ticker-wrap::-webkit-scrollbar { display: none; }
-    .artisan-ticker-track { display: flex; align-items: center; gap: 9px; width: max-content; }
+    .artisan-ticker-track { display: flex; align-items: stretch; gap: 11px; width: max-content; }
     .ticker-card {
-      width: 142px; height: 58px; padding: 6px 9px; border-radius: var(--r-ctrl);
+      width: 184px; border-radius: 14px;
       background: var(--surface); border: 1px solid var(--border); box-shadow: var(--shadow-soft);
-      display: flex; align-items: center; gap: 8px; cursor: pointer; flex-shrink: 0; direction: rtl;
+      overflow: hidden; cursor: pointer; flex-shrink: 0; direction: rtl;
+      display: flex; flex-direction: column; transition: transform 0.18s var(--ease), border-color 0.18s var(--ease);
     }
-    .ticker-avatar {
-      width: 34px; height: 44px; border-radius: 7px; background: var(--blue-soft); color: var(--blue-deep);
-      border: 1px solid var(--border); overflow: hidden; flex-shrink: 0; display: grid; place-items: center; font-weight: 800;
+    .ticker-card:hover { transform: translateY(-2px); border-color: var(--blue-primary); }
+    .ticker-cover {
+      position: relative; height: 74px; width: 100%;
+      background: linear-gradient(135deg, #1e3a8a, #2563eb); overflow: visible;
     }
-    .ticker-avatar img { width: 100%; height: 100%; object-fit: cover; }
-    .ticker-info { min-width: 0; flex: 1; line-height: 1.2; }
-    .ticker-name { font-size: 0.72rem; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .ticker-craft { font-size: 0.6rem; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 2px; }
-    .ticker-actions { display: flex; justify-content: center; margin-top: 4px; }
+    .ticker-cover img { width: 100%; height: 100%; object-fit: cover; display: block; border-radius: 13px 13px 0 0; }
+    .ticker-cover-scrim {
+      position: absolute; inset: 0; border-radius: 13px 13px 0 0;
+      background: linear-gradient(180deg, rgba(15, 23, 42, 0.08) 0%, rgba(15, 23, 42, 0.42) 100%);
+    }
+    .ticker-avatar-sq {
+      position: absolute; bottom: -21px; right: 11px;
+      width: 46px; height: 46px; border-radius: 9px;
+      border: 2.5px solid #ffffff; background: var(--blue-soft); color: var(--blue-deep);
+      box-shadow: 0 4px 10px rgba(15, 23, 42, 0.18);
+      overflow: hidden; display: grid; place-items: center; font-weight: 900; font-size: 1rem; z-index: 2;
+    }
+    .ticker-avatar-sq img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .ticker-body {
+      padding: 25px 10px 10px; display: flex; flex-direction: column; gap: 2px; line-height: 1.25;
+    }
+    .ticker-name { font-size: 0.8rem; font-weight: 900; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .ticker-craft { font-size: 0.69rem; font-weight: 700; color: var(--blue-deep); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .ticker-phone { font-size: 0.68rem; font-weight: 700; color: var(--ink-soft); direction: ltr; text-align: right; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .ticker-actions { display: flex; justify-content: center; margin-top: 6px; }
     .show-all-btn {
       display: inline-flex; align-items: center; gap: 8px; padding: 8px 20px; border-radius: var(--r-pill);
       border: none; background: linear-gradient(135deg, #1d4ed8, #2563eb); color: #ffffff;
@@ -232,6 +250,7 @@
     .btn-copper { background: var(--emerald); color: #ffffff; }
     .btn-outline { background: var(--surface-soft); color: var(--ink); border: 1px solid var(--border); }
     .btn-danger { background: #fef2f2; color: var(--danger); border: 1px solid #fecaca; }
+    .btn-danger:hover { background: var(--danger); color: #ffffff; }
 
     .panel { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-card); padding: 20px; margin-bottom: 16px; }
     .panel h4 { margin: 0 0 12px; font-size: 0.98rem; font-weight: 800; }
@@ -334,6 +353,7 @@
           <h3 id="artisanAccountTitle">حسابي</h3>
           <div style="display:flex; gap:8px; flex-wrap:wrap;">
             <button class="btn btn-primary" id="focusEditFormBtn" type="button">تعديل</button>
+            <button class="btn btn-danger" id="deleteMyAccountBtn" type="button">حذف حسابي</button>
             <button class="back-btn" id="logoutArtisanBtn" type="button">خروج</button>
             <button class="back-btn" id="exitArtisanAccountBtn" type="button">العودة للدليل</button>
           </div>
@@ -626,7 +646,26 @@
       const track = document.getElementById("artisanTickerTrack");
       document.getElementById("allArtisansCountBadge").textContent = `(${artisans.length})`;
       if (!artisans.length) { track.innerHTML = `<div style="padding:10px;color:var(--muted);direction:rtl;">لا يوجد حرفيون بعد.</div>`; return; }
-      const html = artisans.map(a => `<div class="ticker-card" onclick="openDetails('${a.id}')"><div class="ticker-avatar">${a.avatar_url ? `<img src="${a.avatar_url}" />` : (a.full_name || "ح").slice(0,1)}</div><div class="ticker-info"><div class="ticker-name">${a.full_name}</div><div class="ticker-craft">${a.category}</div></div></div>`).join("");
+      const html = artisans.map(a => {
+        const initial = (a.full_name || "ح").slice(0, 1);
+        const coverHtml = a.cover_url ? `<img src="${a.cover_url}" alt="خلفية ${a.full_name}" />` : "";
+        const avatarHtml = a.avatar_url ? `<img src="${a.avatar_url}" alt="${a.full_name}" />` : initial;
+        const phoneHtml = a.phone ? `<div class="ticker-phone">📞 ${a.phone}</div>` : `<div class="ticker-phone" style="opacity:0.55;">—</div>`;
+        return `
+          <div class="ticker-card" onclick="openDetails('${a.id}')">
+            <div class="ticker-cover">
+              ${coverHtml}
+              <div class="ticker-cover-scrim"></div>
+              <div class="ticker-avatar-sq">${avatarHtml}</div>
+            </div>
+            <div class="ticker-body">
+              <div class="ticker-name">${a.full_name}</div>
+              <div class="ticker-craft">${a.category}</div>
+              ${phoneHtml}
+            </div>
+          </div>
+        `;
+      }).join("");
       track.innerHTML = artisans.length > 1 ? html + html : html;
     }
 
@@ -669,6 +708,7 @@
       document.getElementById("detailModal").classList.add("open");
     }
 
+    // بوابة الحرفي
     document.getElementById("openArtisanPortalBtn").onclick = () => {
       if (loggedArtisan) { openSelfAccount(loggedArtisan.data, true); return; }
       document.getElementById("portalStatus").textContent = "";
@@ -743,6 +783,53 @@
       openSelfAccount(loggedArtisan.data, true);
     };
 
+    // حذف حساب الحرفي نهائياً
+    document.getElementById("deleteMyAccountBtn").onclick = async () => {
+      if (!loggedArtisan) return;
+      if (!confirm("هل أنت متأكد من حذف حسابك نهائياً من الدليل؟ لا يمكن التراجع عن هذا الإجراء.")) return;
+      if (!confirm("تأكيد أخير: سيتم حذف ملفك وصورك من المنصة.")) return;
+
+      const btn = document.getElementById("deleteMyAccountBtn");
+      const st = document.getElementById("selfStatus");
+      btn.disabled = true; st.className = "status"; st.textContent = "جاري حذف الحساب...";
+      try {
+        let deleted = false;
+        if (sb) {
+          const rpcRes = await sb.rpc("delete_artisan_account", {
+            p_phone: loggedArtisan.phone,
+            p_password: loggedArtisan.password
+          });
+          if (!rpcRes.error && rpcRes.data?.ok) {
+            deleted = true;
+          } else {
+            const targetId = loggedArtisan.data?.id;
+            const query = targetId
+              ? sb.from("artisans").delete().eq("id", targetId)
+              : sb.from("artisans").delete().eq("phone", loggedArtisan.phone);
+            const { error: delErr } = await query;
+            if (delErr) throw new Error(rpcRes.data?.error || delErr.message || "تعذر حذف الحساب");
+            deleted = true;
+          }
+        }
+        if (deleted) {
+          const removedId = loggedArtisan.data?.id;
+          const removedPhone = loggedArtisan.phone;
+          artisans = artisans.filter(a => (removedId ? a.id !== removedId : a.phone !== removedPhone));
+          saveLocal();
+          loggedArtisan = null;
+          await syncFromSupabase();
+          renderTicker();
+          renderCategories();
+          showView("categoriesView");
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+      } catch (err) {
+        st.className = "status err";
+        st.textContent = "✗ " + (err.message || err);
+        btn.disabled = false;
+      }
+    };
+
     function renderSelfGallery() {
       const wrap = document.getElementById("selfGalleryWrap");
       wrap.classList.toggle("hidden", !selfGallery.length);
@@ -798,7 +885,7 @@
     document.getElementById("logoutArtisanBtn").onclick = () => { loggedArtisan = null; showView("categoriesView"); };
     document.getElementById("exitArtisanAccountBtn").onclick = () => showView("categoriesView");
 
-    // الضغط على الشعار العلوي يفتح واجهة الإدارة (عبر نافذة كلمة السر)
+    // الضغط على الشعار العلوي يفتح واجهة الإدارة
     function openAdminPasswordModal() {
       document.getElementById("adminPassInput").value = "";
       document.getElementById("passError").textContent = "";
