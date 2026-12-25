@@ -272,7 +272,7 @@
   <div class="wrap">
     <header class="app-topbar">
       <div class="greeting-block" id="goHomeBrand">
-        <div class="page-logo-circle" id="pageLogoBox" title="اضغط مطولاً أو 3 مرات للإدارة"><span class="page-logo-fallback">ع</span></div>
+        <div class="page-logo-circle" id="pageLogoBox" title="الإدارة"><span class="page-logo-fallback">ع</span></div>
         <div class="greeting-text" id="goHomeText">
           <h1 class="greeting-title">دليل حرفيي عين العلوي</h1>
           <p class="greeting-sub">منصة الحرف والخدمات المحلية — عين العلوي</p>
@@ -669,7 +669,6 @@
       document.getElementById("detailModal").classList.add("open");
     }
 
-    // بوابة الحرفي
     document.getElementById("openArtisanPortalBtn").onclick = () => {
       if (loggedArtisan) { openSelfAccount(loggedArtisan.data, true); return; }
       document.getElementById("portalStatus").textContent = "";
@@ -799,7 +798,7 @@
     document.getElementById("logoutArtisanBtn").onclick = () => { loggedArtisan = null; showView("categoriesView"); };
     document.getElementById("exitArtisanAccountBtn").onclick = () => showView("categoriesView");
 
-    // دخول الإدارة عبر الشعار (ضغطة مطوّلة أو 3 نقرات سريعة)
+    // الضغط على الشعار العلوي يفتح واجهة الإدارة (عبر نافذة كلمة السر)
     function openAdminPasswordModal() {
       document.getElementById("adminPassInput").value = "";
       document.getElementById("passError").textContent = "";
@@ -819,34 +818,9 @@
       }
     }
 
-    const logoTrigger = document.getElementById("pageLogoBox");
-    let logoPressTimer = null;
-    let logoLongPressed = false;
-    let logoTapCount = 0;
-    let logoTapTimer = null;
-
-    logoTrigger.addEventListener("pointerdown", () => {
-      logoLongPressed = false;
-      clearTimeout(logoPressTimer);
-      logoPressTimer = setTimeout(() => {
-        logoLongPressed = true;
-        openAdminPasswordModal();
-      }, 600);
-    });
-    ["pointerup", "pointerleave", "pointercancel"].forEach(ev => {
-      logoTrigger.addEventListener(ev, () => clearTimeout(logoPressTimer));
-    });
-    logoTrigger.addEventListener("click", (e) => {
+    document.getElementById("pageLogoBox").addEventListener("click", (e) => {
       e.stopPropagation();
-      if (logoLongPressed) { logoLongPressed = false; return; }
-      logoTapCount += 1;
-      clearTimeout(logoTapTimer);
-      if (logoTapCount >= 3) {
-        logoTapCount = 0;
-        openAdminPasswordModal();
-        return;
-      }
-      logoTapTimer = setTimeout(() => { logoTapCount = 0; }, 500);
+      openAdminPasswordModal();
     });
 
     document.getElementById("goHomeText").onclick = () => showView("categoriesView");
